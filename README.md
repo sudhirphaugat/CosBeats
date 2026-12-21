@@ -91,7 +91,7 @@ keyPassword=...
 ```
 
 Tests and lint (the same checks [.github/workflows/android.yml](.github/workflows/android.yml)
-runs on every push):
+runs in CI on code changes):
 
 ```sh
 ./gradlew :app:testProdDebugUnitTest :app:lintProdRelease \
