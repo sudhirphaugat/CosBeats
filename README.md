@@ -1,47 +1,58 @@
-# CosBeats
+<p align="center">
+  <img src="media/banner.png" alt="CosBeats — a design-first Android music player" width="100%" />
+</p>
 
-CosBeats is a standalone Android music client: stream from YouTube Music and
-JioSaavn, play your own library, import playlists from Spotify and YouTube, and
-keep your listening data on your phone. It is free software under the
-GNU General Public License v3.0 (`LICENSE`) — no accounts, no analytics.
+<h1 align="center">CosBeats</h1>
 
-## Origins and credit
+<p align="center">
+  A design-first Android music player — stream, organise and play your music.
+</p>
 
-CosBeats is a fork of [BitChord](https://github.com/kushagrasinghx/BitChord) by
-Kushagra Singh and contributors. The idea for CosBeats came from BitChord, and
-so did the starting codebase — the credit stands, without qualification.
-[NOTICE.md](NOTICE.md) records the upstream attribution and every third-party
-component.
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue.svg" alt="License: GPL-3.0" /></a>
+  <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white" alt="Android 8.0+" />
+  <a href="https://github.com/sudhirphaugat/CosBeats/actions/workflows/android.yml"><img src="https://github.com/sudhirphaugat/CosBeats/actions/workflows/android.yml/badge.svg" alt="Android CI" /></a>
+  <a href="https://github.com/sudhirphaugat/CosBeats/releases"><img src="https://img.shields.io/github/v/tag/sudhirphaugat/CosBeats?label=release&color=blue" alt="Latest release" /></a>
+</p>
 
-Since the fork, CosBeats has been substantially reworked:
+<p align="center">
+  <img src="media/screenshot_01_home.png" width="22%" alt="Home" />
+  <img src="media/screenshot_02_now_playing.png" width="22%" alt="Now playing" />
+  <img src="media/screenshot_03_library.png" width="22%" alt="Library" />
+  <img src="media/screenshot_04_search.png" width="22%" alt="Search" />
+</p>
 
-- **New interface.** A redesigned home, library, player and settings, with
-  custom iconography, frosted-glass bars, player themes, an app-icon picker,
-  Manrope and Geist typography, and translations into more than twenty
-  languages.
-- **Reworked playback.** A rebuilt playback pipeline with crossfade and Automix,
-  smart audio/video version alignment, spatial widening, a built-in equaliser,
-  bit-perfect USB and DAP output, and FFmpeg decoding for formats phones do not
-  decode themselves (AC-4, E-AC-3, TrueHD, DTS, ALAC and more).
-- **Reworked matching.** Better matching of tracks, artists and releases across
-  sources, including the new Spotify and YouTube playlist, album and
-  liked-songs import with reviewable matches.
-- **Leaner.** Features and dependencies that were not broadly used were removed
-  so the app stays focused and the maintenance surface stays small.
-
-CosBeats is not affiliated with, endorsed by, or connected to YouTube, Google,
-Spotify, JioSaavn, or BitChord.
+CosBeats is a standalone Android music player: stream from online catalogues,
+play your own library, import playlists and albums from Spotify and YouTube
+Music, and keep your listening data on your phone. It is free software under
+the GNU General Public License v3.0 ([LICENSE](LICENSE)) — no accounts, no
+analytics.
 
 ## Features
 
-- YouTube Music and JioSaavn playback
+- Streaming from online catalogues, quality-ranked across the sources you enable
+- Import playlists and albums from Spotify and YouTube Music exports or links
 - Local music library, playlists, WebDAV and SMB folders
-- Spotify and YouTube playlist, album and liked-songs import
 - Synced lyrics and lyric translation
 - Equaliser, crossfade/Automix, spatial audio, bit-perfect USB / DAP output
 - Listening statistics, Replay, history and ListenBrainz scrobbling
 - Android Auto, home-screen widgets and Cast handoff
 - On-device settings backup and restore
+
+## What CosBeats focuses on
+
+- **Design-first interface.** A redesigned home, library, player and settings,
+  with custom iconography, frosted-glass bars, player themes, an app-icon picker,
+  Manrope and Geist typography, and translations into more than twenty
+  languages.
+- **Playback.** A rebuilt playback pipeline with crossfade and Automix, smart
+  audio/video version alignment, spatial widening, a built-in equaliser,
+  bit-perfect USB and DAP output, and FFmpeg decoding for formats phones do not
+  decode themselves (AC-4, E-AC-3, TrueHD, DTS, ALAC and more).
+- **Matching.** Track, artist and release matching across sources, with
+  reviewable matches for imported playlists and albums.
+- **Lean scope.** Features and dependencies that were not broadly used were
+  removed so the app stays focused and the maintenance surface stays small.
 
 ## Requirements
 
@@ -99,8 +110,8 @@ runs on every push):
 ## Known limitations
 
 - USB DAC and Cast hardware QA is deferred to closed testing.
-- The "playing" header can show the declared Jio bitrate while a YouTube Opus
-  fallback is actually playing; this is cosmetic telemetry.
+- The "playing" header can show the declared source bitrate while a
+  lower-bitrate fallback is actually playing; this is cosmetic telemetry.
 - Cached-track completeness/read-ahead contention is still being observed.
   Playback cache, offline/seek behavior and the silent-pipeline recovery are
   covered by the 1.0.0 diagnostics.
@@ -112,16 +123,15 @@ runs on every push):
 There is no CosBeats account and no analytics service. See the privacy policy
 at <https://cosbeats-privacy.vercel.app/>.
 
-## Links
-
-- Source code: <https://github.com/sudhirphaugat/CosBeats>
-- Privacy policy: <https://cosbeats-privacy.vercel.app/>
-
-## License and source
+## License and credits
 
 CosBeats is distributed under the GNU General Public License, version 3
-([LICENSE](LICENSE)). Third-party attribution and license texts are in
-[NOTICE.md](NOTICE.md) and [`licenses/`](licenses/).
+([LICENSE](LICENSE)). It is a fork of
+[BitChord](https://github.com/kushagrasinghx/BitChord) by Kushagra Singh and
+contributors; the original copyright and licence notices are retained.
+Third-party attribution and licence texts are in [NOTICE.md](NOTICE.md) and
+[`licenses/`](licenses/). Not affiliated with, or endorsed by, any music
+service or project named in those notices.
 
 Public releases are source snapshots: one commit per release, tagged with the
 version it corresponds to. The source for every published build lives in this
