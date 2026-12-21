@@ -652,6 +652,15 @@ object SourceResolver {
             }
             .toMutableList()
         var best: Pair<MusicSource, SourceStream>? = null
+        fun consider(done: Pair<MusicSource, SourceStream?>) {
+            val (source, stream) = done
+            if (stream == null) return
+            if (!accept(source, stream)) return
+            val held = best
+            val wins = held == null || isBetter(stream.format, held.second.format) ||
+                (!isBetter(held.second.format, stream.format) && rank.getValue(source) < rank.getValue(held.first))
+            if (wins) best = source to stream
+        }
         try {
             while (running.isNotEmpty()) {
                 val awaiting = suspend {
@@ -670,21 +679,40 @@ object SourceResolver {
                 // both answered quickly.
                 val ready = listOf(first) + running.filter { it !== first && it.isCompleted }
                 running -= ready.toSet()
-                for (done in ready) {
-                    val (source, stream) = done.await()
-                    if (stream == null) continue
-                    if (!accept(source, stream)) continue
-                    val held = best
-                    val wins = held == null || isBetter(stream.format, held.second.format) ||
-                        (!isBetter(held.second.format, stream.format) && rank.getValue(source) < rank.getValue(held.first))
-                    if (wins) best = source to stream
-                }
+                ready.forEach { consider(it.await()) }
                 // Playback needs the first usable answer so sound can start.
                 // An upgrade is different: it runs while audio is already
                 // playing, and its caller explicitly requested every source's
                 // patient result. Let every source finish so a fast lower tier
                 // cannot cancel a later, better rendition.
-                if (best != null && !waitForAll) break
+                if (best != null && !waitForAll) {
+                    // [Deferred.isCompleted] alone cannot tell "arrived together":
+                    // two answers due at the same moment resume one after the
+                    // other on the dispatcher, so the second can still look
+                    // unfinished when the first is folded in. Without this
+                    // window, which of two simultaneous answers won was down to
+                    // scheduling order — CI settled two equal-delay answers on
+                    // the worse one that way. Give what is already in flight a
+                    // short moment to land and rank the batch; a genuinely slow
+                    // source is far outside the window and still cancelled.
+                    val window = if (until == null) {
+                        ANSWER_COALESCE_MS
+                    } else {
+                        minOf(ANSWER_COALESCE_MS, remainingMs(until))
+                    }
+                    if (window > 0) {
+                        withTimeoutOrNull(window) {
+                            while (running.isNotEmpty()) {
+                                val next = select {
+                                    running.forEach { candidate -> candidate.onAwait { candidate } }
+                                }
+                                running.remove(next)
+                                consider(next.await())
+                            }
+                        }
+                    }
+                    break
+                }
             }
         } finally {
             running.forEach { it.cancel() }
@@ -1138,6 +1166,15 @@ object SourceResolver {
      * somewhere, and the extra rows cost one response body, not one request.
      */
     private const val MATCH_CANDIDATES = 15
+
+    /**
+     * How long [bestAcross] keeps collecting, once it holds the first usable
+     * answer, for other answers that were already about to land — the
+     * "arrived together" tie-break. 20ms is far shorter than any source's
+     * network latency, so it ranks simultaneous answers without making
+     * playback wait on a slow source.
+     */
+    private const val ANSWER_COALESCE_MS = 20L
 
     /**
      * How many of the matching rows are worth actually opening.
