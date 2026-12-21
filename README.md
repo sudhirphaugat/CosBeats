@@ -90,7 +90,7 @@ runs on every push):
 ## Release
 
 - Package: `com.cosbeats.music` — dev package: `com.cosbeats.music.dev`
-- Version: `1.0.4` (`versionCode` 5)
+- Version: `1.1.0` (`versionCode` 6)
 - Phone release only; there are no TV or Wear OS modules.
 - Closed testing builds are signed APKs/AABs. An install from Google Play
   carries Google's app-signing signature and cannot be upgraded in place over a
