@@ -11,7 +11,9 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest moves on GitHub's schedule, and the preinstalled
+    # Android SDK image is part of what this workflow relies on.
+    runs-on: ubuntu-26.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -21,7 +23,24 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - uses: android-actions/setup-android@v3
+      # The runner image already carries the Android SDK at $ANDROID_HOME, so
+      # install only what the build needs beyond it, with its own sdkmanager.
+      # (No android-actions/setup-android: v3 fails on the removed `tools`
+      # package, and owning the package list keeps CI independent of it.)
+      - name: Install Android SDK packages
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" --install \
+            "platform-tools" \
+            "platforms;android-37.0" \
+            "build-tools;35.0.0" \
+            "ndk;27.0.12077973" \
+            "cmake;3.22.1"
+          # API 37 ships as android-37.0, but AGP looks up `android-37`.
+          # Same alias a local SDK carries (actions/runner-images#13859).
+          [ -e "$ANDROID_HOME/platforms/android-37" ] || \
+            ln -s android-37.0 "$ANDROID_HOME/platforms/android-37"
 
       - uses: gradle/actions/setup-gradle@v4
 
