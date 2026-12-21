@@ -1,0 +1,909 @@
+<resources>
+    <string name="app_name">CosBeats</string>
+    <string name="playback_channel_name">Сейчас играет</string>
+    <string name="upload_channel_name">Загрузки на сервер</string>
+    <string name="upload_channel_description">Песни, отправляемые на ваш сервер WebDAV</string>
+    <string name="upload_notification_title">Отправка</string>
+    <string name="upload_notification_queued">%1$s · ещё %2$d в очереди</string>
+    <plurals name="uploading_song_count">
+        <item quantity="one">Отправка %1$d песни</item>
+        <item quantity="few">Отправка %1$d песен</item>
+        <item quantity="many">Отправка %1$d песен</item>
+        <item quantity="other">Отправка %1$d песни</item>
+    </plurals>
+    <string name="cancel">Отмена</string>
+    <string name="save">Сохранить</string>
+    <string name="close">Закрыть</string>
+    <string name="back">Назад</string>
+    <string name="settings">Настройки</string>
+    <string name="search">Поиск</string>
+    <string name="clear_search">Очистить поиск</string>
+    <string name="library">Библиотека</string>
+    <string name="search_source_local">Локально</string>
+    <string name="home">Главная</string>
+    <string name="play">Играть</string>
+    <string name="explore">Обзор</string>
+    <string name="listen_now">Слушать сейчас</string>
+    <string name="local_music">Локальная музыка</string>
+    <string name="audio_files_on_device">Аудиофайлы на устройстве</string>
+    <string name="playlists">Плейлисты</string>
+    <string name="new_playlist">Новый плейлист</string>
+    <string name="shuffle">Перемешать</string>
+    <string name="more">Ещё</string>
+    <string name="add_to_playlist">Добавить в плейлист</string>
+    <string name="add_to_library">Добавить в библиотеку</string>
+    <string name="remove_from_library">Убрать из библиотеки</string>
+    <string name="top_songs">Топ песен</string>
+    <string name="suggested">Рекомендации</string>
+    <plurals name="song_count_plural">
+        <item quantity="one">%1$d песня</item>
+        <item quantity="few">%1$d песни</item>
+        <item quantity="many">%1$d песен</item>
+        <item quantity="other">%1$d песни</item>
+    </plurals>
+    <string name="songs">Песни</string>
+    <string name="artists">Исполнители</string>
+    <string name="albums">Альбомы</string>
+    <string name="clear">Очистить</string>
+    <string name="storage_required_read">Для чтения локальных аудиофайлов нужно разрешение на доступ к хранилищу</string>
+    <string name="source">Источники</string>
+    <string name="test">Проверить</string>
+    <string name="testing">Проверка…</string>
+    <string name="connected">Подключено</string>
+    <string name="now_playing">Сейчас играет</string>
+    <string name="selected_label">Выбрано</string>
+    <string name="password">Пароль</string>
+    <string name="username">Имя пользователя</string>
+    <string name="song_cache_cleared">Кэш песен очищен</string>
+    <string name="image_cache_cleared">Кэш изображений очищен</string>
+    <string name="no_equalizer">На этом устройстве нет системного эквалайзера</string>
+    <string name="try_again">Повторить попытку</string>
+    <string name="play_next">Следующим</string>
+    <string name="queue">Очередь</string>
+    <string name="failed">Ошибка</string>
+    <string name="widget_square_label">Сейчас играет 2×2</string>
+    <string name="widget_wide_label">Сейчас играет 4×2</string>
+    <string name="widget_square_description">Обложка альбома с элементами управления воспроизведением, квадратная.</string>
+    <string name="widget_wide_description">Обложка альбома с названием трека и элементами управления, во всю ширину.</string>
+    <string name="widget_play">Играть</string>
+    <string name="widget_pause">Пауза</string>
+    <string name="widget_next">Далее</string>
+    <string name="widget_previous">Назад</string>
+    <string name="widget_artwork">Обложка альбома</string>
+    <string name="widget_nothing_played">Пока ничего не воспроизводилось</string>
+    <string name="widget_preview_title">Название песни</string>
+    <string name="widget_preview_artist">Исполнитель</string>
+    <string name="widget_pill_label">Сейчас играет 4×1</string>
+    <string name="widget_pill_description">Трек с лайком, перемешиванием и управлением воспроизведением в одну строку.</string>
+    <string name="widget_preview_pill">Название песни - Исполнитель</string>
+    <string name="spatial_audio">Пространственный звук</string>
+    <string name="spatial_audio_subtitle">Расширяет стереодорожки для более глубокого погружения</string>
+    <string name="replay">Replay</string>
+    <string name="replay_subtitle">Ваши любимые песни, исполнители, альбомы и жанры</string>
+    <string name="export_data">Экспорт данных</string>
+    <string name="export_data_subtitle">Настройки и история прослушивания в одном файле JSON</string>
+    <string name="import_data">Импорт данных</string>
+    <string name="import_data_subtitle">Заменяет настройки и историю на этом устройстве</string>
+    <string name="import_backup_title">Импортировать резервную копию?</string>
+    <string name="choose_file">Выбрать файл</string>
+    <string name="top_artists">Топ исполнителей</string>
+    <string name="top_albums">Топ альбомов</string>
+    <string name="language">Язык</string>
+    <string name="app_language">Язык приложения</string>
+    <string name="app_language_description">Выберите язык, используемый в CosBeats.</string>
+    <string name="english">Английский</string>
+    <string name="spanish">Испанский</string>
+    <string name="french">Французский</string>
+    <string name="german">Немецкий</string>
+    <string name="polish">Польский</string>
+    <string name="portuguese">Португальский</string>
+    <string name="indonesian">Индонезийский</string>
+    <string name="hindi">Хинди</string>
+    <string name="japanese">Японский</string>
+    <string name="russian">Русский</string>
+    <string name="chinese_simplified">Китайский (упрощённый)</string>
+    <string name="chinese_traditional">Китайский (традиционный)</string>
+    <string name="hebrew">Иврит</string>
+    <string name="italian">Итальянский</string>
+    <string name="turkish">Турецкий</string>
+    <string name="thai">Тайский</string>
+    <string name="korean">Корейский</string>
+    <string name="show_all">Показать все</string>
+    <string name="switch_to_grid_view">Переключить на сетку</string>
+    <string name="switch_to_list_view">Переключить на список</string>
+    <string name="audio_quality">Качество звука</string>
+    <string name="playback">Воспроизведение</string>
+    <string name="appearance">Внешний вид</string>
+    <string name="storage">Хранилище</string>
+    <string name="your_data">Ваши данные</string>
+    <string name="miscellaneous">Разное</string>
+    <string name="on_wifi">По Wi-Fi</string>
+    <string name="on_mobile_data">По мобильным данным</string>
+    <string name="in_use">Используется</string>
+    <string name="crossfade">Кроссфейд</string>
+    <string name="crossfade_subtitle">Плавно переходит от одного трека к другому</string>
+    <string name="skip_silence">Пропускать тишину</string>
+    <string name="skip_silence_subtitle">Обрезает паузы длиннее секунды</string>
+    <string name="skip_silence_float_subtitle">Недоступно при 32-битном выводе с плавающей точкой</string>
+    <string name="equalizer">Эквалайзер</string>
+    <string name="equalizer_subtitle">Системная панель вашего устройства</string>
+    <string name="theme">Тема</string>
+    <string name="reduce_animation">Уменьшить анимацию</string>
+    <string name="reduce_animation_subtitle">Останавливает градиент главного плеера вместо плавного движения</string>
+    <string name="reduce_dynamic_blur">Уменьшить динамическое размытие</string>
+    <string name="reduce_dynamic_blur_subtitle">Заменяет матовое стекло сплошной заливкой во всём приложении</string>
+    <string name="disable_blend_effects">Отключить эффекты смешивания</string>
+    <string name="disable_blend_effects_subtitle">Показывает значки, текст и тёмные меню плеера чисто белыми, не окрашивая их в цвета обложки</string>
+    <string name="full_screen_cover_art">Обложка на весь экран</string>
+    <string name="synced_lyrics">Синхронизированный текст</string>
+    <string name="synced_lyrics_subtitle">Подсвечивает слова в плеере по мере исполнения</string>
+    <string name="lyrics_sources">Источники текстов</string>
+    <string name="song_cache_limit">Лимит кэша песен</string>
+    <string name="clear_song_cache">Очистить кэш песен</string>
+    <string name="clear_song_cache_subtitle">Освобождает место, занятое загруженным аудио</string>
+    <string name="clear_image_cache">Очистить кэш изображений</string>
+    <string name="clear_image_cache_subtitle">Освобождает место, занятое обложками альбомов</string>
+    <string name="play_next_on_swipe">Играть следующим при свайпе</string>
+    <string name="dont_repeat_songs">Не повторять песни в текущей сессии</string>
+    <string name="stop_music_on_close">Останавливать музыку при закрытии из недавних</string>
+    <string name="stop_music_on_close_subtitle">Останавливает воспроизведение при удалении приложения из недавних</string>
+    <string name="hide_volume_bar">Скрыть полосу громкости</string>
+    <string name="hide_volume_bar_subtitle">Убирает ползунок громкости с главного плеера</string>
+    <string name="hide_status_bar_in_player">Скрывать строку состояния в плеере</string>
+    <string name="hide_status_bar_in_player_subtitle">Скрывает часы, батарею и значки уведомлений, пока открыт главный плеер</string>
+    <string name="hide_song_status">Скрыть статус песни</string>
+    <string name="hide_song_status_subtitle">Скрывает текст «Играет из» или «Воспроизводит» в основном плеере</string>
+    <string name="off">Выкл</string>
+    <string name="low">Низкое</string>
+    <string name="medium">Среднее</string>
+    <string name="high">Высокое</string>
+    <string name="lossless">High Quality</string>
+    <string name="system">Системная</string>
+    <string name="light">Светлая</string>
+    <string name="dark">Тёмная</string>
+    <string name="full_screen_cover_art_subtitle">Растягивает обложку до краёв плеера вместо квадратного варианта</string>
+    <string name="full_screen_detail_cover">Обложка альбома/плейлиста на весь экран</string>
+    <string name="full_screen_detail_cover_subtitle">Растягивает обложки альбомов и плейлистов до краёв страницы вместо рамки</string>
+    <string name="dont_repeat_songs_subtitle">Автовоспроизведение не будет предлагать уже сыгранную или предложенную в этой сессии песню</string>
+    <string name="filter_non_music_audio">Фильтровать немузыкальное аудио</string>
+    <string name="filter_non_music_audio_subtitle">Скрывает клипы короче 30 секунд, файлы WAV, голосовые заметки, записи и системные звуки</string>
+    <string name="performance">Производительность</string>
+    <string name="high_performance_mode">Режим высокой производительности</string>
+    <string name="high_performance_subtitle">Использует полную анимацию и размытие, а также запрашивает более высокую частоту обновления экрана</string>
+    <string name="high_performance_active">Запрошена частота %1$d Гц. Android может снизить её при необходимости.</string>
+    <string name="refresh_rate">Частота обновления</string>
+    <string name="high_performance_before_enabling">Перед включением</string>
+    <string name="high_performance_battery_warning">Сначала установите для использования батареи CosBeats значение «Без ограничений». Более высокая частота обновления расходует больше заряда батареи, ресурсов процессора и графического процессора и может нагревать устройство.</string>
+    <string name="open_battery_settings">Открыть настройки батареи</string>
+    <string name="enable_high_performance_title">Включить режим высокой производительности?</string>
+    <string name="enable_high_performance_confirmation">Включайте только если для использования батареи CosBeats установлено значение «Без ограничений». Android всё равно может ограничивать частоту обновления, если устройство нагревается или заряд низкий.</string>
+    <string name="enable">Включить</string>
+    <string name="not_yet">Не сейчас</string>
+    <string name="add_to_queue">Добавить в очередь</string>
+    <string name="after_this_song">После этой песни</string>
+    <string name="api_token">API-токен</string>
+    <string name="audio_quality_connection">Через %1$s</string>
+    <string name="clear_name">Очистить имя</string>
+    <string name="couldnt_find">Не удалось найти %1$s</string>
+    <string name="couldnt_open_link">Не удалось открыть эту ссылку</string>
+    <string name="create_playlist">Создать плейлист</string>
+    <string name="delete">Удалить</string>
+    <string name="done">Готово</string>
+    <string name="drag_to_reorder">Перетащите, чтобы изменить порядок</string>
+    <string name="enabled">Включено</string>
+    <string name="pause">Пауза</string>
+    <string name="shuffle_on">Перемешивание включено</string>
+    <string name="shuffle_off">Перемешивание выключено</string>
+    <string name="mono">Моно</string>
+    <string name="stereo">Стерео</string>
+    <string name="history">История</string>
+    <string name="sources">Источники</string>
+    <string name="wifi">Wi-Fi</string>
+    <string name="mobile_data">Мобильные данные</string>
+    <string name="couldnt_load_tracks">Не удалось загрузить эти треки</string>
+    <string name="pinned_playlist_limit">Можно закрепить не более %1$d плейлистов</string>
+    <string name="nothing_to_explore">Сейчас нечего смотреть в обзоре</string>
+    <string name="history_empty">Пока ничего не воспроизводилось</string>
+    <string name="no_results">Нет результатов</string>
+    <string name="no_local_audio_found">На этом устройстве не найдено аудиофайлов</string>
+    <string name="no_internet_connection">Нет подключения к интернету</string>
+    <string name="youtube_request_rejected">Request rejected. Try again.</string>
+    <string name="something_went_wrong">Что-то пошло не так</string>
+    <string name="unknown_artist">Неизвестный исполнитель</string>
+    <string name="your_playlists">Ваши плейлисты</string>
+    <string name="about_artist">Об исполнителе</string>
+    <string name="about_album">Об альбоме</string>
+    <string name="nothing_matches">Здесь ничего не соответствует запросу «%1$s»</string>
+    <string name="close_search">Закрыть поиск</string>
+    <string name="less">Меньше</string>
+    <plurals name="songs_will_play_next">
+        <item quantity="one">%1$d песня будет сыграна следующей</item>
+        <item quantity="few">%1$d песни будут сыграны следующими</item>
+        <item quantity="many">%1$d песен будут сыграны следующими</item>
+    </plurals>
+    <plurals name="songs_added_to_queue">
+        <item quantity="one">Добавлена %1$d песня в очередь</item>
+        <item quantity="few">Добавлено %1$d песни в очередь</item>
+        <item quantity="many">Добавлено %1$d песен в очередь</item>
+    </plurals>
+    <string name="like">Нравится</string>
+    <string name="listenbrainz_token">Токен ListenBrainz</string>
+    <string name="listenbrainz_token_description">Вставьте токен пользователя ListenBrainz, чтобы включить скробблинг.</string>
+    <string name="lyrics_sources_order">Источники пробуются в этом порядке. Перетащите, чтобы изменить порядок. Побеждает первый источник с текстом, если только не приоритизирован текст по слогам.</string>
+    <string name="monthly_listeners">%1$s слушателей в месяц</string>
+    <string name="no_playlists_yet">Пока нет плейлистов. Используйте строку выше, чтобы создать новый.</string>
+    <string name="no_tracks_here">Здесь нет треков</string>
+    <string name="one_hour">1 час</string>
+    <string name="open_album">Открыть альбом</string>
+    <string name="open_artist">Открыть исполнителя</string>
+    <string name="pause_after_a_while">Приостановить воспроизведение через некоторое время</string>
+    <string name="pause_after_song">Пауза после окончания этой песни</string>
+    <string name="pause_countdown">%1$s до паузы</string>
+    <string name="playlist_name">Название плейлиста</string>
+    <string name="prioritize_syllable_lyrics">Приоритизировать текст по слогам</string>
+    <string name="prioritize_syllable_lyrics_subtitle">Продолжать поиск после нахождения совпадения по строкам, чтобы найти текст по словам</string>
+    <string name="quality_hourly">%1$s · %2$s</string>
+    <string name="remove">Удалить</string>
+    <string name="remove_from_liked">Удалить из понравившейся музыки</string>
+    <string name="remove_from_playlist">Удалить из этого плейлиста</string>
+    <string name="rename_playlist">Переименовать плейлист</string>
+    <string name="reorder_songs">Изменить порядок треков</string>
+    <string name="save_order">Сохранить</string>
+    <string name="reset_to_default">Сбросить по умолчанию</string>    <string name="save_name">Сохранить название</string>
+    <string name="search_this_list">Искать в этом списке</string>
+    <string name="share">Поделиться</string>
+    <string name="sleep_timer">Таймер сна</string>
+    <string name="sleep_timer_custom">Свой</string>
+    <string name="start_sleep_timer">Запустить таймер</string>
+    <string name="sources_subtitle">Откуда поступает аудио и в каком порядке</string>
+    <string name="close_replay">Закрыть Replay</string>
+    <string name="couldnt_draw_picture">Не удалось создать изображение</string>
+    <string name="default_replay_holder">Слушатель CosBeats</string>
+    <string name="different_albums">Разные альбомы</string>
+    <string name="hour_am">%1$d утра</string>
+    <string name="hour_pm">%1$d вечера</string>
+    <string name="hours_minutes_short">%1$dч %2$dм</string>
+    <string name="listen_most_around">Чаще всего вы слушаете музыку около %1$s.</string>
+    <string name="lyrics_share_title">Поделиться текстом</string>
+    <string name="lyrics_share_description">Выбранные строки на карточке вместе с обложкой.</string>
+    <string name="lyrics_share_story">Сделать для сторис</string>
+    <string name="lyrics_share_story_revert">Вернуть карточку</string>
+    <string name="listening_shape">Ваша модель прослушивания</string>
+    <string name="member_since_value">Участник с %1$s</string>
+    <string name="midday">полдень</string>
+    <string name="midnight">полночь</string>
+    <string name="minutes">Минуты</string>
+    <string name="minutes_grouped_short">%1$s мин</string>
+    <string name="minutes_listened">Минут прослушано</string>
+    <string name="minutes_short">%1$d мин</string>
+    <string name="not_enough_listening">Пока недостаточно данных о прослушивании</string>
+    <string name="not_enough_this_month">Прослушайте ещё немного песен в этом месяце, чтобы открыть свой Replay.</string>
+    <string name="replay_across"> в </string>
+    <string name="replay_album_end"> приковал ваше внимание.</string>
+    <string name="replay_album_focus">Один альбом</string>
+    <string name="replay_album_start">На этот раз </string>
+    <string name="replay_artist_end"> не отпускал вас.</string>
+    <string name="replay_artist_focus">Один исполнитель</string>
+    <string name="replay_artist_start">Весь месяц </string>
+    <string name="replay_empty_description">Слушайте немного больше, и CosBeats превратит вашу историю в Replay.</string>
+    <string name="replay_habits_middle"> из </string>
+    <string name="replay_habits_start">Вы исследовали </string>
+    <string name="replay_hours_across">%1$s часов</string>
+    <string name="replay_intro_end"> готов.</string>
+    <string name="replay_intro_start">Ваш </string>
+    <string name="replay_minutes_end"> с музыкой.</string>
+    <string name="replay_minutes_start">Вы провели </string>
+    <plurals name="replay_minutes_unit">
+        <item quantity="one">%1$s минуту</item>
+        <item quantity="few">%1$s минуты</item>
+        <item quantity="many">%1$s минут</item>
+        <item quantity="other">%1$s минуты</item>
+    </plurals>
+    <string name="replay_private_counting">Формируется приватно на основе истории прослушивания на этом устройстве</string>
+    <string name="replay_share_card_description">Аккуратная карточка с главными моментами вашего прослушивания.</string>
+    <string name="replay_share_summary_description">Полная картина: песни, исполнители, альбомы, жанры и привычки.</string>
+    <string name="replay_songs_end"> заполнили ваш месяц.</string>
+    <string name="replay_songs_start">Всего </string>
+    <string name="replay_summary_start">В центре вашего прослушивания был </string>
+    <string name="saved">Сохранено</string>
+    <string name="saved_bang">Сохранено!</string>
+    <string name="share_my_replay">Поделиться моим Replay</string>
+    <string name="share_your_lyrics">Отправить карточку с текстом</string>
+    <string name="share_your_replay">Поделиться своим Replay</string>
+    <string name="tap_share_for_picture">Нажмите «Поделиться», чтобы создать изображение</string>
+    <string name="top_album">Топ-альбом</string>
+    <string name="top_artist">Топ-исполнитель</string>
+    <string name="top_song">Топ-песня</string>
+    <string name="when_you_listen_the_most">Когда вы слушаете больше всего</string>
+    <string name="your_biggest_day">Ваш самый насыщенный день: %1$s</string>
+    <string name="your_lyrics_card">Ваша карточка с текстом</string>
+    <string name="your_replay">Ваш Replay</string>
+    <plurals name="replay_artist_count">
+        <item quantity="one">%1$s исполнитель</item>
+        <item quantity="few">%1$s исполнителя</item>
+        <item quantity="many">%1$s исполнителей</item>
+    </plurals>
+    <plurals name="replay_play_count">
+        <item quantity="one">%1$s прослушивание</item>
+        <item quantity="few">%1$s прослушивания</item>
+        <item quantity="many">%1$s прослушиваний</item>
+    </plurals>
+    <plurals name="replay_song_count">
+        <item quantity="one">%1$s песня</item>
+        <item quantity="few">%1$s песни</item>
+        <item quantity="many">%1$s песен</item>
+    </plurals>
+    <string name="all_audio_folders">Все папки с аудио</string>
+    <string name="local_music_folder">Папка локальной музыки</string>
+    <string name="sort_music">Сортировка музыки</string>
+    <string name="sort_title_ascending">По алфавиту (А — Я)</string>
+    <string name="sort_title_descending">По алфавиту (Я — А)</string>
+    <string name="sort_date_added">По дате добавления (сначала новые)</string>
+    <string name="sort_date_modified">По дате изменения (сначала новые)</string>
+    <string name="use_all_audio_folders">Использовать все папки с аудио</string>
+    <string name="use_all_audio_folders_subtitle">Снять ограничение по папкам и сканировать музыку по всему устройству</string>
+    <string name="album">альбом</string>
+    <string name="artist">исполнитель</string>
+    <string name="webdav">WebDAV</string>
+    <string name="webdav_subtitle">Музыка на вашем сервере</string>
+    <string name="webdav_not_configured">Не настроено</string>
+    <string name="webdav_empty">На сервере WebDAV не найдено аудиофайлов. Проверьте URL в настройках.</string>
+    <string name="webdav_description">Укажите CosBeats музыкальную папку WebDAV — каталог «Музыка» в Nextcloud или любой сервер с поддержкой WebDAV.</string>
+    <string name="webdav_server_url_hint">https://cloud.example.com/remote.php/dav/files/user/Music</string>
+    <string name="webdav_test_failed">Не удалось подключиться: %1$s</string>
+    <string name="upload_to_webdav">Отправить в WebDAV</string>
+    <string name="webdav_conflict_title">«%1$s» уже есть на сервере</string>
+    <string name="webdav_conflict_message">Перезаписать или сохранить обе копии?</string>
+    <string name="webdav_overwrite">Перезаписать</string>
+    <string name="webdav_keep_both">Сохранить обе</string>
+    <string name="webdav_skip">Пропустить</string>
+    <string name="webdav_apply_to_all">Применить ко всем</string>
+    <string name="webdav_upload_summary">Отправлено: %1$d · пропущено: %2$d · ошибок: %3$d</string>
+    <string name="smb">SMB</string>
+    <string name="smb_subtitle">Музыка в общей папке</string>
+    <string name="smb_not_configured">Не настроено</string>
+    <string name="smb_empty">На общем ресурсе SMB не найдено аудиофайлов. Проверьте сервер в настройках.</string>
+    <string name="smb_description">Укажите CosBeats общую музыкальную папку — NAS или общую папку Windows по SMB.</string>
+    <string name="smb_server_hint">nas.local or 192.168.1.10:4445</string>
+    <string name="smb_share_hint">Имя ресурса, например Music</string>
+    <string name="smb_folder_hint">Папка (необязательно)</string>
+    <string name="smb_test_failed">Не удалось подключиться: %1$s</string>
+    <string name="playlist">плейлист</string>
+    <string name="open">Открыть</string>
+    <string name="open_playlist">Открыть плейлист</string>
+    <string name="pin">Закрепить</string>
+    <string name="unpin">Открепить</string>
+    <string name="rename">Переименовать</string>
+    <string name="delete_playlist">Удалить плейлист</string>
+    <string name="delete_playlist_confirmation">Удалить «%1$s»? Нажмите ещё раз для подтверждения.</string>
+    <string name="no_lyrics_sources_enabled">Ничего. Текст песен не будет загружаться.</string>
+    <string name="song_cache_large_subtitle">Хранит на диске до %1$s загруженного аудио. Это может занять заметную часть свободного места.</string>
+    <string name="song_cache_limit_subtitle">Хранит загруженное аудио на диске для мгновенной перемотки и повторного прослушивания</string>
+    <string name="swipe_plays_next">Свайп песни ставит её следующей</string>
+    <string name="swipe_adds_to_queue">Если отключено, свайп добавляет песню в конец очереди</string>
+    <string name="import_backup_warning">Это заменит настройки и историю прослушивания на этом устройстве содержимым файла. Сначала экспортируйте текущие данные, если хотите их сохранить.</string>
+    <string name="export_succeeded">Экспортированы настройки и %1$s</string>
+    <string name="export_failed">Ошибка экспорта: %1$s</string>
+    <string name="import_succeeded">Импортировано %1$s из v%2$s</string>
+    <string name="import_failed">Ошибка импорта: %1$s</string>
+    <string name="unknown_error">неизвестная ошибка</string>
+    <string name="no_listening_history">нет истории прослушивания</string>
+    <plurals name="listening_month_count">
+        <item quantity="one">%1$d месяц прослушивания</item>
+        <item quantity="few">%1$d месяца прослушивания</item>
+        <item quantity="many">%1$d месяцев прослушивания</item>
+    </plurals>
+    <string name="no_local_albums">Здесь пока ничего нет из альбома или плейлиста. Загрузите полный альбом или плейлист, и он появится здесь.</string>
+    <string name="play_your_replay">Воспроизвести ваш Replay</string>
+    <string name="counted_on_device_with_cosbeats">Подсчитано на этом устройстве с помощью CosBeats</string>
+    <string name="this_month">Этот месяц</string>
+    <string name="this_year">Этот год</string>
+    <string name="all_time">За всё время</string>
+
+    <string name="vietnamese">Вьетнамский</string>
+
+    <plurals name="track_count_plural">
+        <item quantity="one">%1$d трек</item>
+        <item quantity="few">%1$d трека</item>
+        <item quantity="many">%1$d треков</item>
+        <item quantity="other">%1$d треков</item>
+    </plurals>
+
+
+
+    <string name="blur_unfocused_lyrics">Размывать неактивные строки</string>
+
+    <string name="blur_unfocused_lyrics_subtitle">Акцентирует внимание на текущей строке</string>
+
+
+    <string name="convert_to_audio">Конвертировать в аудио</string>
+    <string name="convert_to_video">Преобразовать в видео</string>
+
+
+
+
+
+    <string name="player_theme">Тема плеера</string>
+    <string name="player_theme_default">Ambient</string>
+    <string name="player_theme_legacy">Classic</string>
+    <string name="player_theme_simple">Blur</string>
+
+
+    <string name="liquid_glass">Жидкое стекло</string>
+
+    <string name="liquid_glass_subtitle">Эффект стекла на панели навигации. Только Android 12+.</string>
+
+    <string name="liquid_glass_unavailable">Требуется Android 12 или новее</string>
+
+
+    <string name="output_precision">Точность вывода</string>
+
+
+
+    <string name="prefer_usb_dac">Предпочитать USB ЦАП</string>
+    <string name="loudness_normalization">Нормализация громкости</string>
+    <string name="loudness_normalization_subtitle">Выравнивает громкость всех треков</string>
+    <string name="loudness_off_on_speaker">Отключить на динамике телефона</string>
+    <string name="pipeline_loudness_gain">Усиление</string>
+    <string name="pipeline_loudness_measured">Измерено</string>
+    <string name="pipeline_bit_exact">Бит в бит</string>
+    <string name="loudness_gain_db">%1$s dB</string>
+    <string name="loudness_lufs">%1$s LUFS</string>
+
+    <string name="radio_started">Радио %1$s запущено</string>
+
+    <string name="revert_to_original">Вернуть оригинал</string>
+    <string name="wrong_track_play_original">Не тот трек? Включить оригинал</string>
+    <string name="wrong_track_playing_original">Играет оригинал. Мы запомним это, если повторится.</string>
+    <string name="wrong_track_pinned">Этот трек теперь всегда будет играть оригинал.</string>
+
+    <string name="select_all">Выбрать все</string>
+
+
+    <string name="sort_date_added_oldest">Дата добавления (сначала старые)</string>
+
+    <string name="sort_date_added_toggle">Дата добавления</string>
+
+    <string name="sort_default">По умолчанию</string>
+
+    <string name="sort_library">Сортировка</string>
+
+    <string name="sort_songs">Сортировать треки</string>
+
+
+
+    <string name="start_radio">Запустить радио</string>
+
+
+
+    <string name="pin_artist">Закрепить исполнителя</string>
+    <string name="unpin_artist">Открепить исполнителя</string>
+
+    <string name="upgrade_quality">Улучшить качество</string>
+
+    <string name="lyrics_offset">Lyrics offset</string>
+
+
+
+
+
+    <string name="auto_quick_picks">Quick picks</string>
+
+    <string name="auto_recents">Recent</string>
+
+    <string name="auto_liked">Liked songs</string>
+
+
+
+    <string name="auto_empty_recents_title">No recent songs</string>
+
+    <string name="auto_empty_recents_subtitle">Songs you play will appear here</string>
+
+    <string name="auto_empty_quick_picks_title">No suggestions</string>
+
+    <string name="auto_empty_quick_picks_subtitle">Check your connection and try again</string>
+
+    <string name="auto_empty_playlists_title">No playlists available</string>
+
+    <string name="auto_empty_playlists_subtitle">Check your connection and try again</string>
+
+    <string name="auto_empty_liked_title">No liked songs</string>
+
+    <string name="auto_empty_liked_subtitle">Tap the heart on a song to save it here</string>
+
+    <string name="auto_empty_offline_title">No offline songs</string>
+
+    <string name="auto_empty_offline_subtitle">Download songs on your phone to listen here</string>
+
+    <string name="auto_unavailable_title">Content unavailable</string>
+
+    <string name="auto_unavailable_subtitle">Reopen the folder and try again</string>
+    <string name="auto_more_subtitle">More songs</string>
+
+    <string name="settings_search_hint">Search settings</string>
+
+    <string name="settings_search_empty">No settings match “%1$s”</string>
+
+
+    <string name="content_preferences">Content Preferences</string>
+    <string name="hide_home_videos">Hide videos from Home</string>
+    <string name="hide_home_videos_subtitle">Shelves of only videos go too. Search, artists and playlists still show them</string>
+    <string name="square_video_thumbnails">Square video thumbnails</string>
+    <string name="square_video_thumbnails_subtitle">Show music videos as squares everywhere, including the player</string>
+    <string name="prefer_music_only">Prefer music-only version</string>
+    <string name="prefer_music_only_subtitle">Music videos play as their audio version, and the next track in the queue is converted ahead of time so crossfade work</string>
+    <string name="smart_version_alignment">Умное выравнивание аудио</string>
+    <string name="smart_version_alignment_subtitle">Анализирует звуковые волны, чтобы найти точно соответствующий момент воспроизведения</string>
+
+    <string name="equalizer_footer">Shapes the sound inside CosBeats, before it reaches the system.</string>
+
+    <string name="equalizer_dynamic">Dynamic</string>
+
+    <string name="equalizer_manual">Manual</string>
+
+    <string name="equalizer_tone">Tone</string>
+
+    <string name="equalizer_tilt">Tilt</string>
+
+    <string name="equalizer_contour">Contour</string>
+
+    <string name="equalizer_broad">Broad</string>
+
+    <string name="equalizer_focused">Focused</string>
+
+    <string name="equalizer_broad_footer">Drag left for a warmer sound and right for a brighter one; down scoops the middle, up brings it forward. Broad moves wide stretches of the spectrum at once.</string>
+
+    <string name="equalizer_focused_footer">Drag left for a warmer sound and right for a brighter one; down scoops the middle, up brings it forward. Focused works on narrower stretches, so it changes less around what it moves.</string>
+
+    <string name="equalizer_preset">Preset</string>
+
+    <string name="equalizer_bands">Bands</string>
+
+    <string name="equalizer_bands_footer">Moving a band leaves the preset behind and the curve becomes your own.</string>
+
+    <string name="equalizer_reset">Reset all bands</string>
+
+    <string name="equalizer_balance">Balance</string>
+
+    <string name="equalizer_balance_left">L</string>
+
+    <string name="equalizer_balance_right">R</string>
+
+    <string name="equalizer_balance_footer">Shifts the sound towards one ear by quietening the other.</string>
+    <string name="equalizer_bitstream_title">Сейчас не работает</string>
+    <string name="equalizer_bitstream_subtitle">Этот трек передаётся на выход без декодирования</string>
+    <string name="equalizer_bitstream_footer">Эквалайзер работает с декодированным звуком. Этот трек передаётся битстримом, и декодирует его ваше устройство, поэтому здесь нет сэмплов для обработки.</string>
+
+    <string name="system_equalizer">System equalizer</string>
+
+    <string name="system_equalizer_subtitle">Your device\'s own panel</string>
+
+    <string name="system_equalizer_footer">Runs after CosBeats\'s, on the whole audio session. Using both applies both.</string>
+
+    <string name="eq_preset_flat">Flat</string>
+
+    <string name="eq_preset_acoustic">Acoustic</string>
+
+    <string name="eq_preset_bass_boost">Bass boost</string>
+
+    <string name="eq_preset_bass_cut">Bass cut</string>
+
+    <string name="eq_preset_vocal">Vocal</string>
+
+    <string name="eq_preset_treble_boost">Treble boost</string>
+
+    <string name="eq_preset_treble_cut">Treble cut</string>
+
+    <string name="eq_preset_loudness">Loudness</string>
+
+    <string name="eq_preset_spoken_word">Spoken word</string>
+
+    <string name="eq_preset_electronic">Electronic</string>
+
+    <string name="eq_preset_rock">Rock</string>
+
+    <string name="eq_preset_hip_hop">Hip-hop</string>
+
+    <string name="eq_preset_jazz">Jazz</string>
+
+    <string name="eq_preset_classical">Classical</string>
+
+    <string name="eq_preset_small_speakers">Small speakers</string>
+
+    <string name="eq_preset_late_night">Late night</string>
+
+    <string name="eq_preset_custom">Custom</string>
+
+    <string name="translation_language">Translation language</string>
+
+    <string name="translation_language_description">The language the translate button turns lyrics into.</string>
+
+    <string name="translation_language_app_default">App language</string>
+
+    <string name="translation_language_subtitle">Follows the app language</string>
+
+    <string name="search_languages">Search languages</string>
+
+    <string name="no_languages_match">No languages match</string>
+
+
+
+    <string name="audio_pipeline">Audio Pipeline</string>
+    <string name="cast_dialog_title">Cast</string>
+    <string name="cast_dialog_subtitle">Play on a Chromecast or Google Cast speaker</string>
+    <string name="cast_searching">Looking for devices…</string>
+    <string name="cast_searching_hint">Your phone and the receiver need to be on the same Wi-Fi network.</string>
+    <string name="cast_device_connecting">Connecting…</string>
+    <string name="cast_device_connected">Casting</string>
+    <string name="cast_stop">Stop casting</string>
+    <string name="cast_track_unsupported">This track can\'t be cast</string>
+    <string name="cast_connect_failed">Couldn\'t connect to the receiver</string>
+    <string name="audio_pipeline_subtitle">Путь сигнала в реальном времени, от декодера до выхода</string>
+
+    <string name="pipeline_track_info">Track Info</string>
+
+    <string name="pipeline_decoder">Decoder</string>
+
+    <string name="pipeline_resampler">Resampler</string>
+
+    <string name="pipeline_dsp">DSP</string>
+
+    <string name="pipeline_output_device">Output Device</string>
+
+    <string name="pipeline_source">Source</string>
+
+    <string name="pipeline_format">Format</string>
+
+    <string name="pipeline_bit_depth">Bit Depth</string>
+
+    <string name="pipeline_sample_rate">Sample Rate</string>
+
+    <string name="pipeline_bitrate">Bitrate</string>
+
+    <string name="pipeline_channels">Channels</string>
+
+    <string name="pipeline_decoder_name">Decoder Name</string>
+
+    <string name="pipeline_io_rate">I/O Rate</string>
+
+    <string name="pipeline_type">Type</string>
+
+    <string name="pipeline_cutoff">Cutoff</string>
+
+    <string name="pipeline_quality">Quality</string>
+
+    <string name="pipeline_pcm_format">PCM Format</string>
+
+    <string name="pipeline_eq_preset">EQ Preset</string>
+
+    <string name="pipeline_stereo_expand">Stereo Expand</string>
+
+    <string name="pipeline_buffers">Buffers</string>
+
+    <string name="pipeline_output_api">Output API</string>
+
+    <string name="pipeline_device_name">Device Name</string>
+
+
+
+    <string name="shared_link">Shared link</string>
+
+    <string name="song_will_play_next">Song will play next</string>
+
+    <string name="song_added_to_queue">Song added to queue</string>
+    <string name="song_added_to_playlist">Добавлено в плейлист</string>
+    <string name="song_already_in_playlist">Уже в плейлисте</string>
+    <plurals name="add_to_playlists_count">
+        <item quantity="one">Добавить в %1$d плейлист</item>
+        <item quantity="few">Добавить в %1$d плейлиста</item>
+        <item quantity="many">Добавить в %1$d плейлистов</item>
+        <item quantity="other">Добавить в %1$d плейлиста</item>
+    </plurals>
+    <plurals name="added_to_playlists_notice">
+        <item quantity="one">Добавлено в %1$d плейлист</item>
+        <item quantity="few">Добавлено в %1$d плейлиста</item>
+        <item quantity="many">Добавлено в %1$d плейлистов</item>
+        <item quantity="other">Добавлено в %1$d плейлиста</item>
+    </plurals>
+    <string name="cached_songs">Кэшированные треки</string>
+    <string name="cached_songs_subtitle">Треки из CosBeats и High Quality в кэше треков</string>
+    <string name="cached_songs_empty">Кэшированных треков пока нет. Здесь появятся треки, которые вы слушаете из CosBeats или High Quality.</string>
+    <string name="cached_song_partial">Частично</string>
+    <string name="remove_from_cache">Удалить из кеша</string>
+    <string name="cached_song_remove">Удалить</string>
+    <string name="removed_from_cache">Удалено из кеша треков</string>
+    <string name="show_cache_folder">Показывать папку кэшированных треков</string>
+    <string name="show_cache_folder_subtitle">Добавляет в Библиотеку папку с треками из CosBeats и High Quality, сохранёнными в кэше</string>
+    <string name="song_cache_unlimited">Без ограничений</string>
+    <string name="song_cache_unlimited_subtitle">Без ограничений. Кэшированное аудио может расти, пока не заполнится память.</string>
+    <string name="clear_song_cache_title">Очистить кэш треков?</string>
+    <string name="clear_song_cache_warning">Все кэшированные треки будут удалены, а папка кэшированных треков опустеет. При следующем воспроизведении они снова будут загружаться потоком.</string>
+    <string name="local_playlist_subtitle">%1$d треков · На этом устройстве</string>
+    <string name="recent_album">Недавний альбом</string>
+    <string name="recent_ep">Недавний EP</string>
+    <string name="recent_single">Недавний сингл</string>
+    <string name="app_icon">Значок приложения</string>
+    <string name="app_icon_default">По умолчанию</string>
+    <string name="show_queue_history">Показывать историю очереди</string>
+    <string name="show_queue_history_subtitle">Показывать в очереди до 25 ранее прослушанных треков над текущим</string>
+    <string name="not_enough_this_week">Послушайте на этой неделе ещё несколько треков, чтобы открыть свой Replay.</string>
+    <string name="replay_artist_start_week">Всю неделю </string>
+    <string name="replay_songs_end_week"> заполнили вашу неделю.</string>
+    <string name="replay_summary_end_week">неделя</string>
+    <string name="replay_this_week">На этой неделе</string>
+    <string name="replay_period_weekly">Неделя</string>
+    <string name="replay_period_monthly">Месяц</string>
+    <string name="replay_period_yearly">Год</string>
+    <string name="replay_period_lifetime">Всё время</string>
+    <string name="onboarding_next">Далее</string>
+    <string name="onboarding_back">Назад</string>
+    <string name="song_info">Информация о песне</string>
+    <string name="song_info_album">Альбом</string>
+    <string name="song_info_release_date">Дата выпуска</string>
+    <string name="song_info_views">Прослушивания / просмотры</string>
+    <string name="song_info_likes">Отметки «Нравится»</string>
+    <string name="song_info_comments">Комментарии</string>
+    <string name="song_info_unavailable">Недоступно</string>
+    <string name="song_info_error">Не удалось загрузить часть информации.</string>
+    <string name="song_info_retry">Повторить</string>
+    <string name="no_audio_version">No audio version found for this video</string>
+    <string name="no_video_version">No video version found for this song</string>
+    <string name="opened_file">Открытый файл</string>
+    <string name="folders">Папки</string>
+    <string name="folder">Папка</string>
+    <string name="no_local_folders">Нет папок с музыкой</string>
+    <string name="offline_playlist_empty">Этот плейлист пока пуст. Добавляйте треки из их меню.</string>
+    <string name="offline_liked_empty">Треки, которые вам понравились на этом устройстве, появятся здесь</string>
+    <string name="saved_on_this_device">Сохранено на этом устройстве</string>
+    <string name="find_your_mood">Найдите своё настроение</string>
+    <string name="progressive_blur">Плавное размытие</string>
+    <string name="glass_performance">Производительность стекла</string>
+    <string name="font">Шрифт</string>
+    <string name="font_manrope">Manrope (По умолчанию)</string>
+    <string name="font_geist">Geist</string>
+    <string name="bit_perfect_output">Вывод bit-perfect</string>
+    <string name="bit_perfect_bypassed_footer">Вывод bit-perfect готов, поэтому затенённые настройки не применяются. Они снова заработают, когда ЦАП будет отключён или режим выключен.</string>
+    <string name="bit_perfect_sheet_warning">Отправляет трек на ЦАП без изменений. Эквалайзер, нормализация громкости, кроссфейд, автомикс, скорость воспроизведения и громкость CosBeats не применяются.</string>
+    <string name="bit_perfect_mode_off_subtitle">Звук проходит через микшер Android и эффекты CosBeats.</string>
+    <string name="bit_perfect_mode_usb_android">USB-ЦАП</string>
+    <string name="bit_perfect_mode_usb_android_subtitle">Android 14 открывает ЦАП с частотой и разрядностью каждого трека, без микширования и передискретизации.</string>
+    <string name="bit_perfect_requires_android_14">Требуется Android 14 или новее</string>
+    <string name="bit_perfect_mode_dap_exclusive">Встроенный ЦАП (AAudio, эксклюзивно)</string>
+    <string name="bit_perfect_mode_dap_exclusive_subtitle">Для музыкальных плееров с собственным ЦАП. Открывает выход на наушники или линейный выход эксклюзивно с частотой каждого трека. Эксклюзивный режим доступен не на всех устройствах.</string>
+    <string name="bit_perfect_requires_android_8_1">Требуется Android 8.1 или новее</string>
+    <string name="bit_perfect_mode_usb_direct">USB-ЦАП (прямой драйвер)</string>
+    <string name="bit_perfect_mode_usb_direct_subtitle">CosBeats сам управляет ЦАП в любой версии Android и задаёт громкость на ЦАП. Запрашивает разрешение USB. Звук может быть намного громче обычного вывода.</string>
+    <string name="dac_volume">Громкость ЦАП</string>
+    <string name="dac_volume_subtitle">Задаётся на самом ЦАП; музыка не масштабируется</string>
+    <string name="usb_allow_fixed_volume">Разрешить ЦАП без регулировки громкости</string>
+    <string name="usb_allow_fixed_volume_subtitle">Иначе такой ЦАП играет через обычный вывод</string>
+    <string name="usb_allow_fixed_volume_confirm_title">Воспроизводить на полной шкале?</string>
+    <string name="usb_allow_fixed_volume_confirm_message">CosBeats не может задать громкость такого ЦАП, поэтому он играет на полной шкале, а уровень регулирует только его собственная ручка, если она есть. С чувствительными наушниками это может быть опасно громко.</string>
+    <string name="convert_for_limited_dac">Преобразование для слабых ЦАП</string>
+    <string name="convert_for_limited_dac_subtitle">Преобразует треки сверх предела вашего ЦАП в его наивысший формат. Треки могут запускаться дольше и не будут bit-perfect относительно оригинала.</string>
+    <string name="bit_perfect_confirm_title">Включить вывод bit-perfect?</string>
+    <string name="bit_perfect_confirm_message">ЦАП получает музыку на полной шкале, а кнопки громкости телефона могут перестать работать. Перед воспроизведением убавьте громкость ЦАП или усилителя.</string>
+    <string name="bit_perfect_status_active">%1$s · %2$s кГц · %3$d бит</string>
+    <string name="bit_perfect_status_dac_limited">%1$s · %2$s кГц · %3$d бит · максимум ЦАП, преобразовано из формата этого трека</string>
+    <string name="bit_perfect_status_inexact">%1$s · неточно: этот источник не является PCM без потерь</string>
+    <string name="bit_perfect_status_waiting">Ожидание трека без потерь на поддерживаемом выходе</string>
+    <string name="bit_perfect_status_unavailable">Недоступно для этого трека (%1$s)</string>
+    <string name="subscribers">%1$s подписчиков</string>
+    <string name="turn_off_timer">Выключить таймер</string>
+    <plurals name="minute_count">
+        <item quantity="one">%1$d минута</item>
+        <item quantity="few">%1$d минуты</item>
+        <item quantity="many">%1$d минут</item>
+    </plurals>
+    <string name="biggest_day_note">Ваш самый насыщенный день был %1$s — %2$s прослушивания.</string>
+    <string name="listening">Прослушивание</string>
+    <string name="app_and_library">Приложение и библиотека</string>
+    <string name="advanced_audio">Дополнительное аудио</string>
+    <string name="advanced">Дополнительно</string>
+    <string name="library_and_downloads">Библиотека и загрузки</string>
+    <string name="playback_home_subtitle">Кроссфейд, очередь, видео, текст</string>
+    <string name="advanced_audio_subtitle">DAC, bit-perfect, формат вывода</string>
+    <string name="appearance_home_subtitle">Тема, макет плеера, движение</string>
+    <string name="library_and_downloads_subtitle">Локальные файлы, сетевые папки, кеш</string>
+    <string name="your_data_subtitle">Insights, скробблинг, резервная копия</string>
+    <string name="on">Вкл.</string>
+    <string name="autoplay">Автовоспроизведение</string>
+    <string name="autoplay_subtitle">Продолжать похожую музыку после окончания очереди</string>
+    <string name="on_device">На устройстве</string>
+    <string name="network_folders">Сетевые папки</string>
+    <string name="downloads_and_storage">Загрузки и память</string>
+    <string name="music_videos">Клипы</string>
+    <string name="lyrics">Текст</string>
+    <string name="app">Приложение</string>
+    <string name="player">Плеер</string>
+    <string name="motion_and_effects">Движение и эффекты</string>
+    <string name="output">Вывод</string>
+    <string name="bit_perfect_section">Bit-perfect</string>
+    <string name="processing">Обработка</string>
+    <string name="listening_history">История прослушивания</string>
+    <string name="backup">Резервная копия</string>
+    <string name="advanced_audio_intro">Для USB DAC и внешнего аудиооборудования. Вывод bit-perfect обходит эквалайзер, нормализацию громкости, кроссфейд и громкость; с обычными наушниками или колонками это можно игнорировать.</string>
+    <string name="download">Download</string>
+    <string name="downloading">Downloading…</string>
+    <string name="download_failed">Download failed</string>
+    <string name="downloaded">Downloaded</string>
+    <string name="saved_to_downloads">Saved to Downloads</string>
+    <string name="downloads">Downloads</string>
+    <string name="downloads_folder_subtitle">%1$d songs • In app</string>
+    <string name="downloads_empty">No downloaded songs yet. Use Download from a song’s menu.</string>
+    <string name="download_removed">Download removed</string>
+    <string name="delete_downloads">Delete downloads</string>
+    <string name="delete_downloads_subtitle">Remove downloaded songs stored inside the app</string>
+    <string name="delete_downloads_confirm_title">Delete downloads?</string>
+    <string name="delete_downloads_confirm_message">All downloaded songs will be removed from the app. They will need a connection to stream again.</string>
+    <string name="downloads_deleted">Downloads deleted</string>
+
+    <!-- Music import -->
+    <string name="import_music_title">Импортировать музыку</string>
+    <string name="import_music_group">Импортировать музыку</string>
+    <string name="import_music_row">Импорт из Spotify или YouTube.</string>
+    <string name="import_music_row_subtitle">Добавляйте плейлисты, альбомы и понравившиеся песни в свою медиатеку.</string>
+    <string name="import_music_settings_status_progress">Импорт… %1$d%%</string>
+    <string name="import_music_settings_status_review">Готов рассмотреть</string>
+    <string name="import_music_settings_status_failed">Импорт требует внимания</string>
+    <string name="import_link_placeholder">Вставьте плейлист Spotify или YouTube или ссылку на альбом.</string>
+    <string name="import_link_button">Импортировать ссылку</string>
+    <string name="import_link_invalid">Вставьте ссылку на плейлист или альбом Spotify или YouTube.</string>
+    <string name="import_link_section">Импортировать по ссылке</string>
+    <string name="import_link_subtitle">Публичные плейлисты и альбомы Spotify или плейлисты и альбомы YouTube. Вход в систему не требуется.</string>
+    <string name="import_file_section">Импорт из файла</string>
+    <string name="import_file_subtitle">Экспорт учетной записи Spotify, Exportify CSV/ZIP или Google Takeout ZIP.</string>
+    <string name="import_choose_file">Выбрать файл</string>
+    <string name="import_help_title">Откуда экспорт?</string>
+    <string name="import_help_spotify">Spotify: Учетная запись → Конфиденциальность → Загрузите свои данные или экспортируйте понравившиеся песни и плейлисты в формате CSV с помощью Exportify. Сохраненные альбомы лучше всего работают по ссылке на альбом.</string>
+    <string name="import_help_youtube">YouTube Music: takeout.google.com → YouTube и YouTube Music. CosBeats напрямую читает архивированные файлы; не нужно разархивировать.</string>
+    <string name="import_help_files">Файлы обрабатываются на этом устройстве. В YouTube Music отправляются только названия треков и исполнители, чтобы найти подходящие для воспроизведения совпадения.</string>
+    <string name="import_in_progress">В процессе</string>
+    <string name="import_recent">Недавний импорт</string>
+    <string name="import_no_jobs">Пока ничего не импортировано. Вставьте общедоступную ссылку или выберите файл экспорта, чтобы начать.</string>
+    <string name="import_start_failed">Не удалось начать импорт: %1$s</string>
+    <string name="import_save_failed">Не удалось сохранить импорт: %1$s</string>
+    <string name="import_cancel">Отмена</string>
+    <string name="import_cancel_import">Отменить импорт</string>
+    <string name="import_retry">Попробуйте еще раз</string>
+    <string name="import_remove">Удалить</string>
+    <string name="import_review_back">Весь импорт</string>
+    <string name="import_review_heading">Обзор импорта</string>
+    <string name="import_review_hint">Сильные совпадения выбираются автоматически. Отметьте те, что отмечены как «Обзор», снимите флажки со всего, что вам не нужно, а затем добавьте коллекцию в свою библиотеку.</string>
+    <string name="import_add_to_library">Добавить в библиотеку</string>
+    <string name="import_matched">Соответствует</string>
+    <string name="import_review">Обзор</string>
+    <string name="import_not_found">Не найден</string>
+    <string name="import_skipped">Пропущено</string>
+    <string name="import_source_spotify">Спотифай</string>
+    <string name="import_source_youtube">Ютуб</string>
+    <string name="import_kind_playlist">Плейлист</string>
+    <string name="import_kind_album">Альбом</string>
+    <string name="import_partial_warning">Была доступна только часть этой коллекции: %1$s.</string>
+    <string name="import_update_title">Обновить существующую коллекцию?</string>
+    <string name="import_update_message">Коллекция из этого источника уже есть в вашей библиотеке. При обновлении треки заменяются этим импортом, сохраняя при этом местное название. Вы также можете добавить его как отдельную копию.</string>
+    <string name="import_update_existing">Обновить существующие</string>
+    <string name="import_import_as_new">Добавить как новую копию</string>
+    <string name="import_added_title">Добавлено в вашу библиотеку</string>
+    <string name="import_added_summary">%1$d треков добавлено в %2$d коллекции.</string>
+    <string name="import_open_collection">Открыть</string>
+    <string name="import_done">Готово</string>
+    <string name="import_choose_candidate_title">Выберите матч</string>
+    <string name="import_choose_candidate_subtitle">Выберите запись, которую хотите воспроизвести. Этот выбор сохраняется для импорта.</string>
+    <string name="import_no_candidates">Альтернативных совпадений для этого трека не найдено.</string>
+    <string name="import_queued">Ожидание импорта…</string>
+    <string name="import_cancelled">Импорт отменен</string>
+    <string name="import_job_tracks">Включено %1$d из %2$d треков</string>
+    <string name="import_job_ready_summary">%1$d готов · %2$d для проверки · %3$d не найден</string>
+    <string name="import_to_library">Импортировать в библиотеку</string>
+    <string name="about_cosbeats">О CosBeats</string>
+    <string name="about_source_code">Исходный код</string>
+    <string name="about_source_code_subtitle">Исходный код GPL-3.0 и примечания к выпускам на GitHub</string>
+    <string name="about_license">Лицензия и благодарности</string>
+    <string name="about_license_subtitle">GNU GPL v3, указание авторства BitChord и уведомления третьих сторон</string>
+    <string name="about_privacy">Политика конфиденциальности</string>
+    <string name="about_privacy_subtitle">Что остаётся на устройстве, а что покидает его</string>
+    <string name="about_link_failed">Нет браузера, чтобы открыть эту ссылку</string>
+    <string name="about_third_party_notices">Уведомления третьих сторон</string>
+    <string name="based_on_bitchord">На основе BitChord от Kushagra Singh и участников проекта</string>
+</resources>

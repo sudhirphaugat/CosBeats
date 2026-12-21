@@ -1,0 +1,870 @@
+<resources>
+    <string name="app_name">CosBeats</string>
+    <string name="playback_channel_name">In riproduzione</string>
+    <string name="upload_channel_name">Caricamenti</string>
+    <string name="upload_channel_description">Brani inviati al tuo server WebDAV</string>
+    <string name="upload_notification_title">Caricamento</string>
+    <string name="upload_notification_queued">%1$s · altri %2$d in coda</string>
+    <plurals name="uploading_song_count">
+        <item quantity="one">Caricamento di %1$d brano</item>
+        <item quantity="many">Caricamento di %1$d brani</item>
+        <item quantity="other">Caricamento di %1$d brani</item>
+    </plurals>
+    <string name="cancel">Annulla</string>
+    <string name="save">Salva</string>
+    <string name="close">Chiudi</string>
+    <string name="back">Indietro</string>
+    <string name="settings">Impostazioni</string>
+    <string name="search">Cerca</string>
+    <string name="clear_search">Cancella ricerca</string>
+    <string name="library">Libreria</string>
+    <string name="search_source_local">Locale</string>
+    <string name="home">Home</string>
+    <string name="play">Riproduci</string>
+    <string name="explore">Esplora</string>
+    <string name="listen_now">Ascolta ora</string>
+    <string name="local_music">Musica locale</string>
+    <string name="audio_files_on_device">File audio sul dispositivo</string>
+    <string name="playlists">Playlist</string>
+    <string name="new_playlist">Nuova playlist</string>
+    <string name="shuffle">Casuale</string>
+    <string name="more">Altro</string>
+    <string name="auto_quick_picks">Scelte rapide</string>
+    <string name="auto_recents">Recenti</string>
+    <string name="auto_liked">Brani che ti piacciono</string>
+    <string name="auto_empty_recents_title">Nessun brano recente</string>
+    <string name="auto_empty_recents_subtitle">I brani ascoltati appariranno qui</string>
+    <string name="auto_empty_quick_picks_title">Nessun suggerimento</string>
+    <string name="auto_empty_quick_picks_subtitle">Controlla la connessione e riprova</string>
+    <string name="auto_empty_playlists_title">Nessuna playlist disponibile</string>
+    <string name="auto_empty_playlists_subtitle">Controlla la connessione e riprova</string>
+    <string name="auto_empty_liked_title">Nessun brano piaciuto</string>
+    <string name="auto_empty_liked_subtitle">Tocca il cuore su un brano per salvarlo qui</string>
+    <string name="auto_empty_offline_title">Nessun brano offline</string>
+    <string name="auto_empty_offline_subtitle">Scarica brani sul telefono per ascoltarli qui</string>
+    <string name="auto_unavailable_title">Contenuto non disponibile</string>
+    <string name="auto_unavailable_subtitle">Riapri la cartella e riprova</string>
+    <string name="auto_more_subtitle">More songs</string>
+    <string name="add_to_playlist">Aggiungi alla playlist</string>
+    <string name="add_to_library">Aggiungi alla libreria</string>
+    <string name="remove_from_library">Rimuovi dalla libreria</string>
+    <string name="top_songs">Brani più ascoltati</string>
+    <string name="suggested">Consigliati</string>
+    <plurals name="song_count_plural">
+        <item quantity="one">%1$d brano</item>
+        <item quantity="other">%1$d brani</item>
+        <item quantity="many">%1$d brani</item>
+    </plurals>
+    <plurals name="track_count_plural">
+        <item quantity="one">%1$d traccia</item>
+        <item quantity="other">%1$d tracce</item>
+        <item quantity="many">%1$d tracce</item>
+    </plurals>
+    <string name="songs">Brani</string>
+    <string name="artists">Artisti</string>
+    <string name="albums">Album</string>
+    <string name="clear">Cancella</string>
+    <string name="storage_required_read">È necessaria l\'autorizzazione di archiviazione per leggere i file audio locali</string>
+    <string name="source">Sorgenti</string>
+    <string name="test">Testa</string>
+    <string name="testing">Test in corso…</string>
+    <string name="connected">Connesso</string>
+    <string name="now_playing">In riproduzione</string>
+    <string name="selected_label">Selezionato</string>
+    <string name="select_all">Seleziona tutto</string>
+    <string name="password">Password</string>
+    <string name="username">Nome utente</string>
+    <string name="song_cache_cleared">Cache dei brani svuotata</string>
+    <string name="image_cache_cleared">Cache delle immagini svuotata</string>
+    <string name="no_equalizer">Nessun equalizzatore di sistema su questo dispositivo</string>
+    <string name="try_again">Riprova</string>
+    <string name="queue">Coda</string>
+    <string name="failed">Non riuscito</string>
+    <string name="widget_square_label">In riproduzione 2×2</string>
+    <string name="widget_wide_label">In riproduzione 4×2</string>
+    <string name="widget_square_description">Copertina con controlli di riproduzione, in formato quadrato.</string>
+    <string name="widget_wide_description">Copertina con brano e controlli di riproduzione, a larghezza intera.</string>
+    <string name="widget_play">Riproduci</string>
+    <string name="widget_pause">Pausa</string>
+    <string name="widget_next">Successivo</string>
+    <string name="widget_previous">Precedente</string>
+    <string name="widget_artwork">Copertina album</string>
+    <string name="widget_nothing_played">Nulla ancora riprodotto</string>
+    <string name="widget_preview_title">Titolo brano</string>
+    <string name="widget_preview_artist">Artista</string>
+    <string name="widget_pill_label">In riproduzione 4×1</string>
+    <string name="widget_pill_description">Il brano con Mi piace, Casuale e controlli di riproduzione, su una sola riga.</string>
+    <string name="widget_preview_pill">Titolo brano - Artista</string>
+    <string name="convert_to_audio">Converti in audio</string>
+    <string name="convert_to_video">Converti in video</string>
+    <string name="revert_to_original">Ripristina originale</string>
+    <string name="wrong_track_play_original">Brano sbagliato? Riproduci l’originale</string>
+    <string name="wrong_track_playing_original">Riproduzione dell’originale. Lo ricorderemo se succede di nuovo.</string>
+    <string name="wrong_track_pinned">Questo brano riprodurrà sempre l’originale.</string>
+    <string name="spatial_audio">Audio spaziale</string>
+    <string name="spatial_audio_subtitle">Amplia le tracce stereo per un ascolto più immersivo</string>
+    <string name="replay">Replay</string>
+    <string name="replay_subtitle">I tuoi brani, artisti, album e generi più ascoltati</string>
+    <string name="export_data">Esporta dati</string>
+    <string name="export_data_subtitle">Impostazioni e cronologia di ascolto, in un unico file JSON</string>
+    <string name="import_data">Importa dati</string>
+    <string name="import_data_subtitle">Sostituisce impostazioni e cronologia su questo dispositivo</string>
+    <string name="import_backup_title">Importare un backup?</string>
+    <string name="choose_file">Scegli file</string>
+    <string name="top_artists">Artisti più ascoltati</string>
+    <string name="top_albums">Album più ascoltati</string>
+    <string name="language">Lingua</string>
+    <string name="app_language">Lingua dell\'app</string>
+    <string name="app_language_description">Scegli la lingua usata da CosBeats.</string>
+    <string name="english">Inglese</string>
+    <string name="spanish">Spagnolo</string>
+    <string name="french">Francese</string>
+    <string name="german">Tedesco</string>
+    <string name="polish">Polacco</string>
+    <string name="portuguese">Portoghese</string>
+    <string name="indonesian">Indonesiano</string>
+    <string name="hindi">Hindi</string>
+    <string name="japanese">Giapponese</string>
+    <string name="russian">Russo</string>
+    <string name="chinese_simplified">Cinese (semplificato)</string>
+    <string name="chinese_traditional">Cinese (tradizionale)</string>
+    <string name="hebrew">Ebraico</string>
+    <string name="italian">Italiano</string>
+    <string name="turkish">Turco</string>
+    <string name="thai">Tailandese</string>
+    <string name="korean">Coreano</string>
+    <string name="show_all">Mostra tutto</string>
+    <string name="switch_to_grid_view">Passa alla vista a griglia</string>
+    <string name="switch_to_list_view">Passa alla vista a elenco</string>
+    <string name="audio_quality">Qualità audio</string>
+    <string name="playback">Riproduzione</string>
+    <string name="appearance">Aspetto</string>
+    <string name="storage">Archiviazione</string>
+    <string name="your_data">I tuoi dati</string>
+    <string name="miscellaneous">Varie</string>
+    <string name="on_wifi">Via Wi-Fi</string>
+    <string name="on_mobile_data">Con dati mobili</string>
+    <string name="in_use">In uso</string>
+    <string name="crossfade">Dissolvenza incrociata</string>
+    <string name="crossfade_subtitle">Sfuma un brano nel successivo</string>
+    <string name="skip_silence">Salta i silenzi</string>
+    <string name="skip_silence_subtitle">Taglia le pause più lunghe di un secondo</string>
+    <string name="skip_silence_float_subtitle">Non disponibile con uscita float a 32 bit</string>
+    <string name="equalizer">Equalizzatore</string>
+    <string name="equalizer_subtitle">Il pannello di sistema del tuo dispositivo</string>
+    <string name="theme">Tema</string>
+    <string name="reduce_animation">Riduci animazioni</string>
+    <string name="reduce_animation_subtitle">Blocca la sfumatura del player principale invece di farla muovere</string>
+    <string name="reduce_dynamic_blur">Riduci sfocatura dinamica</string>
+    <string name="reduce_dynamic_blur_subtitle">Sostituisce il vetro smerigliato con riempimenti pieni in tutta l\'app</string>
+    <string name="disable_blend_effects">Disattiva effetti di fusione</string>
+    <string name="disable_blend_effects_subtitle">Mostra icone, testo e menu scuri del player in bianco pieno invece di colorarli con la copertina</string>
+    <string name="liquid_glass">Liquid Glass</string>
+    <string name="liquid_glass_subtitle">Vetro rifrangente reale sulla barra di navigazione flottante. Solo Android 12+; usa più GPU.</string>
+    <string name="liquid_glass_unavailable">Richiede Android 12 o versioni successive</string>
+    <string name="full_screen_cover_art">Copertina a tutto schermo</string>
+    <string name="synced_lyrics">Testi sincronizzati</string>
+    <string name="synced_lyrics_subtitle">Evidenzia le parole sul player mentre vengono cantate</string>
+    <string name="lyrics_sources">Sorgenti testi</string>
+    <string name="song_cache_limit">Limite cache brani</string>
+    <string name="clear_song_cache">Svuota cache brani</string>
+    <string name="clear_song_cache_subtitle">Libera lo spazio usato dall\'audio scaricato</string>
+    <string name="clear_image_cache">Svuota cache immagini</string>
+    <string name="clear_image_cache_subtitle">Libera lo spazio usato dalle copertine</string>
+    <string name="play_next_on_swipe">Riproduci dopo con swipe</string>
+    <string name="dont_repeat_songs">Non ripetere i brani nella sessione corrente</string>
+    <string name="stop_music_on_close">Interrompi la musica chiudendo dai recenti</string>
+    <string name="stop_music_on_close_subtitle">Interrompe la riproduzione quando l\'app viene rimossa dalle app recenti</string>
+    <string name="hide_volume_bar">Nascondi barra volume</string>
+    <string name="hide_volume_bar_subtitle">Rimuove il cursore del volume dal player principale</string>
+    <string name="hide_status_bar_in_player">Nascondi barra di stato nel player</string>
+    <string name="hide_status_bar_in_player_subtitle">Nasconde orologio, batteria e icone delle notifiche mentre il player principale è aperto</string>
+    <string name="hide_song_status">Nascondi stato del brano</string>
+    <string name="hide_song_status_subtitle">Nasconde il testo «In riproduzione da» o «Riprodotto da» nel player principale</string>
+    <string name="off">Disattivato</string>
+    <string name="low">Bassa</string>
+    <string name="medium">Media</string>
+    <string name="high">Alta</string>
+    <string name="lossless">High Quality</string>
+    <string name="system">Sistema</string>
+    <string name="light">Chiaro</string>
+    <string name="dark">Scuro</string>
+    <string name="full_screen_cover_art_subtitle">Estende la copertina fino ai bordi del player invece di un quadrato</string>
+    <string name="full_screen_detail_cover">Copertina album/playlist a tutto schermo</string>
+    <string name="full_screen_detail_cover_subtitle">Estende le copertine di album e playlist fino ai bordi della pagina invece di incorniciarle</string>
+    <string name="dont_repeat_songs_subtitle">AutoPlay non suggerirà un brano già riprodotto o suggerito in questa sessione</string>
+    <string name="filter_non_music_audio">Filtra audio non musicale</string>
+    <string name="filter_non_music_audio_subtitle">Nasconde clip sotto i 30 secondi, file WAV, note vocali, registrazioni e suoni di sistema</string>
+    <string name="performance">Prestazioni</string>
+    <string name="high_performance_mode">Modalità alte prestazioni</string>
+    <string name="high_performance_subtitle">Usa animazioni e sfocatura complete e richiede una frequenza di aggiornamento più alta</string>
+    <string name="high_performance_active">%1$d Hz richiesti. Android potrebbe ridurli quando necessario.</string>
+    <string name="refresh_rate">Frequenza di aggiornamento</string>
+    <string name="high_performance_before_enabling">Prima di attivare</string>
+    <string name="high_performance_battery_warning">Imposta prima l\'uso della batteria di CosBeats su Illimitato. Frequenze di aggiornamento più alte usano più batteria, CPU e GPU e possono scaldare il dispositivo.</string>
+    <string name="open_battery_settings">Apri impostazioni batteria</string>
+    <string name="enable_high_performance_title">Attivare la modalità alte prestazioni?</string>
+    <string name="enable_high_performance_confirmation">Attivala solo se l\'uso della batteria di CosBeats è impostato su Illimitato. Android può comunque limitare la frequenza di aggiornamento quando il dispositivo è caldo o ha poca batteria.</string>
+    <string name="enable">Attiva</string>
+    <string name="not_yet">Non ancora</string>
+    <string name="add_to_queue">Aggiungi alla coda</string>
+    <string name="after_this_song">Dopo questo brano</string>
+    <string name="api_token">Token API</string>
+    <string name="audio_quality_connection">Con %1$s</string>
+    <string name="clear_name">Cancella nome</string>
+    <string name="couldnt_find">Impossibile trovare %1$s</string>
+    <string name="couldnt_open_link">Impossibile aprire quel link</string>
+    <string name="create_playlist">Crea playlist</string>
+    <string name="delete">Elimina</string>
+    <string name="done">Fatto</string>
+    <string name="drag_to_reorder">Trascina per riordinare</string>
+    <string name="enabled">Attivato</string>
+    <string name="pause">Pausa</string>
+    <string name="shuffle_on">Casuale attivo</string>
+    <string name="shuffle_off">Casuale disattivo</string>
+    <string name="mono">Mono</string>
+    <string name="stereo">Stereo</string>
+    <string name="history">Cronologia</string>
+    <string name="sources">Sorgenti</string>
+    <string name="wifi">Wi-Fi</string>
+    <string name="mobile_data">Dati mobili</string>
+    <string name="couldnt_load_tracks">Impossibile caricare questi brani</string>
+    <string name="pinned_playlist_limit">È possibile fissare solo %1$d playlist</string>
+    <string name="start_radio">Avvia radio</string>
+    <string name="radio_started">Radio %1$s avviata</string>
+    <string name="nothing_to_explore">Niente da esplorare al momento</string>
+    <string name="history_empty">Ancora niente riprodotto</string>
+    <string name="no_results">Nessun risultato</string>
+    <string name="no_local_audio_found">Nessun file audio trovato su questo dispositivo</string>
+    <string name="no_internet_connection">Nessuna connessione a internet</string>
+    <string name="youtube_request_rejected">Request rejected. Try again.</string>
+    <string name="something_went_wrong">Qualcosa è andato storto</string>
+    <string name="unknown_artist">Artista sconosciuto</string>
+    <string name="your_playlists">Le tue playlist</string>
+    <string name="about_artist">Informazioni sull\'artista</string>
+    <string name="about_album">Informazioni sull\'album</string>
+    <string name="nothing_matches">Niente corrisponde a “%1$s”</string>
+    <string name="close_search">Chiudi ricerca</string>
+    <string name="less">Meno</string>
+    <plurals name="songs_will_play_next">
+        <item quantity="one">%1$d brano sarà riprodotto dopo</item>
+        <item quantity="other">%1$d brani saranno riprodotti dopo</item>
+        <item quantity="many">%1$d brani saranno riprodotti dopo</item>
+    </plurals>
+    <plurals name="songs_added_to_queue">
+        <item quantity="one">Aggiunto %1$d brano alla coda</item>
+        <item quantity="other">Aggiunti %1$d brani alla coda</item>
+        <item quantity="many">Aggiunti %1$d brani alla coda</item>
+    </plurals>
+    <string name="like">Mi piace</string>
+    <string name="listenbrainz_token">Token ListenBrainz</string>
+    <string name="listenbrainz_token_description">Incolla il tuo token utente ListenBrainz per attivare lo scrobbling.</string>
+    <string name="lyrics_sources_order">Le sorgenti vengono provate in quest\'ordine. Trascina per riordinarle. Vince la prima sorgente con testi disponibili, a meno che i testi sillabici non siano prioritari.</string>
+    <string name="monthly_listeners">%1$s ascoltatori mensili</string>
+    <string name="no_playlists_yet">Ancora nessuna playlist. Usa la riga sopra per crearne una.</string>
+    <string name="no_tracks_here">Nessun brano qui</string>
+    <string name="one_hour">1 ora</string>
+    <string name="open_album">Apri album</string>
+    <string name="open_artist">Apri artista</string>
+    <string name="pause_after_a_while">Metti in pausa la riproduzione dopo un po\'</string>
+    <string name="pause_after_song">In pausa alla fine di questo brano</string>
+    <string name="pause_countdown">%1$s alla pausa della riproduzione</string>
+    <string name="playlist_name">Nome playlist</string>
+    <string name="prioritize_syllable_lyrics">Dai priorità ai testi sillabici</string>
+    <string name="prioritize_syllable_lyrics_subtitle">Continua a cercare oltre una corrispondenza sincronizzata per riga per trovare testi parola per parola</string>
+    <string name="quality_hourly">%1$s · %2$s</string>
+    <string name="remove">Rimuovi</string>
+    <string name="remove_from_liked">Rimuovi da Musica che mi piace</string>
+    <string name="remove_from_playlist">Rimuovi da questa playlist</string>
+    <string name="rename_playlist">Rinomina playlist</string>
+    <string name="reorder_songs">Riordina brani</string>
+    <string name="save_order">Salva</string>
+    <string name="reset_to_default">Ripristina predefiniti</string>    <string name="save_name">Salva nome</string>
+    <string name="search_this_list">Cerca in questo elenco</string>
+    <string name="share">Condividi</string>
+    <string name="sleep_timer">Timer di spegnimento</string>
+    <string name="sleep_timer_custom">Personalizzato</string>
+    <string name="start_sleep_timer">Avvia timer</string>
+    <string name="sources_subtitle">Da dove proviene l\'audio e l\'ordine usato</string>
+    <string name="close_replay">Chiudi Replay</string>
+    <string name="couldnt_draw_picture">Impossibile creare l\'immagine</string>
+    <string name="default_replay_holder">Ascoltatore CosBeats</string>
+    <string name="different_albums">Album diversi</string>
+    <string name="hour_am">%1$d di mattina</string>
+    <string name="hour_pm">%1$d di sera</string>
+    <string name="hours_minutes_short">%1$dh %2$dm</string>
+    <string name="listen_most_around">Ascolti soprattutto verso le %1$s.</string>
+    <string name="lyrics_share_title">Condividi il testo</string>
+    <string name="lyrics_share_description">I versi che hai scelto, impaginati su una scheda con la copertina.</string>
+    <string name="lyrics_share_story">Trasforma in storia</string>
+    <string name="lyrics_share_story_revert">Torna alla scheda</string>
+    <string name="listening_shape">Il tuo andamento di ascolto</string>
+    <string name="member_since_value">Membro da %1$s</string>
+    <string name="midday">mezzogiorno</string>
+    <string name="midnight">mezzanotte</string>
+    <string name="minutes">Minuti</string>
+    <string name="minutes_grouped_short">%1$s min</string>
+    <string name="minutes_listened">Minuti ascoltati</string>
+    <string name="minutes_short">%1$d min</string>
+    <string name="not_enough_listening">Non hai ancora ascoltato abbastanza</string>
+    <string name="not_enough_this_month">Ascolta qualche altro brano questo mese per sbloccare il tuo Replay.</string>
+    <string name="replay_across"> su </string>
+    <string name="replay_album_end"> ha catturato la tua attenzione.</string>
+    <string name="replay_album_focus">Un album</string>
+    <string name="replay_album_start">Questa volta, </string>
+    <string name="replay_artist_end"> è tornato più e più volte.</string>
+    <string name="replay_artist_focus">Un artista</string>
+    <string name="replay_artist_start">Per tutto il mese, </string>
+    <string name="replay_empty_description">Ascolta ancora un po\' e CosBeats trasformerà la tua cronologia in un Replay.</string>
+    <string name="replay_habits_middle"> da </string>
+    <string name="replay_habits_start">Hai esplorato </string>
+    <string name="replay_hours_across">%1$s ore</string>
+    <string name="replay_intro_end"> è pronto.</string>
+    <string name="replay_intro_start">Il tuo </string>
+    <string name="replay_minutes_end"> con la musica.</string>
+    <string name="replay_minutes_start">Hai passato </string>
+    <plurals name="replay_minutes_unit">
+        <item quantity="one">%1$s minuto</item>
+        <item quantity="other">%1$s minuti</item>
+        <item quantity="many">%1$s minuti</item>
+    </plurals>
+    <string name="replay_private_counting">Creato privatamente dalla tua cronologia di ascolto su questo dispositivo</string>
+    <string name="replay_share_card_description">Una scheda curata con i tuoi principali momenti di ascolto.</string>
+    <string name="replay_share_summary_description">Un quadro completo con brani, artisti, album, generi e abitudini.</string>
+    <string name="replay_songs_end"> hanno riempito il tuo mese.</string>
+    <string name="replay_songs_start">In totale, </string>
+    <string name="replay_summary_start">Il tuo ascolto ha avuto un </string>
+    <string name="saved">Salvato</string>
+    <string name="saved_bang">Salvato!</string>
+    <string name="share_my_replay">Condividi il mio Replay</string>
+    <string name="share_your_lyrics">Invia la tua scheda di testo</string>
+    <string name="share_your_replay">Condividi il tuo Replay</string>
+    <string name="tap_share_for_picture">Tocca Condividi per creare un\'immagine</string>
+    <string name="top_album">Album più ascoltato</string>
+    <string name="top_artist">Artista più ascoltato</string>
+    <string name="top_song">Brano più ascoltato</string>
+    <string name="when_you_listen_the_most">Quando ascolti di più</string>
+    <string name="your_biggest_day">Il tuo giorno più intenso: %1$s</string>
+    <string name="your_lyrics_card">La tua scheda di testo</string>
+    <string name="your_replay">Il tuo Replay</string>
+    <plurals name="replay_artist_count">
+        <item quantity="one">%1$s artista</item>
+        <item quantity="other">%1$s artisti</item>
+        <item quantity="many">%1$s artisti</item>
+    </plurals>
+    <plurals name="replay_play_count">
+        <item quantity="one">%1$s riproduzione</item>
+        <item quantity="other">%1$s riproduzioni</item>
+        <item quantity="many">%1$s riproduzioni</item>
+    </plurals>
+    <plurals name="replay_song_count">
+        <item quantity="one">%1$s brano</item>
+        <item quantity="other">%1$s brani</item>
+        <item quantity="many">%1$s brani</item>
+    </plurals>
+    <string name="all_audio_folders">Tutte le cartelle audio</string>
+    <string name="local_music_folder">Cartella musica locale</string>
+    <string name="sort_music">Ordina musica</string>
+    <string name="sort_title_ascending">Alfabetico (A-Z)</string>
+    <string name="sort_title_descending">Alfabetico (Z-A)</string>
+    <string name="sort_date_added">Data aggiunta (più recenti prima)</string>
+    <string name="sort_date_modified">Data modifica (più recenti prima)</string>
+    <string name="use_all_audio_folders">Usa tutte le cartelle audio</string>
+    <string name="use_all_audio_folders_subtitle">Rimuove il limite delle cartelle e cerca musica in tutto il dispositivo</string>
+    <string name="album">album</string>
+    <string name="artist">artista</string>
+    <string name="webdav">WebDAV</string>
+    <string name="webdav_subtitle">Musica sul tuo server</string>
+    <string name="webdav_not_configured">Non configurato</string>
+    <string name="webdav_empty">Nessun file audio trovato sul server WebDAV. Controlla l\'URL nelle Impostazioni.</string>
+    <string name="webdav_description">Collega CosBeats a una cartella musicale WebDAV: la tua cartella Musica di Nextcloud o qualsiasi server compatibile WebDAV.</string>
+    <string name="webdav_server_url_hint">https://cloud.example.com/remote.php/dav/files/user/Music</string>
+    <string name="webdav_test_failed">Impossibile raggiungerlo: %1$s</string>
+    <string name="upload_to_webdav">Carica su WebDAV</string>
+    <string name="webdav_conflict_title">«%1$s» è già sul server</string>
+    <string name="webdav_conflict_message">Sovrascriverlo o tenere entrambe le copie?</string>
+    <string name="webdav_overwrite">Sovrascrivi</string>
+    <string name="webdav_keep_both">Tieni entrambi</string>
+    <string name="webdav_skip">Salta</string>
+    <string name="webdav_apply_to_all">Applica a tutti</string>
+    <string name="webdav_upload_summary">%1$d caricati · %2$d saltati · %3$d non riusciti</string>
+    <string name="smb">SMB</string>
+    <string name="smb_subtitle">Musica su una condivisione di rete</string>
+    <string name="smb_not_configured">Non configurato</string>
+    <string name="smb_empty">Nessun file audio trovato sulla condivisione SMB. Controlla il server nelle Impostazioni.</string>
+    <string name="smb_description">Collega CosBeats a una cartella musicale condivisa: un NAS o una condivisione Windows via SMB.</string>
+    <string name="smb_server_hint">nas.local or 192.168.1.10:4445</string>
+    <string name="smb_share_hint">Nome condivisione, es. Music</string>
+    <string name="smb_folder_hint">Cartella (facoltativa)</string>
+    <string name="smb_test_failed">Impossibile raggiungerlo: %1$s</string>
+    <string name="playlist">playlist</string>
+    <string name="open">Apri</string>
+    <string name="open_playlist">Apri playlist</string>
+    <string name="pin">Fissa</string>
+    <string name="unpin">Rimuovi fissaggio</string>
+    <string name="rename">Rinomina</string>
+    <string name="delete_playlist">Elimina playlist</string>
+    <string name="delete_playlist_confirmation">Eliminare “%1$s”? Tocca di nuovo per confermare.</string>
+    <string name="no_lyrics_sources_enabled">Nessuna. I testi non verranno recuperati.</string>
+    <string name="song_cache_large_subtitle">Mantiene fino a %1$s di audio scaricato sul disco. Questo può occupare una quota significativa dello spazio libero.</string>
+    <string name="song_cache_limit_subtitle">Mantiene l\'audio scaricato sul disco per ricerca istantanea e replay</string>
+    <string name="swipe_plays_next">Scorrere un brano lo riproduce come successivo</string>
+    <string name="swipe_adds_to_queue">Quando disattivato, scorrere aggiunge il brano alla fine della coda</string>
+    <string name="import_backup_warning">Questo sostituisce le impostazioni e la cronologia di ascolto di questo dispositivo con il contenuto del file. Esporta prima i dati attuali se vuoi conservarli.</string>
+    <string name="export_succeeded">Impostazioni e %1$s esportati</string>
+    <string name="export_failed">Esportazione non riuscita: %1$s</string>
+    <string name="import_succeeded">%1$s importati da v%2$s</string>
+    <string name="import_failed">Importazione non riuscita: %1$s</string>
+    <string name="unknown_error">errore sconosciuto</string>
+    <string name="no_listening_history">nessuna cronologia di ascolto</string>
+    <plurals name="listening_month_count">
+        <item quantity="one">%1$d mese di ascolto</item>
+        <item quantity="other">%1$d mesi di ascolto</item>
+        <item quantity="many">%1$d mesi di ascolto</item>
+    </plurals>
+    <string name="no_local_albums">Niente qui appartiene ancora a un album o playlist. Scarica un album o una playlist completa e apparirà qui.</string>
+    <string name="play_your_replay">Riproduci il tuo Replay</string>
+    <string name="counted_on_device_with_cosbeats">Conteggiato su questo dispositivo con CosBeats</string>
+    <string name="this_month">Questo mese</string>
+    <string name="this_year">Quest\'anno</string>
+    <string name="all_time">Sempre</string>
+    <string name="vietnamese">Vietnamita</string>
+
+
+    <string name="blur_unfocused_lyrics">Sfoca testi non a fuoco</string>
+
+    <string name="blur_unfocused_lyrics_subtitle">Mantiene l\'attenzione sulla riga corrente</string>
+
+
+
+
+
+    <string name="player_theme">Tema del lettore</string>
+    <string name="player_theme_default">Ambient</string>
+    <string name="player_theme_legacy">Classic</string>
+    <string name="player_theme_simple">Blur</string>
+
+
+    <string name="output_precision">Precisione di uscita</string>
+
+    <string name="prefer_usb_dac">Preferisci DAC USB</string>
+    <string name="loudness_normalization">Normalizzazione del volume</string>
+    <string name="loudness_normalization_subtitle">Porta ogni brano alla stessa intensità sonora</string>
+    <string name="loudness_off_on_speaker">Disattiva sull\'altoparlante del telefono</string>
+    <string name="pipeline_loudness_gain">Guadagno</string>
+    <string name="pipeline_loudness_measured">Misurata</string>
+    <string name="pipeline_bit_exact">Bit-exact</string>
+    <string name="loudness_gain_db">%1$s dB</string>
+    <string name="loudness_lufs">%1$s LUFS</string>
+
+    <string name="sort_date_added_toggle">Data di aggiunta</string>
+
+    <string name="sort_library">Ordina</string>
+
+
+
+    <string name="sort_date_added_oldest">Data di aggiunta (meno recenti prima)</string>
+
+
+    <string name="sort_songs">Ordina brani</string>
+
+    <string name="sort_default">Ordine predefinito</string>
+
+    <string name="pin_artist">Fissa artista</string>
+    <string name="unpin_artist">Rimuovi artista fissato</string>
+
+    <string name="upgrade_quality">Migliora qualità</string>
+
+
+    <string name="lyrics_offset">Lyrics offset</string>
+
+
+
+
+
+    <string name="settings_search_hint">Search settings</string>
+
+    <string name="settings_search_empty">No settings match “%1$s”</string>
+
+
+    <string name="content_preferences">Content Preferences</string>
+    <string name="hide_home_videos">Hide videos from Home</string>
+    <string name="hide_home_videos_subtitle">Shelves of only videos go too. Search, artists and playlists still show them</string>
+    <string name="square_video_thumbnails">Square video thumbnails</string>
+    <string name="square_video_thumbnails_subtitle">Show music videos as squares everywhere, including the player</string>
+    <string name="prefer_music_only">Prefer music-only version</string>
+    <string name="prefer_music_only_subtitle">Music videos play as their audio version, and the next track in the queue is converted ahead of time so crossfade work</string>
+    <string name="smart_version_alignment">Allineamento audio intelligente</string>
+    <string name="smart_version_alignment_subtitle">Analizza le forme d\'onda per trovare l\'esatto punto di riproduzione corrispondente</string>
+
+    <string name="equalizer_footer">Shapes the sound inside CosBeats, before it reaches the system.</string>
+
+    <string name="equalizer_dynamic">Dynamic</string>
+
+    <string name="equalizer_manual">Manual</string>
+
+    <string name="equalizer_tone">Tone</string>
+
+    <string name="equalizer_tilt">Tilt</string>
+
+    <string name="equalizer_contour">Contour</string>
+
+    <string name="equalizer_broad">Broad</string>
+
+    <string name="equalizer_focused">Focused</string>
+
+    <string name="equalizer_broad_footer">Drag left for a warmer sound and right for a brighter one; down scoops the middle, up brings it forward. Broad moves wide stretches of the spectrum at once.</string>
+
+    <string name="equalizer_focused_footer">Drag left for a warmer sound and right for a brighter one; down scoops the middle, up brings it forward. Focused works on narrower stretches, so it changes less around what it moves.</string>
+
+    <string name="equalizer_preset">Preset</string>
+
+    <string name="equalizer_bands">Bands</string>
+
+    <string name="equalizer_bands_footer">Moving a band leaves the preset behind and the curve becomes your own.</string>
+
+    <string name="equalizer_reset">Reset all bands</string>
+
+    <string name="equalizer_balance">Balance</string>
+
+    <string name="equalizer_balance_left">L</string>
+
+    <string name="equalizer_balance_right">R</string>
+
+    <string name="equalizer_balance_footer">Shifts the sound towards one ear by quietening the other.</string>
+    <string name="equalizer_bitstream_title">Non attivo al momento</string>
+    <string name="equalizer_bitstream_subtitle">Questo brano viene inviato all\'uscita senza decodifica</string>
+    <string name="equalizer_bitstream_footer">L\'equalizzatore lavora sull\'audio decodificato. Questo brano passa come bitstream che il tuo dispositivo decodifica da solo, quindi qui non ci sono campioni da filtrare.</string>
+
+    <string name="system_equalizer">System equalizer</string>
+
+    <string name="system_equalizer_subtitle">Your device\'s own panel</string>
+
+    <string name="system_equalizer_footer">Runs after CosBeats\'s, on the whole audio session. Using both applies both.</string>
+
+    <string name="eq_preset_flat">Flat</string>
+
+    <string name="eq_preset_acoustic">Acoustic</string>
+
+    <string name="eq_preset_bass_boost">Bass boost</string>
+
+    <string name="eq_preset_bass_cut">Bass cut</string>
+
+    <string name="eq_preset_vocal">Vocal</string>
+
+    <string name="eq_preset_treble_boost">Treble boost</string>
+
+    <string name="eq_preset_treble_cut">Treble cut</string>
+
+    <string name="eq_preset_loudness">Loudness</string>
+
+    <string name="eq_preset_spoken_word">Spoken word</string>
+
+    <string name="eq_preset_electronic">Electronic</string>
+
+    <string name="eq_preset_rock">Rock</string>
+
+    <string name="eq_preset_hip_hop">Hip-hop</string>
+
+    <string name="eq_preset_jazz">Jazz</string>
+
+    <string name="eq_preset_classical">Classical</string>
+
+    <string name="eq_preset_small_speakers">Small speakers</string>
+
+    <string name="eq_preset_late_night">Late night</string>
+
+    <string name="eq_preset_custom">Custom</string>
+
+    <string name="translation_language">Translation language</string>
+
+    <string name="translation_language_description">The language the translate button turns lyrics into.</string>
+
+    <string name="translation_language_app_default">App language</string>
+
+    <string name="translation_language_subtitle">Follows the app language</string>
+
+    <string name="search_languages">Search languages</string>
+
+    <string name="no_languages_match">No languages match</string>
+
+
+
+    <string name="audio_pipeline">Audio Pipeline</string>
+    <string name="cast_dialog_title">Cast</string>
+    <string name="cast_dialog_subtitle">Play on a Chromecast or Google Cast speaker</string>
+    <string name="cast_searching">Looking for devices…</string>
+    <string name="cast_searching_hint">Your phone and the receiver need to be on the same Wi-Fi network.</string>
+    <string name="cast_device_connecting">Connecting…</string>
+    <string name="cast_device_connected">Casting</string>
+    <string name="cast_stop">Stop casting</string>
+    <string name="cast_track_unsupported">This track can\'t be cast</string>
+    <string name="cast_connect_failed">Couldn\'t connect to the receiver</string>
+    <string name="audio_pipeline_subtitle">Percorso del segnale in tempo reale, dal decoder all\'uscita</string>
+
+    <string name="pipeline_track_info">Track Info</string>
+
+    <string name="pipeline_decoder">Decoder</string>
+
+    <string name="pipeline_resampler">Resampler</string>
+
+    <string name="pipeline_dsp">DSP</string>
+
+    <string name="pipeline_output_device">Output Device</string>
+
+    <string name="pipeline_source">Source</string>
+
+    <string name="pipeline_format">Format</string>
+
+    <string name="pipeline_bit_depth">Bit Depth</string>
+
+    <string name="pipeline_sample_rate">Sample Rate</string>
+
+    <string name="pipeline_bitrate">Bitrate</string>
+
+    <string name="pipeline_channels">Channels</string>
+
+    <string name="pipeline_decoder_name">Decoder Name</string>
+
+    <string name="pipeline_io_rate">I/O Rate</string>
+
+    <string name="pipeline_type">Type</string>
+
+    <string name="pipeline_cutoff">Cutoff</string>
+
+    <string name="pipeline_quality">Quality</string>
+
+    <string name="pipeline_pcm_format">PCM Format</string>
+
+    <string name="pipeline_eq_preset">EQ Preset</string>
+
+    <string name="pipeline_stereo_expand">Stereo Expand</string>
+
+    <string name="pipeline_buffers">Buffers</string>
+
+    <string name="pipeline_output_api">Output API</string>
+
+    <string name="pipeline_device_name">Device Name</string>
+
+
+
+    <string name="shared_link">Shared link</string>
+
+    <string name="song_will_play_next">Song will play next</string>
+
+    <string name="song_added_to_queue">Song added to queue</string>
+    <string name="song_added_to_playlist">Aggiunto alla playlist</string>
+    <string name="song_already_in_playlist">Già nella playlist</string>
+    <plurals name="add_to_playlists_count">
+        <item quantity="one">Aggiungi a %1$d playlist</item>
+        <item quantity="other">Aggiungi a %1$d playlist</item>
+        <item quantity="many">Aggiungi a %1$d playlist</item>
+    </plurals>
+    <plurals name="added_to_playlists_notice">
+        <item quantity="one">Aggiunto a %1$d playlist</item>
+        <item quantity="other">Aggiunto a %1$d playlist</item>
+        <item quantity="many">Aggiunto a %1$d playlist</item>
+    </plurals>
+    <string name="cached_songs">Brani in cache</string>
+    <string name="cached_songs_subtitle">Brani di CosBeats e High Quality nella cache dei brani</string>
+    <string name="cached_songs_empty">Ancora nessun brano in cache. I brani che riproduci da CosBeats o High Quality appariranno qui.</string>
+    <string name="cached_song_partial">Parziale</string>
+    <string name="remove_from_cache">Rimuovi dalla cache</string>
+    <string name="cached_song_remove">Rimuovi</string>
+    <string name="removed_from_cache">Rimosso dalla cache dei brani</string>
+    <string name="show_cache_folder">Mostra cartella dei brani in cache</string>
+    <string name="show_cache_folder_subtitle">Aggiunge alla Libreria una cartella con i brani di CosBeats e High Quality conservati nella cache</string>
+    <string name="song_cache_unlimited">Illimitata</string>
+    <string name="song_cache_unlimited_subtitle">Nessun limite. L’audio in cache può crescere fino a riempire la memoria.</string>
+    <string name="clear_song_cache_title">Svuotare la cache dei brani?</string>
+    <string name="clear_song_cache_warning">Tutti i brani in cache verranno eliminati e la cartella dei brani in cache verrà svuotata. Verranno riprodotti di nuovo in streaming la prossima volta.</string>
+    <string name="local_playlist_subtitle">%1$d brani · Su questo dispositivo</string>
+    <string name="recent_album">Album recente</string>
+    <string name="recent_ep">EP recente</string>
+    <string name="recent_single">Singolo recente</string>
+    <string name="app_icon">Icona dell’app</string>
+    <string name="app_icon_default">Predefinita</string>
+    <string name="show_queue_history">Mostra cronologia della coda</string>
+    <string name="show_queue_history_subtitle">Mostra fino a 25 brani riprodotti sopra «In riproduzione» nella coda</string>
+    <string name="not_enough_this_week">Ascolta ancora qualche brano questa settimana per sbloccare il tuo Replay.</string>
+    <string name="replay_artist_start_week">Per tutta la settimana, </string>
+    <string name="replay_songs_end_week"> hanno riempito la tua settimana.</string>
+    <string name="replay_summary_end_week">settimana</string>
+    <string name="replay_this_week">Questa settimana</string>
+    <string name="replay_period_weekly">Settimanale</string>
+    <string name="replay_period_monthly">Mensile</string>
+    <string name="replay_period_yearly">Annuale</string>
+    <string name="replay_period_lifetime">Di sempre</string>
+    <string name="onboarding_next">Avanti</string>
+    <string name="onboarding_back">Indietro</string>
+    <string name="song_info">Informazioni sul brano</string>
+    <string name="song_info_album">Album</string>
+    <string name="song_info_release_date">Data di uscita</string>
+    <string name="song_info_views">Riproduzioni / visualizzazioni</string>
+    <string name="song_info_likes">Mi piace</string>
+    <string name="song_info_comments">Commenti</string>
+    <string name="song_info_unavailable">Non disponibile</string>
+    <string name="song_info_error">Impossibile caricare alcune informazioni.</string>
+    <string name="song_info_retry">Riprova</string>
+    <string name="no_audio_version">No audio version found for this video</string>
+    <string name="no_video_version">No video version found for this song</string>
+    <string name="opened_file">File aperto</string>
+    <string name="folders">Cartelle</string>
+    <string name="folder">Cartella</string>
+    <string name="no_local_folders">Nessuna cartella con musica</string>
+    <string name="offline_playlist_empty">Questa playlist è ancora vuota. Aggiungi brani dal loro menu.</string>
+    <string name="offline_liked_empty">I brani che ti piacciono su questo dispositivo compaiono qui</string>
+    <string name="saved_on_this_device">Salvata su questo dispositivo</string>
+    <string name="find_your_mood">Trova il tuo mood</string>
+    <string name="progressive_blur">Sfocatura progressiva</string>
+    <string name="glass_performance">Prestazioni migliori per il vetro</string>
+    <string name="font">Carattere</string>
+    <string name="font_manrope">Manrope (Predefinito)</string>
+    <string name="font_geist">Geist</string>
+    <string name="bit_perfect_output">Uscita bit-perfect</string>
+    <string name="bit_perfect_bypassed_footer">L\'uscita bit-perfect è pronta, quindi le impostazioni in grigio vengono ignorate. Tornano a funzionare quando il DAC viene scollegato o la modalità è disattivata.</string>
+    <string name="bit_perfect_sheet_warning">Invia il brano al DAC senza modifiche. Equalizzatore, normalizzazione del volume, dissolvenza incrociata, velocità di riproduzione e volume di CosBeats vengono ignorati.</string>
+    <string name="bit_perfect_mode_off_subtitle">L\'audio passa dal mixer di Android e dagli effetti di CosBeats.</string>
+    <string name="bit_perfect_mode_usb_android">DAC USB</string>
+    <string name="bit_perfect_mode_usb_android_subtitle">Android 14 apre il DAC alla frequenza e alla profondità di bit di ciascun brano, senza mixaggio né ricampionamento.</string>
+    <string name="bit_perfect_requires_android_14">Richiede Android 14 o versioni successive</string>
+    <string name="bit_perfect_mode_dap_exclusive">DAC integrato (AAudio esclusivo)</string>
+    <string name="bit_perfect_mode_dap_exclusive_subtitle">Per lettori musicali con DAC proprio. Apre l\'uscita cuffie o linea in esclusiva alla frequenza di ciascun brano. Non tutti i dispositivi concedono la modalità esclusiva.</string>
+    <string name="bit_perfect_requires_android_8_1">Richiede Android 8.1 o versioni successive</string>
+    <string name="bit_perfect_mode_usb_direct">DAC USB (driver diretto)</string>
+    <string name="bit_perfect_mode_usb_direct_subtitle">CosBeats gestisce direttamente il DAC, su qualsiasi versione di Android, e ne imposta il volume sul DAC. Richiede l\'autorizzazione USB. Può essere molto più forte dell\'uscita normale.</string>
+    <string name="dac_volume">Volume del DAC</string>
+    <string name="dac_volume_subtitle">Impostato sul DAC stesso; la musica non viene riscalata</string>
+    <string name="usb_allow_fixed_volume">Consenti DAC senza controllo del volume</string>
+    <string name="usb_allow_fixed_volume_subtitle">Altrimenti questo DAC riproduce tramite l\'uscita normale</string>
+    <string name="usb_allow_fixed_volume_confirm_title">Riprodurre a piena scala?</string>
+    <string name="usb_allow_fixed_volume_confirm_message">CosBeats non può impostare il volume di questo tipo di DAC, quindi riproduce a piena scala e solo la sua manopola, se presente, controlla il livello. Può essere pericolosamente forte con cuffie sensibili.</string>
+    <string name="convert_for_limited_dac">Converti per DAC meno potenti</string>
+    <string name="convert_for_limited_dac_subtitle">Converte i brani oltre il limite del tuo DAC nel suo formato più alto. I brani potrebbero impiegare più tempo ad avviarsi e non saranno bit-perfect rispetto all\'originale.</string>
+    <string name="bit_perfect_confirm_title">Attivare l\'uscita bit-perfect?</string>
+    <string name="bit_perfect_confirm_message">Il DAC riceve la musica a piena scala e i tasti del volume del telefono potrebbero smettere di funzionare. Abbassa il DAC o l\'amplificatore prima di riprodurre.</string>
+    <string name="bit_perfect_status_active">%1$s · %2$s kHz · %3$d bit</string>
+    <string name="bit_perfect_status_dac_limited">%1$s · %2$s kHz · %3$d bit · massimo del DAC, convertito dal formato di questo brano</string>
+    <string name="bit_perfect_status_inexact">%1$s · non esatto: questa sorgente non è PCM lossless</string>
+    <string name="bit_perfect_status_waiting">In attesa di un brano lossless su un\'uscita supportata</string>
+    <string name="bit_perfect_status_unavailable">Non disponibile per questo brano (%1$s)</string>
+    <string name="play_next">Riproduci dopo</string>
+    <string name="subscribers">%1$s iscritti</string>
+    <string name="turn_off_timer">Disattiva timer</string>
+    <plurals name="minute_count">
+        <item quantity="one">%1$d minuto</item>
+        <item quantity="other">%1$d minuti</item>
+        <item quantity="many">%1$d minuti</item>
+    </plurals>
+    <string name="biggest_day_note">Il tuo giorno più intenso è stato %1$s con %2$s di ascolto.</string>
+    <string name="listening">Ascolto</string>
+    <string name="app_and_library">App e libreria</string>
+    <string name="advanced_audio">Audio avanzato</string>
+    <string name="advanced">Avanzato</string>
+    <string name="library_and_downloads">Libreria e download</string>
+    <string name="playback_home_subtitle">Dissolvenza, coda, video, testi</string>
+    <string name="advanced_audio_subtitle">DAC, bit-perfect, formato di uscita</string>
+    <string name="appearance_home_subtitle">Tema, layout del lettore, movimento</string>
+    <string name="library_and_downloads_subtitle">File locali, cartelle di rete, cache</string>
+    <string name="your_data_subtitle">Insights, scrobbling, backup</string>
+    <string name="on">Attivo</string>
+    <string name="autoplay">Riproduzione automatica</string>
+    <string name="autoplay_subtitle">Continua a riprodurre musica simile quando la coda finisce</string>
+    <string name="on_device">Sul dispositivo</string>
+    <string name="network_folders">Cartelle di rete</string>
+    <string name="downloads_and_storage">Download e archiviazione</string>
+    <string name="music_videos">Video musicali</string>
+    <string name="lyrics">Testi</string>
+    <string name="app">App</string>
+    <string name="player">Lettore</string>
+    <string name="motion_and_effects">Movimento ed effetti</string>
+    <string name="output">Uscita</string>
+    <string name="bit_perfect_section">Bit-perfect</string>
+    <string name="processing">Elaborazione</string>
+    <string name="listening_history">Cronologia di ascolto</string>
+    <string name="backup">Backup</string>
+    <string name="advanced_audio_intro">Per DAC USB e apparecchi audio esterni. L’uscita bit-perfect bypassa l’equalizzatore, la normalizzazione del volume, la dissolvenza e il volume; con cuffie o altoparlanti normali puoi ignorare questa sezione.</string>
+    <string name="download">Download</string>
+    <string name="downloading">Downloading…</string>
+    <string name="download_failed">Download failed</string>
+    <string name="downloaded">Downloaded</string>
+    <string name="saved_to_downloads">Saved to Downloads</string>
+    <string name="downloads">Downloads</string>
+    <string name="downloads_folder_subtitle">%1$d songs • In app</string>
+    <string name="downloads_empty">No downloaded songs yet. Use Download from a song’s menu.</string>
+    <string name="download_removed">Download removed</string>
+    <string name="delete_downloads">Delete downloads</string>
+    <string name="delete_downloads_subtitle">Remove downloaded songs stored inside the app</string>
+    <string name="delete_downloads_confirm_title">Delete downloads?</string>
+    <string name="delete_downloads_confirm_message">All downloaded songs will be removed from the app. They will need a connection to stream again.</string>
+    <string name="downloads_deleted">Downloads deleted</string>
+
+    <!-- Music import -->
+    <string name="import_music_title">Importa musica</string>
+    <string name="import_music_group">Importa musica</string>
+    <string name="import_music_row">Importa da Spotify o YouTube</string>
+    <string name="import_music_row_subtitle">Aggiungi playlist, album e brani che ti piacciono alla tua libreria</string>
+    <string name="import_music_settings_status_progress">Importazione… %1$d%%</string>
+    <string name="import_music_settings_status_review">Pronto per la revisione</string>
+    <string name="import_music_settings_status_failed">L\'importazione richiede attenzione</string>
+    <string name="import_link_placeholder">Incolla una playlist Spotify o YouTube o un collegamento all\'album</string>
+    <string name="import_link_button">Collegamento all\'importazione</string>
+    <string name="import_link_invalid">Incolla un collegamento a una playlist o a un album di Spotify o YouTube.</string>
+    <string name="import_link_section">Importa da un collegamento</string>
+    <string name="import_link_subtitle">Playlist e album pubblici di Spotify o playlist e album di YouTube. Non è necessario effettuare l\'accesso.</string>
+    <string name="import_file_section">Importa da un file</string>
+    <string name="import_file_subtitle">Esportazione dell\'account Spotify, Exportify CSV/ZIP o Google Takeout ZIP.</string>
+    <string name="import_choose_file">Scegli file</string>
+    <string name="import_help_title">Da dove provengono le esportazioni?</string>
+    <string name="import_help_spotify">Spotify: Account → Privacy → Scarica i tuoi dati o esporta brani e playlist preferiti come CSV con Exportify. Gli album salvati funzionano meglio tramite il collegamento all\'album.</string>
+    <string name="import_help_youtube">YouTube Musica: takeout.google.com → YouTube e YouTube Musica. CosBeats legge direttamente i file archiviati; non c\'è bisogno di decomprimere.</string>
+    <string name="import_help_files">I file vengono elaborati su questo dispositivo. Solo i titoli dei brani e gli artisti vengono inviati a YouTube Music per trovare corrispondenze riproducibili.</string>
+    <string name="import_in_progress">In corso</string>
+    <string name="import_recent">Importazioni recenti</string>
+    <string name="import_no_jobs">Niente ancora importato. Incolla un collegamento pubblico o scegli un file di esportazione per iniziare.</string>
+    <string name="import_start_failed">Impossibile avviare l\'importazione: %1$s</string>
+    <string name="import_save_failed">Impossibile salvare l\'importazione: %1$s</string>
+    <string name="import_cancel">Annulla</string>
+    <string name="import_cancel_import">Annulla l\'importazione</string>
+    <string name="import_retry">Riprova</string>
+    <string name="import_remove">Rimuovi</string>
+    <string name="import_review_back">Tutte le importazioni</string>
+    <string name="import_review_heading">Esamina l\'importazione</string>
+    <string name="import_review_hint">Le corrispondenze forti vengono selezionate automaticamente. Controlla quelli contrassegnati come Revisione, deseleziona tutto ciò che non desideri, quindi aggiungi la raccolta alla tua libreria.</string>
+    <string name="import_add_to_library">Aggiungi alla libreria</string>
+    <string name="import_matched">Abbinato</string>
+    <string name="import_review">Recensione</string>
+    <string name="import_not_found">Non trovato</string>
+    <string name="import_skipped">Saltato</string>
+    <string name="import_source_spotify">Spotify</string>
+    <string name="import_source_youtube">YouTube</string>
+    <string name="import_kind_playlist">Playlist</string>
+    <string name="import_kind_album">Album</string>
+    <string name="import_partial_warning">Era disponibile solo una parte di questa raccolta: %1$s</string>
+    <string name="import_update_title">Aggiornare la raccolta esistente?</string>
+    <string name="import_update_message">Una raccolta proveniente da questa fonte è già nella tua libreria. L\'aggiornamento sostituisce le tracce con questa importazione mantenendo il titolo locale. Puoi anche aggiungerlo come copia separata.</string>
+    <string name="import_update_existing">Aggiorna esistente</string>
+    <string name="import_import_as_new">Aggiungi come nuova copia</string>
+    <string name="import_added_title">Aggiunto alla tua libreria</string>
+    <string name="import_added_summary">%1$d tracce aggiunte a %2$d raccolte.</string>
+    <string name="import_open_collection">Apri</string>
+    <string name="import_done">Fatto</string>
+    <string name="import_choose_candidate_title">Scegli una partita</string>
+    <string name="import_choose_candidate_subtitle">Scegli la registrazione che desideri riprodurre. Questa scelta viene salvata per l\'importazione.</string>
+    <string name="import_no_candidates">Non sono state trovate corrispondenze alternative per questa traccia.</string>
+    <string name="import_queued">In attesa di importare…</string>
+    <string name="import_cancelled">Importazione annullata</string>
+    <string name="import_job_tracks">%1$d di %2$d tracce incluse</string>
+    <string name="import_job_ready_summary">%1$d pronto · %2$d da rivedere · %3$d non trovato</string>
+    <string name="import_to_library">Importa nella libreria</string>
+    <string name="about_cosbeats">Informazioni su CosBeats</string>
+    <string name="about_source_code">Codice sorgente</string>
+    <string name="about_source_code_subtitle">Codice sorgente GPL-3.0 e note di rilascio su GitHub</string>
+    <string name="about_license">Licenza e crediti</string>
+    <string name="about_license_subtitle">GNU GPL v3, credito a BitChord e avvisi di terze parti</string>
+    <string name="about_privacy">Informativa sulla privacy</string>
+    <string name="about_privacy_subtitle">Cosa resta sul dispositivo e cosa ne esce</string>
+    <string name="about_link_failed">Nessun browser disponibile per aprire questo link</string>
+    <string name="about_third_party_notices">Avvisi di terze parti</string>
+    <string name="based_on_bitchord">Basato su BitChord, di Kushagra Singh e collaboratori</string>
+</resources>

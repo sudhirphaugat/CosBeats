@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  values-he and values-id are canonical BCP-47 tags, resolve on API 26+, and
+  match localeConfig and the in-app language picker. Lint's LocaleFolder check
+  still asks for Java's deprecated iw/in aliases; ignore it for these folders.
+-->
+<lint>
+    <!-- The wrapper tracks the Gradle version AGP 8.10.1 is tested with;
+         upgrading it is a deliberate Android-toolchain change. -->
+    <issue id="AndroidGradlePluginVersion" severity="ignore" />
+    <!-- KSP 2.3 requires AGP 8.12; this project pins AGP 8.10.1 with a
+         patched R8 for the debug dexing fix described in build.gradle.kts. -->
+    <issue id="KaptUsageInsteadOfKsp" severity="ignore" />
+    <issue id="LocaleFolder">
+        <ignore path="src/main/res/values-he" />
+        <ignore path="src/main/res/values-id" />
+    </issue>
+</lint>

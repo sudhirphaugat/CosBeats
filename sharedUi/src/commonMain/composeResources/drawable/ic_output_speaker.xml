@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Solar Icons speaker-linear (480 Design, CC BY 4.0) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="butt"
+        android:strokeLineJoin="miter"
+        android:pathData="M4 10c0 -3.771 0 -5.657 1.172 -6.828S8.229 2 12 2s5.657 0 6.828 1.172S20 6.229 20 10v4c0 3.771 0 5.657 -1.172 6.828S15.771 22 12 22s-5.657 0 -6.828 -1.172S4 17.771 4 14z" />
+    <path
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="butt"
+        android:strokeLineJoin="miter"
+        android:pathData="M14 7.5a2,2 0 1 1 -4,0a2,2 0 0 1 4,0Zm1 8a3,3 0 1 1 -6,0a3,3 0 0 1 6,0Z" />
+</vector>

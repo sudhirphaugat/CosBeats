@@ -1,0 +1,5 @@
+native/ffmpeg/build.sh text eol=lf
+scripts/export-public.sh export-ignore
+playstore-assets export-ignore
+playstore-assets/** export-ignore
+docs/privacy-policy.html export-ignore
