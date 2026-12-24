@@ -1830,10 +1830,11 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 // and never takes the YouTube path — warming either half of
                 // this for one would be work nothing asks for.
                 if (SourceRegistry.parseTrackKey(audio.videoId) != null) return@runCatching
-                // JioSaavn first, on the same reasoning as the queue's
-                // read-ahead: it is the copy that will actually be played if it
-                // has the track, so warming YouTube's URL instead warms the one
-                // that loses. Pinned through [StreamChoice] so playback opens
+                // Ranked substitutes first, on the same reasoning as the
+                // queue's read-ahead: the winning substitute is the copy that
+                // will actually be played if one has the track, so warming
+                // YouTube's URL instead warms the one that loses. Pinned
+                // through [StreamChoice] so playback opens
                 // this very stream rather than racing for it again — see
                 // [SourceResolver.prefetchSubstitute], which requires it.
                 val warmed = SourceResolver.prefetchSubstitute(
@@ -2247,8 +2248,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /**
-     * The Cached songs folder: the YouTube and JioSaavn tracks the song cache
-     * is holding, most recently played first. See [AudioCache.cachedSongs].
+     * The Cached songs folder: the YouTube and other source tracks the song
+     * cache is holding, most recently played first. See [AudioCache.cachedSongs].
      */
     private suspend fun cachedSongsState(): UiState<List<Song>> {
         val songs = AudioCache.cachedSongs().map { it.song }

@@ -201,7 +201,6 @@ const val EXTRA_BOUNDED_CONTEXT_CONTINUATION = "cosbeats.boundedContext.continua
 /** Session command used to smoothly swap the current track's version (film vs release). */
 const val ACTION_SWAP_VERSION = "com.cosbeats.music.action.SWAP_VERSION"
 const val EXTRA_SWAP_MEDIA_ITEM = "cosbeats.swap.media_item"
-const val EXTRA_PIN_ORIGINAL = "cosbeats.original.pin"
 
 /** Session command used by the media notification's and the 4×1 widget's Favorite button. */
 const val ACTION_TOGGLE_FAVORITE = "com.cosbeats.music.action.TOGGLE_FAVORITE"
@@ -211,37 +210,11 @@ const val ACTION_TOGGLE_SHUFFLE = "com.cosbeats.music.action.TOGGLE_SHUFFLE"
 
 /** Session actions exposed to Android Auto for the track that is playing. */
 const val ACTION_START_STATION = "com.cosbeats.music.action.START_STATION"
-const val ACTION_REVERT_TO_ORIGINAL = "com.cosbeats.music.action.REVERT_TO_ORIGINAL"
 const val ACTION_SWAP_TO_VERSION = "com.cosbeats.music.action.SWAP_TO_VERSION"
 
 /** Session commands bracketing an explicit radio queue replacement. */
 const val ACTION_BEGIN_RADIO_QUEUE = "com.cosbeats.music.action.BEGIN_RADIO_QUEUE"
 const val ACTION_COMMIT_RADIO_QUEUE = "com.cosbeats.music.action.COMMIT_RADIO_QUEUE"
-
-/** Session command behind the player menu's "Upgrade quality". */
-const val ACTION_UPGRADE_QUALITY = "com.cosbeats.music.action.UPGRADE_QUALITY"
-
-/**
- * App-side gate for explicit quality retries.
- *
- * Automatic upgrades never pass through this object. Returning the remaining
- * wait rather than a Boolean gives the log enough information to distinguish
- * a deliberate throttle from a search which failed to start.
- */
-internal class ManualUpgradeThrottle(private val cooldownMs: Long) {
-    private var lastAcceptedAtMs: Long? = null
-
-    @Synchronized
-    fun tryAcquire(nowMs: Long): Long {
-        val previous = lastAcceptedAtMs
-        if (previous != null) {
-            val remaining = cooldownMs - (nowMs - previous)
-            if (remaining > 0) return remaining
-        }
-        lastAcceptedAtMs = nowMs
-        return 0L
-    }
-}
 
 
 /** A full first page for an explicitly requested station. */
@@ -612,18 +585,14 @@ class PlaybackService : MediaLibraryService() {
     private val autoplayCommand = SessionCommand(ACTION_TOGGLE_AUTOPLAY, Bundle.EMPTY)
     private val shuffleCommand = SessionCommand(ACTION_TOGGLE_SHUFFLE, Bundle.EMPTY)
     private val startStationCommand = SessionCommand(ACTION_START_STATION, Bundle.EMPTY)
-    private val revertToOriginalCommand = SessionCommand(ACTION_REVERT_TO_ORIGINAL, Bundle.EMPTY)
     private val swapToVersionCommand = SessionCommand(ACTION_SWAP_TO_VERSION, Bundle.EMPTY)
     private val beginRadioQueueCommand = SessionCommand(ACTION_BEGIN_RADIO_QUEUE, Bundle.EMPTY)
     private val commitRadioQueueCommand = SessionCommand(ACTION_COMMIT_RADIO_QUEUE, Bundle.EMPTY)
-    private val upgradeQualityCommand = SessionCommand(ACTION_UPGRADE_QUALITY, Bundle.EMPTY)
     private val swapVersionCommand = SessionCommand(ACTION_SWAP_VERSION, Bundle.EMPTY)
 
     private var favoriteActionJob: Job? = null
     private var stationActionJob: Job? = null
     private var autoplayLoadJob: Job? = null
-    /** Rate limit for listener-requested retries; automatic upgrades do not touch it. */
-    private val manualUpgradeThrottle = ManualUpgradeThrottle(MANUAL_UPGRADE_COOLDOWN_MS)
     /** The upcoming ids read-ahead was last asked to warm, so an unchanged queue isn't asked again. */
     private var preferredPrefetchRequest: List<String>? = null
     private var autoplaySeed: String? = null
@@ -1366,95 +1335,6 @@ class PlaybackService : MediaLibraryService() {
                     .setHttpRequestHeaders(upgraded.headers)
                     .build()
             }
-            // High-quality-first: settle the resolver before opening the
-            // standard stream, so a 320 kbps copy plays from the first note
-            // instead of being swapped in mid-song. A miss is final for this
-            // open: the standard catalogue stream answers.
-            val existingChoice = StreamChoice.of(videoId)
-            val highQualityFirst =
-                !QualityUpgrade.hasAnsweredFor(videoId) &&
-                !StreamChoice.substitutesRefused(videoId) &&
-                (existingChoice == null || !StreamChoice.isSubstitute(videoId)) &&
-                SourceResolver.jioFirstEligible()
-            if (highQualityFirst) {
-                val target = SourceResolver.targetIn(dataSpec.uri)
-                val first = runBlocking(about) {
-                    withTimeoutOrNull(SourceResolver.JIO_FIRST_TIMEOUT_MS) {
-                        SourceResolver.jioFirst(target)
-                    }
-                }
-                // A high-quality answer is only usable if it is the same
-                // recording. The catalogues hold longer edits under the same
-                // title; when the answer is known to be the wrong length, do
-                // not use it at all and let the second look find the right one.
-                val wrongLength = first != null &&
-                    SourceResolver.knownWrongLength(target.durationSec, first.durationSec)
-                if (first != null && !wrongLength) {
-                    val sourceName = "High Quality"
-                    NerdStats.onSourceStream(videoId, first.format, sourceName)
-                    NerdStats.recordSource(videoId, sourceName)
-                    StreamChoice.remember(videoId, first, substituted = true)
-                    QualityUpgrade.markSettled(videoId)
-                    TrackLog.d(
-                        "Jio",
-                        "high-quality first: '${target.title}' at ${first.format.summary} " +
-                            "(${first.durationSec ?: "?"}s vs ${target.durationSec ?: "?"}s listed)",
-                        about = videoId,
-                    )
-                    return@Resolver dataSpec.buildUpon()
-                        .setUri(first.url.toUri())
-                        .setHttpRequestHeaders(first.headers)
-                        .build()
-                }
-                if (wrongLength) {
-                    TrackLog.w(
-                        "Jio",
-                        "high-quality first rejected: '${target.title}' runs " +
-                            "${first?.durationSec ?: "?"}s against ${target.durationSec ?: "?"}s listed " +
-                            "(tolerance ±${SourceResolver.upgradeSlackSec()}s); playing the standard stream " +
-                            "and looking for the correct-length copy",
-                        about = videoId,
-                    )
-                }
-                val streamUrl = try {
-                    runBlocking(about) {
-                        withTimeout(RESOLVE_TIMEOUT_MS) { StreamResolver.resolve(videoId) }
-                    }
-                } catch (e: TimeoutCancellationException) {
-                    throw java.io.IOException("Standard stream resolution timed out for $videoId", e)
-                }
-                val headers = StreamResolver.mediaHeadersFor(streamUrl)
-                NerdStats.recordSource(videoId, "Standard")
-                StreamChoice.remember(videoId, SourceStream(streamUrl, headers = headers), substituted = false)
-                if (wrongLength) {
-                    // Do not settle this track. It is not a source miss; the
-                    // source answered with a different edition. Leaving it
-                    // pending lets the second look search against the row's
-                    // duration and swap in the correct high-quality copy.
-                    val pending = QualityUpgrade.settledForLess(
-                        mediaId = videoId,
-                        target = target,
-                        playing = NerdStats.pickedBitrateKbps(videoId)?.let { StreamFormat(kbps = it) },
-                    )
-                    if (!pending) NerdStats.onLosslessRaceEnd(videoId)
-                } else {
-                    QualityUpgrade.markSettled(videoId)
-                }
-                TrackLog.d(
-                    "Jio",
-                    if (wrongLength) {
-                        "high-quality first had the wrong length for '${target.title}'; " +
-                            "playing the standard stream and looking for the correct copy"
-                    } else {
-                        "high-quality first found no provider copy for '${target.title}'; playing the standard stream"
-                    },
-                    about = videoId,
-                )
-                return@Resolver dataSpec.buildUpon()
-                    .setUri(streamUrl.toUri())
-                    .setHttpRequestHeaders(headers)
-                    .build()
-            }
             // A downloaded copy is *not* substituted here, deliberately. This
             // point is inside the HTTP-only half of the chain — below
             // DefaultDataSource, which has already given up on dispatching by
@@ -1492,23 +1372,6 @@ class PlaybackService : MediaLibraryService() {
                     NerdStats.onSourceStream(videoId, serving.format, sourceName)
                 }
                 NerdStats.recordSource(videoId, sourceName)
-                // Read-ahead can pin JioSaavn's quick 320kbps answer before
-                // this track becomes current.  It is the right answer for an
-                // immediate start, but it is not the final quality verdict:
-                // returning here used to bypass [resolveWithSourcePriority],
-                // the only path which calls [QualityUpgrade.settledForLess].
-                // Consequently a warmed track displayed its high-quality
-                // source but never kept the upgrading state or asked the
-                // source for its lossless copy.
-                //
-                // CosBeats-first has already settled the question: even a 320
-                // answer must not be upgraded later, or the mid-song blip
-                // returns on a track that was deliberately resolved first.
-                if (StreamChoice.isSubstitute(videoId) &&
-                    SourceRegistry.config(serving.sourceConfigId ?: "")?.kind == SourceKind.JIOSAAVN
-                ) {
-                    QualityUpgrade.markSettled(videoId)
-                }
                 // Only substituted, non-lossless choices need this. A pinned
                 // YouTube URL has no source result to promote, and a lossless
                 // source result already satisfies the request.
@@ -1804,14 +1667,9 @@ class PlaybackService : MediaLibraryService() {
             }.getOrNull()
         }
         StreamChoice.of(song.videoId)?.let { return it }
-        if (song.localUri != null || OriginalVersion.isPinned(song.videoId)) return null
+        if (song.localUri != null) return null
         val target = TrackMatcher.targetOf(song)
         if (target.title.isBlank() || target.isVideo) return null
-        if (SourceResolver.jioFirstEligible()) {
-            runCatching { SourceResolver.jioFirst(target) }
-                .getOrNull()
-                ?.let { return it }
-        }
         if (SourceResolver.canSubstituteForYouTube()) {
             return runCatching { SourceResolver.prefetchSubstitute(target) }.getOrNull()
         }
@@ -1985,7 +1843,7 @@ class PlaybackService : MediaLibraryService() {
     }
 
     /**
-     * Adds Radio/Revert for controllers with room for them, e.g. Android Auto.
+     * Adds Radio for controllers with room for it, e.g. Android Auto.
      * Stays on the standard previous/next buttons: Auto already has its own
      * transport row, and the notification preferences are mirrored into the
      * platform session it reads.
@@ -2000,19 +1858,7 @@ class PlaybackService : MediaLibraryService() {
                     .setDisplayName(getString(R.string.start_radio))
                     .build()
             }
-        val revert = current
-            ?.takeIf {
-                it.hasYouTubeOriginal() &&
-                    it.localUri == null &&
-                    !OriginalVersion.isPinned(it.videoId)
-            }
-            ?.let {
-                CommandButton.Builder(CommandButton.ICON_SYNC)
-                    .setSessionCommand(revertToOriginalCommand)
-                    .setDisplayName(getString(R.string.revert_to_original))
-                    .build()
-            }
-        return secondaryButtons() + listOfNotNull(station, revert)
+        return secondaryButtons() + listOfNotNull(station)
     }
 
     /** Android Auto / Automotive controllers currently connected to the session. */
@@ -2546,32 +2392,6 @@ class PlaybackService : MediaLibraryService() {
             reason = Player.MEDIA_ITEM_TRANSITION_REASON_PLAYLIST_CHANGED,
             alreadyAudible = true,
         )
-    }
-
-    /** Reopens the current song through YouTube and optionally remembers that choice. */
-    private fun revertCurrentToOriginal(pin: Boolean) {
-        val activePlayer = player ?: return
-        val index = activePlayer.currentMediaItemIndex
-        if (index !in 0 until activePlayer.mediaItemCount) return
-        val song = activePlayer.currentMediaItem?.toSong() ?: return
-        if (!song.hasYouTubeOriginal() ||
-            song.localUri != null ||
-            OriginalVersion.isPinned(song.videoId)
-        ) {
-            return
-        }
-
-        val currentUri = activePlayer.currentMediaItem?.localConfiguration?.uri?.toString().orEmpty()
-        if (DIRECT_YOUTUBE_PARAMETER in currentUri) return
-
-        if (pin) OriginalVersion.pin(song.videoId)
-        val position = activePlayer.currentPosition
-        val wasPlaying = activePlayer.isPlaying
-        swappingMediaId = song.videoId
-        activePlayer.replaceMediaItem(index, song.toDirectYouTubeMediaItem())
-        activePlayer.seekTo(index, position)
-        if (wasPlaying) activePlayer.play()
-        refreshCustomLayouts()
     }
 
     /**
@@ -3827,7 +3647,7 @@ class PlaybackService : MediaLibraryService() {
         // is budgeted by [attempts], so a genuinely dead source still falls
         // back on the second failure.
         if (!neverStarted && attempts == 1 && retrySubstitutedStream(item, uri, position, error)) return
-        // An addon/JioSaavn stream gets one chance. If it fails after selection,
+        // An addon stream gets one chance. If it fails after selection,
         // retrying the ordinary item only lets the same deterministic lookup win
         // again. Rebuild it as an explicit YouTube request instead. This also
         // clears a DASH/HLS MIME left on an upgraded item, which otherwise makes
@@ -3997,7 +3817,7 @@ class PlaybackService : MediaLibraryService() {
         if (AudioCache.isOffline()) return false
         val origin = AudioCache.originOf(uri)
         val substituted = StreamChoice.isSubstitute(videoId) ||
-            origin == AudioCache.Origin.JIOSAAVN || origin == AudioCache.Origin.OTHER
+            origin == AudioCache.Origin.OTHER
         if (!substituted) return false
         val retryable = when (error.errorCode) {
             PlaybackException.ERROR_CODE_IO_UNSPECIFIED,
@@ -4028,7 +3848,7 @@ class PlaybackService : MediaLibraryService() {
     }
 
     /**
-     * Replaces a failed addon/JioSaavn/quality-upgrade rendition with YouTube
+     * Replaces a failed addon/quality-upgrade rendition with YouTube
      * audio and never offers the failed source again during this playback.
      */
     private fun fallbackFailedAlternativeToYouTube(
@@ -4498,63 +4318,6 @@ class PlaybackService : MediaLibraryService() {
     }
 
     /**
-     * Goes looking for a better copy of the playing track because the listener
-     * asked for one — the player menu's "Upgrade quality".
-     *
-     * The way back from a revert, and the only thing that clears one: a track
-     * pinned to YouTube's own upload is pinned against the automatic path
-     * precisely so a search cannot quietly undo what the listener chose, so the
-     * request to search again has to come from the same place the revert did.
-     * See [OriginalVersion].
-     *
-     * Nothing is replaced here, and that is the whole of the design. The
-     * obvious version of this rebuilt the reverted item as the ordinary,
-     * substitutable entry it would have been queued as, and let the automatic
-     * path take it from there. It worked, and it cost two breaks in the audio
-     * where the feature only justifies one: the rebuild stopped the track and
-     * started it again on the very same YouTube stream, seconds before the
-     * upgrade landed and stopped it a second time. The first of those bought
-     * nothing — nothing better had even been found yet.
-     *
-     * So the item is left exactly as it is and the search runs under it. The
-     * two things standing in the way of that are handled where they live:
-     * [QualityUpgrade.askByHand] exempts a reverted item's rendition marker
-     * from the rule that would otherwise read it as "already upgraded", and
-     * [QualityUpgrade.upgradedUri] drops `direct_youtube` from the URI it
-     * builds, so the swap — when there is something worth swapping to — is
-     * served the copy that was found rather than the one being replaced. The
-     * listener hears one cut, for the change they asked for.
-     */
-    private fun upgradeQualityNow() {
-        val player = player ?: return
-        val mediaId = player.currentMediaItem?.mediaId ?: return
-        // Do not charge the manual cooldown for a command that merely arrived
-        // while this track's automatic or manual upgrade was already running.
-        // The UI disables the row too, but the service is the authoritative
-        // boundary for controllers which do not use that UI.
-        if (mediaId in NerdStats.racingLossless.value ||
-            (upgradeJob?.isActive == true && upgradeFor == mediaId)
-        ) {
-            TrackLog.d("CosBeats", "manual upgrade ignored for $mediaId: upgrade already running", about = mediaId)
-            return
-        }
-        val remaining = manualUpgradeThrottle.tryAcquire(SystemClock.elapsedRealtime())
-        if (remaining > 0) {
-            TrackLog.d(
-                "CosBeats",
-                "manual upgrade ignored for $mediaId: ${remaining}ms cooldown remaining",
-                about = mediaId,
-            )
-            return
-        }
-        OriginalVersion.unpin(mediaId)
-        WrongTrackVotes.clear(mediaId)
-        QualityUpgrade.askByHand(mediaId)
-        TrackLog.d("CosBeats", "upgrade asked for by hand for $mediaId", about = mediaId)
-        lookForBetterCopy(player)
-    }
-
-    /**
      * Decides whether a track nothing resolved is worth a second look, now that
      * the decoder has settled enough to say what it is playing.
      *
@@ -4838,16 +4601,10 @@ class PlaybackService : MediaLibraryService() {
             val previousFormat = NerdStats.declaredFormat(mediaId)
             swappingMediaId = mediaId
             swapCutAt = SystemClock.elapsedRealtime()
-            val upgradedMetadata = now.item.mediaMetadata.buildUpon()
-                .setExtras(Bundle(now.item.mediaMetadata.extras ?: Bundle()).apply {
-                    putBoolean(EXTRA_QUALITY_UPGRADED, true)
-                })
-                .build()
             player.replaceMediaItem(
                 player.currentMediaItemIndex,
                 now.item.buildUpon()
                     .setUri(upgradedUri)
-                    .setMediaMetadata(upgradedMetadata)
                     .withResolvedStreamType(stream.url)
                     .build(),
             )
@@ -4861,11 +4618,10 @@ class PlaybackService : MediaLibraryService() {
             TrackLog.d("CosBeats", "upgraded to ${stream.format.summary} at ${now.position}ms ($upgradedSourceName)")
             watchUpgrade(mediaId, now.uri, now.position, now.duration, previousFormat)
             if (QualityUpgrade.continueAfterLossySwap(mediaId)) {
-                // The immediate JioSaavn improvement stays audible while a
-                // slower lossless source is checked against its higher-quality
-                // floor. Wait for this pass to release `upgradeJob`; otherwise
-                // the second pass would see the first one as still active and
-                // return without starting its lookup.
+                // A slower, better source is still being checked. Wait for
+                // this pass to release `upgradeJob`; otherwise the second pass
+                // would see the first one as still active and return without
+                // starting its lookup.
                 val firstPass = upgradeJob
                 scope.launch {
                     firstPass?.join()
@@ -4881,25 +4637,10 @@ class PlaybackService : MediaLibraryService() {
         val item = player.currentMediaItem ?: return null
         if (item.mediaId != mediaId) return null
         val uri = item.localConfiguration?.uri?.toString() ?: return null
-        // One mid-track lossy improvement (typically Opus → JioSaavn) must not
+        // One mid-track lossy improvement (typically Opus → a substitute) must not
         // prevent the requested lossless copy from replacing it. Two marked
         // URIs get distinct cache entries through [QualityUpgrade.upgradedUri].
         if (uri.contains("${QualityUpgrade.MARKER}=hifi-")) return null
-        // A track the listener is holding on YouTube's own upload is not a
-        // candidate for anything, whatever was already in flight for it. The
-        // revert can land in the middle of a hunt — that is when the "Upgrading
-        // quality" badge makes it most tempting to press — and the search
-        // behind it neither knows nor can be told.
-        //
-        // The pin is the test rather than the item's `direct_youtube`, because
-        // those two come apart in exactly the case this must not block: an
-        // upgrade asked for by hand leaves the reverted item in place and
-        // unpins the track, and swapping against that item is the whole point.
-        // See [OriginalVersion] and [QualityUpgrade.askByHand].
-        if (OriginalVersion.isPinned(mediaId)) {
-            TrackLog.d("CosBeats", "no swap for $mediaId: it is held on the original", about = mediaId)
-            return null
-        }
         return SwapPoint(item, uri, player.currentPosition, player.duration)
     }
 
@@ -6365,7 +6106,7 @@ class PlaybackService : MediaLibraryService() {
     private val cacheRecoveryPending = AtomicBoolean(false)
     private var lastCacheRecoveryAt = 0L
 
-    /** Ticks the Jio/substitute length check for as long as the service runs. */
+    /** Ticks the substitute length check for as long as the service runs. */
     private fun watchSubstituteLength() {
         scope.launch {
             while (isActive) {
@@ -7430,7 +7171,7 @@ class PlaybackService : MediaLibraryService() {
      * Called on the audio thread, so it only reads things that are safe there:
      * a StateFlow value and a ConcurrentHashMap.
      *
-     * A track substituted to JioSaavn or an addon still carries a figure here
+     * A track substituted to an addon still carries a figure here
      * as long as it was queued from YouTube, because [StreamResolver] resolves
      * the YouTube stream alongside the substitute lookup rather than only when
      * one fails — see [StreamResolver.loudnessDbFor]'s own doc.
@@ -7483,8 +7224,8 @@ class PlaybackService : MediaLibraryService() {
     /**
      * One re-read of the readout, a few seconds after a transition, for the
      * track whose YouTube figure had not resolved yet when [setupLoudness]
-     * first ran — the substitute lookup that wins the race for a JioSaavn or
-     * addon track is often quicker than the YouTube walk running alongside it.
+     * first ran — the substitute lookup that wins the race for an addon track
+     * is often quicker than the YouTube walk running alongside it.
      *
      * Only the readout: the gain itself is read lazily by [LoudnessProcessor]
      * and glides in on its own the moment the figure lands.
@@ -8238,11 +7979,9 @@ class PlaybackService : MediaLibraryService() {
                 .add(autoplayCommand)
                 .add(shuffleCommand)
                 .add(startStationCommand)
-                .add(revertToOriginalCommand)
                 .add(swapToVersionCommand)
                 .add(beginRadioQueueCommand)
                 .add(commitRadioQueueCommand)
-                .add(upgradeQualityCommand)
                 .add(swapVersionCommand)
                 .build()
             return MediaSession.ConnectionResult.AcceptedResultBuilder(session)
@@ -8274,13 +8013,9 @@ class PlaybackService : MediaLibraryService() {
                 ACTION_TOGGLE_AUTOPLAY -> toggleAutoplayFromNotification()
                 ACTION_TOGGLE_SHUFFLE -> toggleShuffleFromSession()
                 ACTION_START_STATION -> startStationFromSession()
-                ACTION_REVERT_TO_ORIGINAL -> revertCurrentToOriginal(
-                    args.getBoolean(EXTRA_PIN_ORIGINAL, true),
-                )
                 ACTION_SWAP_TO_VERSION -> swapCurrentToVersion(args)
                 ACTION_BEGIN_RADIO_QUEUE -> beginRadioQueue()
                 ACTION_COMMIT_RADIO_QUEUE -> player?.let(::saveQueueSnapshotImmediately)
-                ACTION_UPGRADE_QUALITY -> upgradeQualityNow()
                 ACTION_SWAP_VERSION -> {
                     val bundle = args.getBundle(EXTRA_SWAP_MEDIA_ITEM)
                     if (bundle != null) {
@@ -9290,9 +9025,6 @@ class PlaybackService : MediaLibraryService() {
          * be worth the break in the audio it costs.
          */
         const val UPGRADE_MIN_REMAINING_MS = 20_000L
-
-        /** Minimum interval between accepted listener-requested quality retries. */
-        const val MANUAL_UPGRADE_COOLDOWN_MS = 30_000L
 
         /** How often to recheck [CrossfadeController.isTransitioning] while an upgrade waits on one. */
         const val UPGRADE_CROSSFADE_POLL_MS = 250L

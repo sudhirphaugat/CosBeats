@@ -1,15 +1,10 @@
 package com.cosbeats.music.data.settings
 
 /**
- * Stream bitrate ceiling on the YouTube fallback path — MEDIUM, HIGH and
- * LOSSLESS all mean "whatever the best available Opus format is" there; what
- * actually tells them apart is which other sources are allowed to answer
- * *before* YouTube gets asked. That part is [permits], and the rungs read:
- *
- * - [LOSSLESS] — the user's own addons and JioSaavn both asked.
- * - [HIGH] — the addons skipped, JioSaavn asked.
- * - [MEDIUM] and [LOW] — both skipped; YouTube's own Opus ladder is all there
- *   is, capped at [maxKbps].
+ * Stream bitrate ceiling on the YouTube path. [HIGH] and [MEDIUM] both mean
+ * "whatever the best available format is", capped at [maxKbps] for the lower
+ * rungs; [MEDIUM] and [LOSSLESS] are retired values kept only so preferences
+ * written by older builds still decode.
  *
  * [hourly] is what the ceiling costs in data over an hour of listening, which
  * is the only part of this a user actually cares about on a metered plan.
@@ -20,9 +15,9 @@ enum class AudioQuality(
     val detail: String,
     val hourly: String,
 ) {
-    LOW(64, "Data-Saver", "Data-saving stream", "29 MB/hr"),
+    LOW(64, "Data Saver", "Data-saving stream", "29 MB/hr"),
     MEDIUM(Int.MAX_VALUE, "Standard", "Standard high-quality stream", "77 MB/hr"),
-    HIGH(Int.MAX_VALUE, "High Quality", "320 kbps where available, with Standard fallback", "144 MB/hr"),
+    HIGH(Int.MAX_VALUE, "High Quality", "Best available audio quality", "144 MB/hr"),
     LOSSLESS(Int.MAX_VALUE, "Lossless", "Retired", "0 MB/hr"),
     ;
 }

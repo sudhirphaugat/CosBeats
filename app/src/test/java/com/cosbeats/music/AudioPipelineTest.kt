@@ -160,8 +160,8 @@ class AudioPipelineTest {
         NerdStats.onSourceStream("track-456", StreamFormat(codec = "flac"), source = "Unified Addon")
         assertEquals("Unified Addon", NerdStats.sourceFor("track-456"))
 
-        NerdStats.onStreamPicked("track-789", 320, source = "JioSaavn")
-        assertEquals("JioSaavn", NerdStats.sourceFor("track-789"))
+        NerdStats.onStreamPicked("track-789", 320, source = "Catalogue")
+        assertEquals("Catalogue", NerdStats.sourceFor("track-789"))
     }
 
     @Test
@@ -183,13 +183,13 @@ class AudioPipelineTest {
     @Test
     fun `forgetLastSession clears all recorded sources and snapshots`() {
         NerdStats.recordSource("track-1", "YouTube")
-        NerdStats.recordSource("track-2", "JioSaavn")
+        NerdStats.recordSource("track-2", "Catalogue")
         NerdStats.current.value = NerdStats.Snapshot(
             mimeType = "audio/flac",
             bitrateKbps = 1411,
             sampleRateHz = 44100,
             channels = 2,
-            sourceName = "JioSaavn",
+            sourceName = "Catalogue",
         )
 
         NerdStats.forgetLastSession()
@@ -203,47 +203,47 @@ class AudioPipelineTest {
 
     @Test
     fun `stale provider must never leak across tracks sharing same inner identifier`() {
-        // Track 1 played from JioSaavn with inner track id "101"
-        NerdStats.recordSource("101", "JioSaavn")
-        assertEquals("JioSaavn", NerdStats.exactSourceFor("101"))
+        // Track 1 played from Catalogue with inner track id "101"
+        NerdStats.recordSource("101", "Catalogue")
+        assertEquals("Catalogue", NerdStats.exactSourceFor("101"))
 
         // Track 2 is an Addon track with the exact same inner id "101" under an addon prefix
         val addonMediaId = "src:addon-uuid-xyz::101"
-        // Before Addon resolves or records itself, exactSourceFor must NOT leak JioSaavn
+        // Before Addon resolves or records itself, exactSourceFor must NOT leak Catalogue
         assertNull(NerdStats.exactSourceFor(addonMediaId))
 
         // Once Addon stream is recorded for the exact mediaId, it strictly returns the Addon
         NerdStats.recordSource(addonMediaId, "Unified Addon")
         assertEquals("Unified Addon", NerdStats.exactSourceFor(addonMediaId))
-        // And track 1 remains JioSaavn without being mutated
-        assertEquals("JioSaavn", NerdStats.exactSourceFor("101"))
+        // And track 1 remains Catalogue without being mutated
+        assertEquals("Catalogue", NerdStats.exactSourceFor("101"))
     }
 
     @Test
     fun `playback source transitions maintain correct sequence without stale bleed`() {
-        val jiosaavnId = "src:jiosaavn-uuid::track-jio"
+        val catalogueId = "src:catalogue-uuid::track-1"
         val addonId = "src:addon-uuid::track-addon"
         val localId = "local-storage-track-uri"
 
-        // 1. JioSaavn playback
-        NerdStats.recordSource(jiosaavnId, "JioSaavn")
-        assertEquals("JioSaavn", NerdStats.exactSourceFor(jiosaavnId))
+        // 1. Catalogue playback
+        NerdStats.recordSource(catalogueId, "Catalogue")
+        assertEquals("Catalogue", NerdStats.exactSourceFor(catalogueId))
 
-        // 2. Transition JioSaavn -> Addon
+        // 2. Transition Catalogue -> Addon
         NerdStats.recordSource(addonId, "Tidal Addon")
         assertEquals("Tidal Addon", NerdStats.exactSourceFor(addonId))
 
         // 3. Transition Addon -> Local Storage (Local Storage does not rely on streaming source)
         assertNull(NerdStats.exactSourceFor(localId))
 
-        // 4. Transition Local -> JioSaavn
-        assertEquals("JioSaavn", NerdStats.exactSourceFor(jiosaavnId))
+        // 4. Transition Local -> Catalogue
+        assertEquals("Catalogue", NerdStats.exactSourceFor(catalogueId))
 
         // 5. Transition Local -> Addon
         assertEquals("Tidal Addon", NerdStats.exactSourceFor(addonId))
 
-        // 6. Transition Addon -> JioSaavn
-        assertEquals("JioSaavn", NerdStats.exactSourceFor(jiosaavnId))
+        // 6. Transition Addon -> Catalogue
+        assertEquals("Catalogue", NerdStats.exactSourceFor(catalogueId))
     }
 
     @Test

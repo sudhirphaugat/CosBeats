@@ -73,6 +73,6 @@ the services' own terms apply to their data.
 
 ## Music services
 
-CosBeats does not host or distribute music. YouTube Music and JioSaavn are
-accessed as third-party services; their terms apply. CosBeats is not affiliated
-with YouTube, Google, JioSaavn, or BitChord.
+CosBeats does not host or distribute music. YouTube Music is accessed as a
+third-party service; its terms apply. CosBeats is not affiliated with YouTube,
+Google, or BitChord.

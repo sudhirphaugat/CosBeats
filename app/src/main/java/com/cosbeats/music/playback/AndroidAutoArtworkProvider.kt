@@ -149,8 +149,6 @@ class AndroidAutoArtworkProvider : ContentProvider() {
         private val suffixHosts = listOf(
             ".ytimg.com",
             ".googleusercontent.com",
-            ".saavncdn.com",
-            ".jiosaavn.com",
         )
 
         /**

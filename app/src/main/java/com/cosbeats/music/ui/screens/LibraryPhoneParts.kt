@@ -67,7 +67,7 @@ fun libraryLinks(): List<LibraryLink> {
             "local:all",
         ),
         // Opt-in from Settings → Storage: what the song cache is holding from
-        // YouTube and JioSaavn. See [com.cosbeats.music.playback.AudioCache.cachedSongs].
+        // YouTube and other sources. See [com.cosbeats.music.playback.AudioCache.cachedSongs].
         link(
             stringResource(R.string.cached_songs),
             stringResource(R.string.cached_songs_subtitle),

@@ -101,11 +101,6 @@
     <string name="widget_preview_pill">Song title - Artist</string>
     <string name="convert_to_audio">Convert to audio</string>
     <string name="convert_to_video">Convert to video</string>
-    <string name="revert_to_original">Revert to original</string>
-    <string name="wrong_track_play_original">Wrong track? Play original</string>
-    <string name="wrong_track_playing_original">Playing the original. We will remember this if it keeps happening.</string>
-    <string name="wrong_track_pinned">This song will always play the original now.</string>
-    <string name="upgrade_quality">Upgrade quality</string>
     <string name="spatial_audio">Spatial audio</string>
     <string name="spatial_audio_subtitle">Widens stereo tracks for a more immersive feel</string>
     <string name="replay">Replay</string>
@@ -286,6 +281,7 @@
     <string name="medium">Medium</string>
     <string name="high">High</string>
     <string name="lossless">High Quality</string>
+    <string name="data_saver">Data Saver</string>
     <string name="system">System</string>
     <string name="light">Light</string>
     <string name="dark">Dark</string>

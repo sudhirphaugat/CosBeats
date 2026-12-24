@@ -70,8 +70,6 @@ data class PlayerState(
      */
     val hasPrevious: Boolean = false,
     val hasNext: Boolean = false,
-    /** True while the current item is the replacement installed by a quality upgrade. */
-    val isQualityUpgraded: Boolean = false,
 )
 
 /** Binds to [PlaybackService] for the lifetime of the composition. */
@@ -151,35 +149,6 @@ suspend fun MediaController.beginRadioQueue() {
         SessionCommand(ACTION_BEGIN_RADIO_QUEUE, Bundle.EMPTY),
         Bundle.EMPTY,
     ).await()
-}
-
-/**
- * Asks the service to go looking for a better copy of the playing track, now,
- * because the listener asked for it.
- *
- * A session command rather than a `replaceMediaItem` from here: the item has to
- * be rebuilt, the track's cached rendition has to be dropped and the automatic
- * path's verdicts about it have to be cleared, and all three live on the
- * service's side of the session — see [PlaybackService]'s `upgradeQualityNow`.
- */
-fun MediaController.upgradeQuality() {
-    sendCustomCommand(
-        SessionCommand(ACTION_UPGRADE_QUALITY, Bundle.EMPTY),
-        Bundle.EMPTY,
-    )
-}
-
-/**
- * Asks the service to play the original recording.
- *
- * [pin] keeps the track there for every future play; false only switches this
- * play and leaves the automatic source search free to choose again next time.
- */
-fun MediaController.playOriginal(pin: Boolean) {
-    sendCustomCommand(
-        SessionCommand(ACTION_REVERT_TO_ORIGINAL, Bundle.EMPTY),
-        bundleOf(EXTRA_PIN_ORIGINAL to pin),
-    )
 }
 
 /**
@@ -343,8 +312,6 @@ fun rememberPlayerState(controller: MediaController?): PlayerState {
                 queueIndex = player.currentMediaItemIndex,
                 hasPrevious = player.hasPreviousMediaItem(),
                 hasNext = player.hasNextMediaItem(),
-                isQualityUpgraded = item?.mediaMetadata?.extras
-                    ?.getBoolean(EXTRA_QUALITY_UPGRADED) == true,
             )
         }
 
@@ -575,9 +542,6 @@ private const val EXTRA_SOURCE_HI_RES = "cosbeats.sourceHiRes"
 private const val EXTRA_IS_VIDEO = "cosbeats.isVideo"
 private const val EXTRA_VIDEO_ORIGIN = "cosbeats.isVideoOrigin"
 
-/** Set only on the replacement item produced by [QualityUpgrade]. */
-const val EXTRA_QUALITY_UPGRADED = "cosbeats.qualityUpgraded"
-
 /** Whether this item was selected from a music-video row, even after conversion. */
 val MediaItem.isVideoOrigin: Boolean
     get() = mediaMetadata.extras?.getBoolean(EXTRA_VIDEO_ORIGIN) == true ||
@@ -654,13 +618,6 @@ fun Song.toMediaItem(): MediaItem {
         // option either.
         sourceTrack != null -> SourceRegistry.trackUri(sourceTrack.first, sourceTrack.second)
             .let { "$it${matchQuery()}" }
-        // A track the listener reverted by hand stays reverted — see
-        // [OriginalVersion]. Applied here rather than at the one menu that
-        // reverts, because "stays" has to mean the next queue entry built for
-        // this song too: another play from a list, a restored queue, Android
-        // Auto. Everything downstream reads the item's URI and nothing reads
-        // the preference, so this is the only place it has to be said.
-        OriginalVersion.isPinned(videoId) -> directYouTubeUri()
         // The same three fields, for the same reason, on the YouTube path: a
         // source ranked above YouTube gets offered this track before YouTube
         // resolves it — see [SourceResolver.substituteForYouTube] — and that
@@ -761,10 +718,9 @@ fun Song.toMediaItem(): MediaItem {
 }
 
 /**
- * The current song reopened through YouTube alone, bypassing every substitute
- * and quality-upgrade path.  The separate rendition tag is essential: the
- * base cache key may currently contain JioSaavn or module bytes, and resuming
- * that entry as though it were a YouTube WebM corrupts the stream.
+ * The current song reopened through YouTube alone, bypassing every
+ * substitution and quality-upgrade path. The separate rendition tag keeps it
+ * out of any cache entry another source may have filled.
  */
 fun Song.toDirectYouTubeMediaItem(): MediaItem =
     toMediaItem().buildUpon()
@@ -775,31 +731,8 @@ private fun Song.directYouTubeUri(): String =
     "cosbeats://watch?v=$videoId${matchQuery()}&$DIRECT_YOUTUBE_PARAMETER=1&q=original"
 
 /**
- * Whether there is a YouTube upload behind this song to go back *to* — the
- * question "Revert to original" only means something for.
- *
- * Offered for any track that has one rather than only for a track a quality
- * upgrade has visibly swapped, because the swap is not the only way to end up
- * on a copy that is wrong. A source ranked above YouTube gets first refusal on
- * every track — see [SourceResolver.substituteForYouTube] — so a song can be
- * playing JioSaavn's or a module's idea of it from its very first second, with
- * nothing on screen having changed and nothing to undo. Those are precisely the
- * ones worth doubting: the match is made on title, artist and runtime, and a
- * live version, a remaster or a different mix agreeing on all three is a
- * catalogue's ordinary business. The listener is the only one who can hear that
- * it is the wrong recording, and until this was always available they had no
- * way to say so.
- *
- * The three exclusions are all "there is no such upload", not "reverting would
- * be unwise":
- *
- *  - a track queued from a module's own catalogue has no YouTube id at all,
- *    only a source-and-track key that would build a nonsense URI;
- *  - a file on the device is identified by its own `content://` or `file://`
- *    URI, for the same reason;
- *  - a music video *is* the YouTube upload, so there is nowhere for it to go.
- *    Its catalogue match is a separate control with its own way back — see
- *    `VideoAudioVersionButton`.
+ * Whether there is a YouTube upload behind this song that a fallback can be
+ * pointed at. Excludes local files, source-backed keys and music videos.
  */
 fun Song.hasYouTubeOriginal(): Boolean =
     videoId.isNotBlank() &&

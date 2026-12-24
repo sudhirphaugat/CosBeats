@@ -31,15 +31,15 @@ class AudioCacheStreamIdentityTest {
 
     @Test
     fun `different catalogue files are different streams`() {
-        val one = "https://aac.saavncdn.com/063/one.mp4?token=old"
-        val two = "https://aac.saavncdn.com/063/two.mp4?token=new"
+        val one = "https://aac.example.com/063/one.mp4?token=old"
+        val two = "https://aac.example.com/063/two.mp4?token=new"
         assertNotEquals(AudioCache.streamIdentity(one), AudioCache.streamIdentity(two))
     }
 
     @Test
     fun `re-signed catalogue URLs are the same stream`() {
-        val one = "https://aac.saavncdn.com/063/one.mp4?Expires=1&Signature=old"
-        val two = "https://aac.saavncdn.com/063/one.mp4?Expires=2&Signature=new"
+        val one = "https://aac.example.com/063/one.mp4?Expires=1&Signature=old"
+        val two = "https://aac.example.com/063/one.mp4?Expires=2&Signature=new"
         assertEquals(AudioCache.streamIdentity(one), AudioCache.streamIdentity(two))
     }
 

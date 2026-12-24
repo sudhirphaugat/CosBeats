@@ -34,8 +34,8 @@ class StreamChoiceTest {
 
     @Test
     fun `a remembered choice is handed back`() {
-        StreamChoice.remember("track-1", stream("aac.saavncdn.com"), substituted = true)
-        assertEquals("https://aac.saavncdn.com/track.mp4", StreamChoice.of("track-1")?.url)
+        StreamChoice.remember("track-1", stream("aac.example.com"), substituted = true)
+        assertEquals("https://aac.example.com/track.mp4", StreamChoice.of("track-1")?.url)
     }
 
     @Test
@@ -46,7 +46,7 @@ class StreamChoiceTest {
     /** Only the substituted ones, so the recovery path can tell them apart. */
     @Test
     fun `remembers whether the copy came from a substitute`() {
-        StreamChoice.remember("track-3", stream("aac.saavncdn.com"), substituted = true)
+        StreamChoice.remember("track-3", stream("aac.example.com"), substituted = true)
         StreamChoice.remember("track-4", stream("googlevideo.com"), substituted = false)
         assertEquals(true, StreamChoice.isSubstitute("track-3"))
         assertEquals(false, StreamChoice.isSubstitute("track-4"))
@@ -86,7 +86,7 @@ class StreamChoiceTest {
     /** Releasing a track lets the next resolve decide afresh. */
     @Test
     fun `forgetting a choice reopens the question`() {
-        StreamChoice.remember("track-5", stream("aac.saavncdn.com"), substituted = true)
+        StreamChoice.remember("track-5", stream("aac.example.com"), substituted = true)
         StreamChoice.forget("track-5")
         assertNull(StreamChoice.of("track-5"))
     }
@@ -99,7 +99,7 @@ class StreamChoiceTest {
      */
     @Test
     fun `a choice past the source's expiry is not reused`() {
-        val expired = stream("aac.saavncdn.com")
+        val expired = stream("aac.example.com")
             .copy(expiresAtMs = System.currentTimeMillis() - 1_000)
         StreamChoice.remember("track-6", expired, substituted = true)
         assertNull(StreamChoice.of("track-6"))
@@ -108,7 +108,7 @@ class StreamChoiceTest {
     /** Nor one about to die while the request is in flight. */
     @Test
     fun `a choice inside the expiry margin is not reused`() {
-        val nearly = stream("aac.saavncdn.com")
+        val nearly = stream("aac.example.com")
             .copy(expiresAtMs = System.currentTimeMillis() + 10_000)
         StreamChoice.remember("track-7", nearly, substituted = true)
         assertNull(StreamChoice.of("track-7"))
@@ -117,7 +117,7 @@ class StreamChoiceTest {
     /** A comfortably live URL is still handed back. */
     @Test
     fun `a choice inside its lifetime is reused`() {
-        val live = stream("aac.saavncdn.com")
+        val live = stream("aac.example.com")
             .copy(expiresAtMs = System.currentTimeMillis() + 10 * 60_000)
         StreamChoice.remember("track-8", live, substituted = true)
         assertNotNull(StreamChoice.of("track-8"))
@@ -127,8 +127,8 @@ class StreamChoiceTest {
     fun `live playing pin survives past the generic fifteen-minute TTL`() {
         var elapsed = 1_000L
         StreamChoice.elapsedMsProvider = { elapsed }
-        StreamChoice.remember("track-live", stream("aac.saavncdn.com"), substituted = true)
-        StreamChoice.remember("track-idle", stream("aac.saavncdn.com"), substituted = true)
+        StreamChoice.remember("track-live", stream("aac.example.com"), substituted = true)
+        StreamChoice.remember("track-idle", stream("aac.example.com"), substituted = true)
         StreamChoice.noteLiveMediaIds(setOf("track-live"))
 
         // Advance 20 minutes (> TTL_MS = 15m).
@@ -155,8 +155,8 @@ class StreamChoiceTest {
 
     @Test
     fun `rememberIfAbsent does not overwrite an existing valid pin`() {
-        val first = stream("first.saavncdn.com")
-        val second = stream("second.saavncdn.com")
+        val first = stream("first.example.com")
+        val second = stream("second.example.com")
         StreamChoice.remember("track-race", first, substituted = true)
 
         val (winner, inserted) = StreamChoice.rememberIfAbsent("track-race", second, substituted = true)

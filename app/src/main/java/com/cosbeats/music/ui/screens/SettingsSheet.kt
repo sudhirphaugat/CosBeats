@@ -1729,7 +1729,7 @@ private fun Context.countOfMonths(months: Int): String = if (months == 0) {
 @Composable
 private fun AudioQuality.localizedLabel(): String = stringResource(
     when (this) {
-        AudioQuality.LOW -> R.string.low
+        AudioQuality.LOW -> R.string.data_saver
         AudioQuality.MEDIUM -> R.string.medium
         AudioQuality.HIGH -> R.string.high
         AudioQuality.LOSSLESS -> R.string.lossless
@@ -2500,7 +2500,7 @@ fun SettingsChoicePage(
                 val cellularQuality by AppSettings.audioQualityCellular.collectAsStateWithLifecycle()
                 ChoiceGroup(
                     // Best first — the option most people want shouldn't be last.
-                    options = listOf(AudioQuality.HIGH, AudioQuality.MEDIUM, AudioQuality.LOW),
+                    options = listOf(AudioQuality.HIGH, AudioQuality.LOW),
                     selected = if (wifi) wifiQuality else cellularQuality,
                     label = { it.localizedLabel() },
                     detail = { stringResource(R.string.quality_hourly, it.detail, it.hourly) },

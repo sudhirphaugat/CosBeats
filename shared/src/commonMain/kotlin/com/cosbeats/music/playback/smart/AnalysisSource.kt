@@ -3,8 +3,8 @@ package com.cosbeats.music.playback.smart
 /**
  * Keeps version-alignment analysis on the canonical YouTube Opus rendition.
  *
- * Playback may deliberately use a source substitute (including JioSaavn), but
- * its cache entry is not interchangeable with the YouTube recording that the
+ * Playback may deliberately use a source substitute (an addon), but its
+ * cache entry is not interchangeable with the YouTube recording that the
  * analysis fetcher owns. The plain video id is the cache key pinned to that
  * YouTube copy; suffixed keys (`#alt`, `#hifi`, ...) belong to substitutes or
  * upgrades.
@@ -21,7 +21,7 @@ object AnalysisSource {
      * A normal `watch?v=` URI is allowed to reuse the source race already
      * pinned for audible playback. That is exactly the wrong thing for
      * Version alignment: its independently cached copy must always be YouTube Opus,
-     * even while playback is JioSaavn or a lossless upgrade.
+     * even while playback is a substitute or a lossless upgrade.
      */
     fun opusUri(videoId: String): String = "cosbeats://watch?v=$videoId&$OPUS_QUERY_PARAMETER=1"
 

@@ -55,8 +55,8 @@ data class SourceStream(
     /**
      * When this signed URL stops being usable, in epoch milliseconds.
      *
-     * A stream URL is not a permanent fact. CosBeats signs JioSaavn URLs and says
-     * when they expire; addons are entitled to the same. Pinning one past its
+     * A stream URL is not a permanent fact. Sources sign URLs and say when they
+     * expire; addons are entitled to the same. Pinning one past its
      * expiry is how a continuation fetch turns into an EOF in the middle of a
      * track: the reader is handed a URL that was good when it was minted and
      * is not any more. Null means the source did not say, which is not the

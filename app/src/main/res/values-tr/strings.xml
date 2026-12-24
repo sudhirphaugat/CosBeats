@@ -78,10 +78,6 @@
     <string name="widget_preview_pill">Şarkı adı - Sanatçı</string>
     <string name="convert_to_audio">Sese dönüştür</string>
     <string name="convert_to_video">Videoya dönüştür</string>
-    <string name="revert_to_original">Orijinaline geri dön</string>
-    <string name="wrong_track_play_original">Yanlış parça mı? Orijinali çal</string>
-    <string name="wrong_track_playing_original">Orijinal çalıyor. Tekrar olursa hatırlayacağız.</string>
-    <string name="wrong_track_pinned">Bu parça artık her zaman orijinali çalacak.</string>
     <string name="spatial_audio">Uzamsal ses</string>
     <string name="spatial_audio_subtitle">Daha sürükleyici bir dinleme için stereo parçaları genişletir</string>
     <string name="replay">Replay</string>
@@ -447,7 +443,6 @@
     <string name="pin_artist">Sanatçıyı sabitle</string>
     <string name="unpin_artist">Sanatçı sabitlemesini kaldır</string>
 
-    <string name="upgrade_quality">Kaliteyi yükselt</string>
 
 
     <string name="lyrics_offset">Söz zamanlama ayarı</string>
@@ -888,4 +883,5 @@
     <string name="profile_home_tag">%1$s için Cosbeats</string>
     <string name="profile_show_on_home">Ana Sayfa’da adı göster</string>
     <string name="profile_show_on_home_hint">Adınızı Ana Sayfa’daki Ayarlar düğmesinin yanında göster</string>
+    <string name="data_saver">Veri tasarrufu</string>
 </resources>

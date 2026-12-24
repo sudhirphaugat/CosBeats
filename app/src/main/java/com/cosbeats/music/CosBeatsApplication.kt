@@ -31,8 +31,6 @@ import com.cosbeats.music.playback.AudioCache
 import com.cosbeats.music.playback.Downloads
 import com.cosbeats.music.playback.LastPlayed
 import com.cosbeats.music.playback.BoundedContextPersistence
-import com.cosbeats.music.playback.OriginalVersion
-import com.cosbeats.music.playback.WrongTrackVotes
 import com.cosbeats.music.data.innertube.Innertube
 import com.cosbeats.music.data.innertube.AndroidStreamHooks
 import com.cosbeats.music.data.history.RecentHistoryStore
@@ -124,11 +122,6 @@ class CosBeatsApplication : Application(), SingletonImageLoader.Factory {
         SearchHistory.init(this)
         LastPlayed.init(this)
         BoundedContextPersistence.init(this)
-        // Which tracks the listener has reverted to YouTube's own upload. Read
-        // by [Song.toMediaItem], so it has to be open before the restart
-        // snapshot below is turned back into queue items.
-        OriginalVersion.init(this)
-        WrongTrackVotes.init(this)
         // The device's own listening record. Opened here rather than in
         // PlaybackService because the Replay page reads it from the UI side and
         // both live in this process — one owner, one directory.

@@ -96,11 +96,6 @@
     <string name="widget_preview_pill">곡 제목 - 아티스트</string>
     <string name="convert_to_audio">오디오로 변환</string>
     <string name="convert_to_video">비디오로 변환</string>
-    <string name="revert_to_original">원본으로 되돌리기</string>
-    <string name="wrong_track_play_original">잘못된 곡인가요? 원곡 재생</string>
-    <string name="wrong_track_playing_original">원곡을 재생 중입니다. 다시 발생하면 기억하겠습니다.</string>
-    <string name="wrong_track_pinned">이 곡은 이제 항상 원곡을 재생합니다.</string>
-    <string name="upgrade_quality">품질 향상</string>
     <string name="spatial_audio">공간 음향</string>
     <string name="spatial_audio_subtitle">더 입체적인 느낌을 내기 위해 스테레오 음원의 공간감을 넓힙니다</string>
     <string name="replay">리플레이</string>
@@ -764,4 +759,5 @@
     <string name="profile_home_tag">%1$s의 Cosbeats</string>
     <string name="profile_show_on_home">홈에 이름 표시</string>
     <string name="profile_show_on_home_hint">홈의 설정 버튼 옆에 이름을 표시합니다</string>
+    <string name="data_saver">데이터 절약</string>
 </resources>

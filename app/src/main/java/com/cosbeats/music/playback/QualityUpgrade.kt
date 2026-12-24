@@ -94,8 +94,8 @@ object QualityUpgrade {
     /**
      * A second pass to make after a worthwhile lossy upgrade.  The first pass
      * intentionally takes the first source that beats Opus so playback improves
-     * quickly; with lossless requested, JioSaavn can be that answer while a
-     * slower FLAC source is still searching. Once JioSaavn is playing, ask
+     * quickly; with lossless requested, a lossy source can be that answer
+     * while a slower FLAC source is still searching. Once it is playing, ask
      * again with its bitrate as the floor: it is then rejected as unchanged and
      * the slower lossless source gets a chance to win.
      */
@@ -278,17 +278,8 @@ object QualityUpgrade {
         if (uri == null || uri.getQueryParameter("v") == null ||
             uri.getQueryParameter("m") == "1"
         ) return false
-        // Already upgraded: this *is* the better copy. Except when the listener
-        // has asked by hand, where the marker is on a *reverted* item and
-        // saying "this is the copy that was chosen" is the very thing being
-        // overruled — see [askByHand].
-        if (mediaId !in handAsked && uri.getQueryParameter(MARKER) != null) return false
+        if (uri.getQueryParameter(MARKER) != null) return false
         if (mediaId in asked || mediaId in refused || pending.containsKey(mediaId)) return false
-        // Asking by hand always works: that is the listener overruling the
-        // copy, not a background hunt.
-        // Same widening as [settledForLess]: a track playing off the cache is
-        // worth a second look whenever anything outranks YouTube, not only
-        // when lossless was asked for.
         return SourceResolver.canSubstituteForYouTube()
     }
 
@@ -632,49 +623,6 @@ object QualityUpgrade {
     }
 
     /**
-     * Whether [mediaId] is *known* to be playing YouTube's own copy, so the
-     * player menu should offer to upgrade it rather than to revert it.
-     *
-     * The menu used to read this off [OriginalVersion][com.cosbeats.music.playback.OriginalVersion]'s
-     * pin alone, which only a listener's own revert ever sets. An upgrade that
-     * is found, swapped in and then fails to prove itself puts the track back
-     * on the stream it came from — see the revert path in
-     * [PlaybackService][com.cosbeats.music.playback.PlaybackService] — and
-     * nothing pins anything, so the menu went on offering "Revert to original"
-     * for a track already playing YouTube's Opus. The row did nothing, and the
-     * one row that would have helped was the one it was standing in front of.
-     *
-     * Both halves are required, and each rules out a different wrong answer:
-     *
-     *  - **No upgrade marker on the item.** [StreamChoice] records the copy the
-     *    *first* resolve settled on and is not cleared when an upgrade swaps a
-     *    better one in, so on a successfully upgraded track it still names
-     *    YouTube. The marker is what says the swap happened, and a track
-     *    playing its upgraded copy is exactly the one that should be offered
-     *    the revert.
-     *  - **A recorded choice that is not a substitute.** `null` means nothing
-     *    resolved this track in this process — it is playing off the disk cache.
-     *    The entry's own origin tag answers it then, see [cachedOrigin]. Only
-     *    an entry with no tag is genuinely unknown, and revert stays on offer
-     *    there as the escape hatch for a substitution nothing announced.
-     *
-     * @param cachedOrigin who filled the cache entry the item reads from — see
-     *   [AudioCache.originOf]. Without it every track replayed from the cache
-     *   after a restart read as unknown, which is every such track: the menu
-     *   offered "Revert to original" over YouTube's own Opus and hid "Upgrade
-     *   quality", the one row that could have helped.
-     */
-    fun isKnownToBePlayingYouTubesOwn(
-        mediaId: String,
-        rendition: String?,
-        cachedOrigin: AudioCache.Origin? = null,
-    ): Boolean {
-        if (rendition != null) return false
-        if (StreamChoice.of(mediaId) != null) return !StreamChoice.isSubstitute(mediaId)
-        return cachedOrigin == AudioCache.Origin.YOUTUBE
-    }
-
-    /**
      * Test seam. [couldStillUpgrade] cannot answer this on its own — it also
      * consults [SourceResolver.canSubstituteForYouTube], which needs a
      * populated registry — so the verdict is read directly to keep the scoping
@@ -693,8 +641,7 @@ object QualityUpgrade {
      * It waited for CosBeats before playback and either got a provider stream or
      * fell back to native YouTube. Either way there is no late swap to make:
      * leaving the track upgradeable would reintroduce the exact mid-song blip
-     * CosBeats-first exists to avoid. A manual "Upgrade quality" can still reopen
-     * the question through [askByHand].
+     * CosBeats-first exists to avoid.
      */
     private val pendingTransitionSettlements =
         java.util.Collections.newSetFromMap(ConcurrentHashMap<String, Boolean>())
@@ -729,52 +676,7 @@ object QualityUpgrade {
         shelved.remove(mediaId)
         auditioning -= mediaId
         pendingTransitionSettlements -= mediaId
-        // A request made by hand is about the track the listener was listening
-        // to. Once the queue has moved off it there is nothing left to honour,
-        // and an exemption that outlived its moment would let the next visit to
-        // the track re-run a search that has already been answered.
-        handAsked -= mediaId
         NerdStats.onLosslessRaceEnd(mediaId)
-    }
-
-    /**
-     * Tracks the listener has asked to upgrade themselves.
-     *
-     * The one exemption from [couldStillUpgrade]'s marker rule, and it needs to
-     * be an exemption rather than a rewritten item. A reverted track is playing
-     * its `q=original` rendition; the ordinary way to make it a candidate again
-     * would be to put the unmarked item back, and that costs a break in the
-     * audio *before* anything better has even been looked for — the listener
-     * hears the same YouTube copy stop and restart, and then stop again when
-     * the upgrade actually lands. Two cuts, one of which bought nothing.
-     *
-     * Left in place, the marked item is upgraded exactly like any other: the
-     * search runs under the music, the audition proves the replacement, and
-     * [upgradedUri] takes the `direct_youtube` out of the URI it builds so the
-     * one cut the listener does hear is the one that changes the audio.
-     */
-    private val handAsked = java.util.Collections.newSetFromMap(ConcurrentHashMap<String, Boolean>())
-
-    /**
-     * Re-opens the upgrade question for [mediaId] because the listener asked
-     * it — the player menu's "Upgrade quality", see
-     * [PlaybackService.upgradeQualityNow][com.cosbeats.music.playback.PlaybackService].
-     *
-     * Both sets this clears hold a *no*: asked and answered, or broke on its
-     * last swap. Each is the right answer for the automatic path, which has no
-     * way to know anything has changed and would otherwise never look at this
-     * track again for the rest of the session. Neither survives being
-     * contradicted by the listener.
-     *
-     * Nothing else is disturbed: a lookup already in flight for this track is
-     * the answer being waited for, not a stale one, and the item it was started
-     * against is the item still playing.
-     */
-    fun askByHand(mediaId: String) {
-        handAsked += mediaId
-        asked -= mediaId
-        refused -= mediaId
-        pendingTransitionSettlements -= mediaId
     }
 
     /**

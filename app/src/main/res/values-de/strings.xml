@@ -438,10 +438,6 @@
 
     <string name="radio_started">%1$s Radio gestartet</string>
 
-    <string name="revert_to_original">Auf Original zurücksetzen</string>
-    <string name="wrong_track_play_original">Falscher Titel? Original abspielen</string>
-    <string name="wrong_track_playing_original">Original wird abgespielt. Wir merken es uns, falls es wieder passiert.</string>
-    <string name="wrong_track_pinned">Dieser Titel spielt jetzt immer das Original.</string>
 
     <string name="select_all">Alle auswählen</string>
 
@@ -465,7 +461,6 @@
     <string name="pin_artist">Künstler anheften</string>
     <string name="unpin_artist">Künstler lösen</string>
 
-    <string name="upgrade_quality">Qualität verbessern</string>
 
     <string name="lyrics_offset">Lyrics offset</string>
 
@@ -902,4 +897,5 @@
     <string name="profile_home_tag">%1$ss Cosbeats</string>
     <string name="profile_show_on_home">Namen auf Start anzeigen</string>
     <string name="profile_show_on_home_hint">Deinen Namen auf „Start“ neben der Schaltfläche „Einstellungen“ anzeigen</string>
+    <string name="data_saver">Datensparmodus</string>
 </resources>

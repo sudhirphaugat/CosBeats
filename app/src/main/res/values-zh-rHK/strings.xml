@@ -428,10 +428,6 @@
 
     <string name="radio_started">已開啟 %1$s 電臺</string>
 
-    <string name="revert_to_original">還原為原始版本</string>
-    <string name="wrong_track_play_original">歌曲不對？播放原版</string>
-    <string name="wrong_track_playing_original">正在播放原版。如果再次發生，我們會記住。</string>
-    <string name="wrong_track_pinned">這首歌現在將始終播放原版。</string>
 
     <string name="select_all">全選</string>
 
@@ -455,7 +451,6 @@
     <string name="pin_artist">釘選藝術家</string>
     <string name="unpin_artist">取消釘選藝術家</string>
 
-    <string name="upgrade_quality">提升音質</string>
 
     <string name="lyrics_offset">Lyrics offset</string>
 
@@ -889,4 +884,5 @@
     <string name="profile_home_tag">%1$s的Cosbeats</string>
     <string name="profile_show_on_home">在首頁顯示名字</string>
     <string name="profile_show_on_home_hint">在首頁的設定按鈕旁顯示你的名字</string>
+    <string name="data_saver">資料節省模式</string>
 </resources>

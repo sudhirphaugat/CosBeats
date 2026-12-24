@@ -97,10 +97,6 @@
     <string name="widget_preview_pill">Titolo brano - Artista</string>
     <string name="convert_to_audio">Converti in audio</string>
     <string name="convert_to_video">Converti in video</string>
-    <string name="revert_to_original">Ripristina originale</string>
-    <string name="wrong_track_play_original">Brano sbagliato? Riproduci l’originale</string>
-    <string name="wrong_track_playing_original">Riproduzione dell’originale. Lo ricorderemo se succede di nuovo.</string>
-    <string name="wrong_track_pinned">Questo brano riprodurrà sempre l’originale.</string>
     <string name="spatial_audio">Audio spaziale</string>
     <string name="spatial_audio_subtitle">Amplia le tracce stereo per un ascolto più immersivo</string>
     <string name="replay">Replay</string>
@@ -473,7 +469,6 @@
     <string name="pin_artist">Fissa artista</string>
     <string name="unpin_artist">Rimuovi artista fissato</string>
 
-    <string name="upgrade_quality">Migliora qualità</string>
 
 
     <string name="lyrics_offset">Lyrics offset</string>
@@ -882,4 +877,5 @@
     <string name="profile_home_tag">Cosbeats di %1$s</string>
     <string name="profile_show_on_home">Mostra nome su Home</string>
     <string name="profile_show_on_home_hint">Mostra il tuo nome accanto al pulsante Impostazioni su Home</string>
+    <string name="data_saver">Risparmio dati</string>
 </resources>

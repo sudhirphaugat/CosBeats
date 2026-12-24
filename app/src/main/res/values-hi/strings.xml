@@ -438,10 +438,6 @@
 
     <string name="radio_started">%1$s रेडियो शुरू हुआ</string>
 
-    <string name="revert_to_original">मूल संस्करण पर वापस जाएं</string>
-    <string name="wrong_track_play_original">गलत ट्रैक? मूल चलाएँ</string>
-    <string name="wrong_track_playing_original">मूल चल रहा है। अगर ऐसा फिर हुआ तो हम इसे याद रखेंगे।</string>
-    <string name="wrong_track_pinned">यह ट्रैक अब हमेशा मूल चलाएगा।</string>
 
     <string name="select_all">सभी चुनें</string>
 
@@ -465,7 +461,6 @@
     <string name="pin_artist">कलाकार पिन करें</string>
     <string name="unpin_artist">कलाकार अनपिन करें</string>
 
-    <string name="upgrade_quality">गुणवत्ता सुधारें</string>
 
     <string name="lyrics_offset">Lyrics offset</string>
 
@@ -902,4 +897,5 @@
     <string name="profile_home_tag">%1$s के Cosbeats</string>
     <string name="profile_show_on_home">होम पर नाम दिखाएँ</string>
     <string name="profile_show_on_home_hint">होम पर सेटिंग्स बटन के पास अपना नाम दिखाएँ</string>
+    <string name="data_saver">डेटा सेवर</string>
 </resources>

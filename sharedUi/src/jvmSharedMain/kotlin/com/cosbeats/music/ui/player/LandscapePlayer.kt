@@ -405,8 +405,6 @@ internal fun LandscapeCredits(
     song: Song,
     canLike: Boolean,
     likeStatus: LikeStatus,
-    /** The menu glyph is briefly the undo arrow after a quality upgrade. */
-    showRevertCue: Boolean,
     onToggleLike: () -> Unit,
     onOpenMenu: () -> Unit,
     onOpenAlbum: (String) -> Unit,
@@ -473,7 +471,7 @@ internal fun LandscapeCredits(
             Spacer(Modifier.width(8.dp))
         }
         CircleGlyph(
-            icon = if (showRevertCue) CosBeatsIcons.Undo else CosBeatsIcons.MoreHoriz,
+            icon = CosBeatsIcons.MoreHoriz,
             contentDescription = stringResource(Res.string.more),
             onClick = onOpenMenu,
             modifier = Modifier.menuAnchor(),

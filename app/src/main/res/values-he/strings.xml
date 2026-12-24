@@ -454,10 +454,6 @@
 
     <string name="radio_started">רדיו %1$s הופעל</string>
 
-    <string name="revert_to_original">שחזר למקור</string>
-    <string name="wrong_track_play_original">השיר הלא נכון? הפעל את המקור</string>
-    <string name="wrong_track_playing_original">מנגן את המקור. נזכור זאת אם זה יקרה שוב.</string>
-    <string name="wrong_track_pinned">השיר הזה ינגן תמיד את המקור.</string>
 
     <string name="select_all">בחר הכל</string>
 
@@ -481,7 +477,6 @@
     <string name="pin_artist">הצמד אמן</string>
     <string name="unpin_artist">בטל הצמדת אמן</string>
 
-    <string name="upgrade_quality">שדרג איכות</string>
 
     <string name="lyrics_offset">Lyrics offset</string>
 
@@ -916,4 +911,5 @@
     <string name="profile_home_tag">Cosbeats של %1$s</string>
     <string name="profile_show_on_home">הצג שם במסך הבית</string>
     <string name="profile_show_on_home_hint">הצג את שמך לצד כפתור ההגדרות במסך הבית</string>
+    <string name="data_saver">חיסכון בנתונים</string>
 </resources>

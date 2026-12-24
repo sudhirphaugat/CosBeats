@@ -452,10 +452,6 @@
 
     <string name="radio_started">Радио %1$s запущено</string>
 
-    <string name="revert_to_original">Вернуть оригинал</string>
-    <string name="wrong_track_play_original">Не тот трек? Включить оригинал</string>
-    <string name="wrong_track_playing_original">Играет оригинал. Мы запомним это, если повторится.</string>
-    <string name="wrong_track_pinned">Этот трек теперь всегда будет играть оригинал.</string>
 
     <string name="select_all">Выбрать все</string>
 
@@ -479,7 +475,6 @@
     <string name="pin_artist">Закрепить исполнителя</string>
     <string name="unpin_artist">Открепить исполнителя</string>
 
-    <string name="upgrade_quality">Улучшить качество</string>
 
     <string name="lyrics_offset">Lyrics offset</string>
 
@@ -921,4 +916,5 @@
     <string name="profile_home_tag">Cosbeats пользователя %1$s</string>
     <string name="profile_show_on_home">Показывать имя на главном экране</string>
     <string name="profile_show_on_home_hint">Показывать ваше имя рядом с кнопкой «Настройки» на главном экране</string>
+    <string name="data_saver">Экономия трафика</string>
 </resources>

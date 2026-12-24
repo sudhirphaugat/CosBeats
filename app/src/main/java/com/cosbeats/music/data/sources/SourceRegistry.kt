@@ -19,25 +19,22 @@ import java.util.UUID
 /**
  * One configured source: which protocol, and whether it is switched on.
  *
- * There is no address to store any more. JioSaavn and YouTube are the only
- * sources, and both are fixed endpoints this build talks to directly.
+ * There is no address to store any more. YouTube is the only source, and it
+ * is a fixed endpoint this build talks to directly.
  */
 @Serializable
 data class SourceConfig(
     val id: String = UUID.randomUUID().toString(),
     val kind: SourceKind,
-    /** JioSaavn can be switched off; YouTube cannot. */
+    /** YouTube cannot be switched off. */
     val enabled: Boolean = true,
 )
 
 /**
- * The user's sources, always tried in the fixed order [SourceKind] declares:
- * JioSaavn first, then YouTube Music.
+ * The user's sources, tried in the fixed order [SourceKind] declares.
  *
- * [SourceKind.YOUTUBE] is seeded on first run and cannot be deleted, only
- * disabled — it needs no configuration, so a "remove" would delete something
- * the user could not then re-create by typing anything in, it would just be a
- * switch that hides itself.
+ * [SourceKind.YOUTUBE] is seeded on first run and cannot be deleted or
+ * disabled — it needs no configuration, and it is the only source.
  */
 object SourceRegistry {
 
@@ -104,8 +101,8 @@ object SourceRegistry {
     /**
      * The enabled sources, in [SourceKind.rank] order.
      *
-     * The user's standing choice and nothing else. Playback starts here, so
-     * disabling JioSaavn excludes it. A stream is budgeted further by
+     * The user's standing choice and nothing else. Playback starts here, so a
+     * disabled source is excluded. A stream is budgeted further by
      * [activeForPlayback].
      */
     fun active(): List<MusicSource> =
@@ -177,7 +174,6 @@ object SourceRegistry {
     }
 
     private fun build(config: SourceConfig): MusicSource = when (config.kind) {
-        SourceKind.JIOSAAVN -> JioSaavnSource(config)
         SourceKind.YOUTUBE -> YouTubeSource(config)
     }
 
@@ -211,7 +207,7 @@ object SourceRegistry {
             .build()
             .toString()
 
-    private val BUILT_IN_KINDS = listOf(SourceKind.JIOSAAVN, SourceKind.YOUTUBE)
+    private val BUILT_IN_KINDS = listOf(SourceKind.YOUTUBE)
 
     private const val KEY_SOURCES = "sources"
     private const val PREFIX = "src:"

@@ -8,7 +8,7 @@ import androidx.media3.common.MediaItem
  * already been selected.
  *
  * A normal retry is deliberately free to resolve again, which is useful for a
- * transient YouTube URL and exactly wrong for an addon/JioSaavn failure: the
+ * transient YouTube URL and exactly wrong for an addon failure: the
  * same deterministic catalogue lookup wins again and hands the player the same
  * broken stream. A failed alternative therefore becomes an explicit YouTube
  * request for the rest of this playback.
@@ -71,16 +71,11 @@ internal fun MediaItem.toYouTubeFallbackMediaItem(): MediaItem? {
 
     val currentUri = localConfiguration?.uri ?: return null
     if (currentUri.authority != "source") return null
-    val cleanMetadata = mediaMetadata.buildUpon()
-        .setExtras(Bundle(mediaMetadata.extras ?: Bundle()).apply {
-            remove(EXTRA_QUALITY_UPGRADED)
-        })
-        .build()
     return buildUpon()
         .setUri(PlaybackFallback.directYouTubeSourceUri(currentUri.toString()))
         // The failed source may have been DASH/HLS. YouTube audio is a
         // progressive WebM/MP4 and must be sniffed again from a clean item.
         .setMimeType(null)
-        .setMediaMetadata(cleanMetadata)
+        .setMediaMetadata(mediaMetadata)
         .build()
 }

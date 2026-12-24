@@ -752,8 +752,8 @@ object AudioCache {
      * `#alt` key keeps its own rendition — falling back to the plain entry
      * would hand back a YouTube Opus copy in place of the better one a source
      * would resolve. With substitution off the plain key would only ever
-     * resolve the same YouTube stream, so a kept YouTube or JioSaavn copy
-     * under `#alt` is taken online too. Measured: East Side Flow cached under
+     * resolve the same YouTube stream, so a kept substitute copy under
+     * `#alt` is taken online too. Measured: East Side Flow cached under
      * `#alt` while substitution was on, substitution then turned off — every
      * online play re-resolved through InnerTubeX and wrote a second,
      * byte-identical 3.8 MB itag 251 file under the plain key, while offline
@@ -772,12 +772,12 @@ object AudioCache {
     }
 
     /**
-     * Whether [key]'s bytes came from YouTube or JioSaavn — see [Origin].
-     * Anything else under `#alt` is left alone.
+     * Whether [key]'s bytes came from YouTube — see [Origin]. Anything else
+     * under `#alt` is left alone.
      */
     private fun isKeptOrigin(key: String): Boolean = runCatching {
         val origin = cache.getContentMetadata(key).get(META_ORIGIN, null as String?)
-        origin == Origin.YOUTUBE.name || origin == Origin.JIOSAAVN.name
+        origin == Origin.YOUTUBE.name
     }.getOrDefault(false)
 
     /**
@@ -838,25 +838,24 @@ object AudioCache {
      * Which kind of server a cache entry's bytes came from, as recorded by
      * [recordServed].
      *
-     * [YOUTUBE] and [JIOSAAVN] are always kept on disk once a track stops
-     * playing — they are what the player reaches first, before any addon
-     * has answered, so they are the copies worth having instantly next time.
-     * Everything else — an addon's or a module's stream, a lossless upgrade
-     * from one of them — is [OTHER]: kept when it is a whole audio file that
-     * the track's own entry will read again, dropped by [dropForeignEntries]
-     * otherwise. See [keepsAddonCopy]. None of it is read ahead whole the way
-     * YouTube's and JioSaavn's are ([fetchWhole]): an addon's file is filled by
-     * being played, past the head read-ahead takes so the next track can start
-     * on time.
+     * [YOUTUBE] is always kept on disk once a track stops playing — it is
+     * what the player reaches first, before any addon has answered, so it is
+     * the copy worth having instantly next time. Everything else — an addon's
+     * or a module's stream, a lossless upgrade from one of them — is [OTHER]:
+     * kept when it is a whole audio file that the track's own entry will read
+     * again, dropped by [dropForeignEntries] otherwise. See [keepsAddonCopy].
+     * None of it is read ahead whole the way YouTube's is ([fetchWhole]): an
+     * addon's file is filled by being played, past the head read-ahead takes
+     * so the next track can start on time.
      *
      * The origin alone is not what the Cached songs folder shows. An entry is
      * listed only once the player has actually played the track from it
      * ([META_PLAYED]) — not for Automix's own YouTube Opus copy
      * ([META_ANALYSIS]), which is a separate download made for analysis even
-     * while the track plays from JioSaavn or an addon, and not for read-ahead
-     * of a track the queue never reached.
+     * while the track plays from an addon, and not for read-ahead of a track
+     * the queue never reached.
      */
-    enum class Origin { YOUTUBE, JIOSAAVN, OTHER }
+    enum class Origin { YOUTUBE, OTHER }
 
     /** One track in the Cached songs folder. */
     data class CachedSong(
@@ -1104,12 +1103,12 @@ object AudioCache {
      * A stable identity for the file behind [servedUrl], with the parts that
      * change on every resolve removed.
      *
-     * YouTube and JioSaavn both sign URLs with expiring query parameters, so
-     * the full URL is not an identity. The path identifies a catalogue file;
-     * the retained query values identify a YouTube rendition (its `itag`,
-     * MIME and length). CDN hosts are deliberately ignored because they
-     * rotate for the same file. The result is stored beside the bytes and
-     * compared before anything is appended.
+     * Streaming sources sign URLs with expiring query parameters, so the full
+     * URL is not an identity. The path identifies a catalogue file; the
+     * retained query values identify a YouTube rendition (its `itag`, MIME
+     * and length). CDN hosts are deliberately ignored because they rotate for
+     * the same file. The result is stored beside the bytes and compared before
+     * anything is appended.
      */
     internal fun streamIdentity(url: String): String {
         // java.net.URI rather than android.net.Uri: this is a pure identity
@@ -1146,17 +1145,12 @@ object AudioCache {
     /**
      * Whose file [servedUrl] is.
      *
-     * The host settles it for the two kinds that are kept: YouTube only ever
-     * hands out googlevideo URLs and JioSaavn its own CDN. The source that was
-     * chosen is the fallback, for a JioSaavn URL on a host this doesn't know
-     * — read in the same order the resolver answers in: an upgrade's stream,
-     * then a source-backed track's own source, then the choice already
-     * serving the track. Anything not positively one of the two is [Origin.OTHER].
+     * The host settles it for the kind that is kept: YouTube only ever hands
+     * out googlevideo or YouTube URLs. Anything else is [Origin.OTHER].
      */
     private fun originOf(uri: Uri, mediaId: String, servedUrl: String): Origin {
         val host = runCatching { servedUrl.toUri().host }.getOrNull()?.lowercase(Locale.ROOT).orEmpty()
         if (host.endsWith("googlevideo.com") || host.endsWith("youtube.com")) return Origin.YOUTUBE
-        if (host.endsWith("saavncdn.com") || host.endsWith("jiosaavn.com")) return Origin.JIOSAAVN
         return Origin.OTHER
     }
 
@@ -1175,8 +1169,8 @@ object AudioCache {
     }
 
     /**
-     * Every track the player has played from YouTube or JioSaavn audio that is
-     * still on disk, most recently used first — what the Cached songs folder
+     * Every track the player has played from YouTube or other source audio
+     * that is still on disk, most recently used first — what the Cached songs
      * lists. Only the entries playback read from count; see [Origin].
      *
      * A track owns up to several entries (see [keyFactory]); they are folded
@@ -1788,7 +1782,6 @@ object AudioCache {
     private val Origin.label: String
         get() = when (this) {
             Origin.YOUTUBE -> "Standard"
-            Origin.JIOSAAVN -> "High Quality"
             Origin.OTHER -> "Other"
         }
 
@@ -1945,40 +1938,8 @@ object AudioCache {
     }
 
     /**
-     * Which copy of a downloaded track a playback open should serve.
-     *
-     * Pure so the quality rule is unit-testable: Medium/Low, offline, an
-     * explicit YouTube revert, or no high-quality source all go straight to
-     * the saved copy. High Quality online keeps the JioSaavn-first path, and
-     * only falls back to the saved copy when that source misses.
-     */
-    internal enum class DownloadPlaybackRoute { JIO_PINNED, DOWNLOAD_DIRECT, TRY_JIO_FIRST }
-
-    internal fun chooseDownloadPlaybackRoute(
-        quality: AudioQuality,
-        offline: Boolean,
-        jioEligible: Boolean,
-        hasPinnedJio: Boolean,
-        jioAlreadyAnswered: Boolean,
-        directOriginal: Boolean,
-    ): DownloadPlaybackRoute {
-        if (offline || quality == AudioQuality.LOW || quality == AudioQuality.MEDIUM ||
-            directOriginal || !jioEligible
-        ) {
-            return DownloadPlaybackRoute.DOWNLOAD_DIRECT
-        }
-        if (hasPinnedJio) return DownloadPlaybackRoute.JIO_PINNED
-        if (jioAlreadyAnswered) return DownloadPlaybackRoute.DOWNLOAD_DIRECT
-        return DownloadPlaybackRoute.TRY_JIO_FIRST
-    }
-
-    /**
-     * Routes a downloaded track's open to the saved YouTube copy where the
-     * quality rule allows it. Non-downloaded tracks pass through untouched.
-     *
-     * High Quality online still gives JioSaavn the same 2.5-second first
-     * look playback's own resolver uses; a hit plays JioSaavn (pinned into
-     * [StreamChoice]), a miss settles the track on its downloaded copy.
+     * Routes a downloaded track's open to its saved copy. Non-downloaded
+     * tracks pass through untouched.
      */
     private fun adaptForDownloadedPlayback(dataSpec: DataSpec): DataSpec {
         if (!::cache.isInitialized) return dataSpec
@@ -1986,61 +1947,13 @@ object AudioCache {
         if (uri.scheme != "cosbeats" || uri.authority != "watch") return dataSpec
         val videoId = uri.getQueryParameter("v") ?: return dataSpec
         if (!Downloads.isSaved(videoId) || !isDownloadEntryIntact(videoId)) return dataSpec
-        val directOriginal = uri.getQueryParameter(DIRECT_YOUTUBE_PARAMETER) == "1"
-        val route = chooseDownloadPlaybackRoute(
-            quality = AppSettings.effectiveAudioQuality,
-            offline = isOffline(),
-            jioEligible = SourceResolver.jioFirstEligible(),
-            hasPinnedJio = StreamChoice.isSubstitute(videoId) && StreamChoice.of(videoId) != null,
-            jioAlreadyAnswered = QualityUpgrade.hasAnsweredFor(videoId),
-            directOriginal = directOriginal,
-        )
-        if (directOriginal) {
-            // Same reset the resolver's direct-YouTube branch performs, since
-            // this open deliberately bypasses that resolver.
+        if (uri.getQueryParameter(DIRECT_YOUTUBE_PARAMETER) == "1") {
             QualityUpgrade.forget(videoId)
             StreamChoice.forget(videoId)
             NerdStats.clearDeclared(videoId)
             NerdStats.recordSource(videoId, "Standard")
         }
-        return when (route) {
-            DownloadPlaybackRoute.JIO_PINNED -> dataSpec
-            DownloadPlaybackRoute.DOWNLOAD_DIRECT -> downloadPlaybackSpec(dataSpec, videoId)
-            DownloadPlaybackRoute.TRY_JIO_FIRST -> {
-                val target = SourceResolver.targetIn(uri)
-                val first = try {
-                    runBlocking(TrackLog.about(videoId)) {
-                        withTimeoutOrNull(SourceResolver.JIO_FIRST_TIMEOUT_MS) {
-                            SourceResolver.jioFirst(target)
-                        }
-                    }
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (_: Throwable) {
-                    null
-                }
-                val wrongLength = first != null &&
-                    SourceResolver.knownWrongLength(target.durationSec, first.durationSec)
-                if (first != null && !wrongLength) {
-                    NerdStats.onSourceStream(videoId, first.format, "High Quality")
-                    NerdStats.recordSource(videoId, "High Quality")
-                    StreamChoice.remember(videoId, first, substituted = true)
-                    QualityUpgrade.markSettled(videoId)
-                    TrackLog.d(TAG, "high-quality first: downloaded $videoId plays JioSaavn", about = videoId)
-                    dataSpec
-                } else {
-                    QualityUpgrade.markSettled(videoId)
-                    NerdStats.recordSource(videoId, "Standard")
-                    TrackLog.d(
-                        TAG,
-                        "high-quality first missed for downloaded $videoId; playing the saved copy" +
-                            if (wrongLength) " (JioSaavn copy had the wrong length)" else "",
-                        about = videoId,
-                    )
-                    downloadPlaybackSpec(dataSpec, videoId)
-                }
-            }
-        }
+        return downloadPlaybackSpec(dataSpec, videoId)
     }
 
     private fun downloadPlaybackSpec(dataSpec: DataSpec, videoId: String): DataSpec =
@@ -2340,14 +2253,6 @@ object AudioCache {
         val substitutable = SourceResolver.canSubstituteForYouTube()
         job = videoIds.firstOrNull()?.let { next ->
             val target = upcoming.firstOrNull { it.mediaId == next }?.target
-            // A track the listener reverted plays from its own `#original`
-            // rendition — see [OriginalVersion] — while read-ahead builds its
-            // spec from an id alone and so writes under the plain key. Every
-            // byte of that would land in an entry playback is never going to
-            // read, and pinning a substitute for it would pin a source it is
-            // never going to use. The URL half below is still worth having: a
-            // reverted track resolves through YouTube, which is what it warms.
-            val pinnedToYouTube = OriginalVersion.isPinned(next)
             scope.launch {
                 // With substitution on, the *bytes* half above used to be
                 // switched off outright, and the paragraph explaining why is
@@ -2386,7 +2291,7 @@ object AudioCache {
                         existingChoice
                     }
                     existingChoice != null -> null
-                    !substitutable || target == null || pinnedToYouTube || youTubeFilled -> null
+                    !substitutable || target == null || youTubeFilled -> null
                     StreamChoice.substitutesRefused(next) -> null
                     isProtectedKey(initialKey) -> {
                         TrackLog.d(
@@ -2409,10 +2314,8 @@ object AudioCache {
                         }
                     }
                 }
-                val cacheBytes = (
-                    (substitutable && warmed != null) ||
-                        (!substitutable && (existingChoice == null || !StreamChoice.isSubstitute(next)))
-                    ) && !pinnedToYouTube
+                val cacheBytes = (substitutable && warmed != null) ||
+                    (!substitutable && (existingChoice == null || !StreamChoice.isSubstitute(next)))
                 if (cacheBytes) {
                     launch(TrackLog.about(next)) {
                         delay(PREFETCH_DELAY_MS)
@@ -2442,8 +2345,8 @@ object AudioCache {
                             return@launch
                         }
                         // The pinned stream's own size, not YouTube's: a
-                        // substituted JioSaavn file is a different file and can
-                        // be a different length. [StreamLengthProbe] asks the
+                        // substituted copy is a different file and can be a
+                        // different length. [StreamLengthProbe] asks the
                         // server once for the total and never reads the body.
                         val total = if (warmed != null) {
                             runCatching { StreamLengthProbe.bytesOf(warmed) }.getOrNull()
@@ -2606,7 +2509,7 @@ object AudioCache {
         if (!readAheadStillPinned(target.mediaId, target.sourceUrl)) return
         // The pinned stream's size is the one that matters. Asking
         // [StreamResolver] here was the second half of the original bug: it
-        // only knows googlevideo's `clen`, so a pinned JioSaavn file was
+        // only knows googlevideo's `clen`, so a pinned substitute file was
         // measured as a YouTube one. If the source did not say, the head fetch
         // may have recorded the real length against the entry instead.
         val total = target.totalBytes ?: contentLengthOfKey(target.cacheKey)
@@ -2974,7 +2877,7 @@ object AudioCache {
                 }
                 fetch(
                     cacheKey = videoId,
-                    // Do not inherit a JioSaavn/lossless StreamChoice from
+                    // Do not inherit a substitute/lossless StreamChoice from
                     // playback. The base key is reserved for the lightweight
                     // YouTube Opus copy used by Automix analysis.
                     uri = AnalysisSource.opusUri(videoId).toUri(),

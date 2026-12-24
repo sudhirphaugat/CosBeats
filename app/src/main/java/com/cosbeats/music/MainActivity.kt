@@ -167,7 +167,6 @@ import com.cosbeats.music.playback.DOWNLOADS_FOLDER_BROWSE_ID
 import com.cosbeats.music.playback.Downloads
 import com.cosbeats.music.playback.LinkRequest
 import com.cosbeats.music.playback.MusicLink
-import com.cosbeats.music.playback.OriginalVersion
 import com.cosbeats.music.playback.PlaybackWarmup
 import com.cosbeats.music.playback.PlayerDeepLink
 import com.cosbeats.music.playback.QueueBuilder
@@ -181,7 +180,6 @@ import com.cosbeats.music.playback.autoplaySectionStart
 import com.cosbeats.music.playback.beginRadioQueue
 import com.cosbeats.music.playback.commitRadioQueue
 import com.cosbeats.music.playback.fromAutoplay
-import com.cosbeats.music.playback.hasYouTubeOriginal
 import com.cosbeats.music.playback.loadAutoplayTracks
 import com.cosbeats.music.playback.playSongs
 import com.cosbeats.music.playback.BoundedQueuePlanner
@@ -189,12 +187,8 @@ import com.cosbeats.music.playback.playBoundedContext
 import com.cosbeats.music.playback.contextEntryKey
 import com.cosbeats.music.playback.toMediaItem
 import com.cosbeats.music.playback.toSong
-import com.cosbeats.music.playback.toDirectYouTubeMediaItem
 import com.cosbeats.music.playback.toggleAutoplay
 import com.cosbeats.music.playback.toggleShuffle
-import com.cosbeats.music.playback.upgradeQuality
-import com.cosbeats.music.playback.playOriginal
-import com.cosbeats.music.playback.WrongTrackVotes
 import com.cosbeats.music.playback.swapToVersion
 import com.cosbeats.music.playback.smart.VersionAudioAligner
 import com.cosbeats.music.ui.components.BrowseActionsMenu
@@ -881,10 +875,6 @@ private fun CosBeatsApp(
     }
     val localSavedArtists by LocalLibrary.savedArtists.collectAsStateWithLifecycle()
     val localSavedAlbums by LocalLibrary.savedAlbums.collectAsStateWithLifecycle()
-    // Which tracks are being held on YouTube's own upload, so the player's menu
-    // offers the way back out of a revert rather than the revert again.
-    val pinnedToOriginal by OriginalVersion.pinned.collectAsStateWithLifecycle()
-    val qualityUpgradesInFlight by NerdStats.racingLossless.collectAsStateWithLifecycle()
     val localMusicFolderUri by AppSettings.localMusicFolderUri.collectAsStateWithLifecycle()
     val filterNonMusicAudio by AppSettings.filterNonMusicAudio.collectAsStateWithLifecycle()
     val webdavUrl by AppSettings.webdavUrl.collectAsStateWithLifecycle()
@@ -2297,7 +2287,6 @@ private fun CosBeatsApp(
             position = player.position,
             durationMs = player.durationMs,
             audioVersionSwitching = switchingAudioVersion,
-            qualityUpgraded = player.isQualityUpgraded,
             onPlayPause = {
                 togglePlayPause()
             },
@@ -4046,8 +4035,7 @@ private fun CosBeatsApp(
                 viewModel.openDetail(id, title, sub, art, type)
             }
             // Video vs audio, moved here from the player's own controls: it is
-            // the same kind of choice as Revert to original / Upgrade
-            // quality just above it — which recording is playing — so it now
+            // the same kind of choice as which recording is playing, so it now
             // sits in the same list rather than as a control of its own.
             //
             // Mirrors what the pill used to compute, keyed to this sheet's
@@ -4248,69 +4236,6 @@ private fun CosBeatsApp(
                 // looked up as the menu opens — see `needsLinks` above.
                 resolvingLinks = if (fromPlayer) linksLoading else needsLinks && menuLinksLoading,
                 showSleepTimer = fromPlayer,
-                // Offered for every playing track with a YouTube upload
-                // behind it, not only for one an upgrade visibly swapped:
-                // a source ranked above YouTube can be playing its own
-                // idea of the song from the first second, and a wrong
-                // match sounds like a wrong match whether or not anything
-                // announced itself. See [Song.hasYouTubeOriginal].
-                onRollbackToOriginal = if (fromPlayer &&
-                    song.hasYouTubeOriginal() &&
-                    // Nothing to revert *from*: the listener is hearing a
-                    // file they saved, not a stream anything chose.
-                    song.localUri == null &&
-                    // Already there, and the menu says so with the row
-                    // below instead.
-                    song.videoId !in pinnedToOriginal &&
-                    // And the same for a track that got back here without
-                    // the listener asking: an upgrade that failed to prove
-                    // itself is reverted automatically and pins nothing, so
-                    // this row was being offered for a track already on
-                    // YouTube's own stream, where it does nothing.
-                    !playingYouTubesOwn(song.videoId, controller) &&
-                    controller?.currentMediaItem?.mediaId == song.videoId
-                ) {
-                    {
-                        val votes = WrongTrackVotes.vote(song.videoId)
-                        val pin = votes >= WrongTrackVotes.PIN_THRESHOLD
-                        controller?.playOriginal(pin)
-                        showQueueNotice(
-                            appContext.getString(
-                                if (pin) R.string.wrong_track_pinned else R.string.wrong_track_playing_original,
-                            ),
-                        )
-                        songActions = null
-                    }
-                } else {
-                    null
-                },
-                // The way back, and for a pinned track the only one: it is
-                // held off the automatic search on purpose, so nothing but
-                // this will ever offer it a better copy again. Also shown
-                // for a track whose upgrade failed and was reverted, which
-                // is likewise sitting on YouTube's own stream with nothing
-                // due to look at it again — [QualityUpgrade.refuseUpgrades]
-                // takes a broken track off the automatic path for the rest
-                // of the session, and `askByHand` is what clears that.
-                onUpgradeQuality = if (fromPlayer &&
-                    (
-                        song.videoId in pinnedToOriginal ||
-                            playingYouTubesOwn(song.videoId, controller)
-                        ) &&
-                    // A track playing off a file the listener saved is not
-                    // playing a stream anything could upgrade — the pin on
-                    // it is only waiting for the day it is streamed again.
-                    song.localUri == null &&
-                    controller?.currentMediaItem?.mediaId == song.videoId
-                ) {
-                    {
-                        controller.upgradeQuality()
-                        songActions = null
-                    }
-                } else {
-                    null
-                },
-                upgradeQualityInProgress = fromPlayer && song.videoId in qualityUpgradesInFlight,
                 onToggleAudioVersion = onToggleVersion,
                 isAudioVersion = menuIsAudioVersion,
                 audioVersionMissing = song.videoId in missingVersions,
@@ -5356,27 +5281,6 @@ private fun SongSort.localizedLabel(): String = when (this) {
 private fun String?.isDeviceFolder(): Boolean =
     this != null && startsWith("local:") &&
         !startsWith(LocalGroups.PREFIX) && !startsWith(OfflinePlaylists.PREFIX)
-
-/**
- * Whether [videoId] is the track playing, and is known to be playing YouTube's
- * own copy — which decides whether the player menu leads with "Revert to
- * original" or with "Upgrade quality".
- *
- * See [QualityUpgrade.isKnownToBePlayingYouTubesOwn] for why "known" is doing
- * real work here: an unresolved track playing off the disk cache is judged by
- * the origin its cache entry was tagged with, and keeps the revert on offer
- * only when the entry has none.
- */
-@androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
-private fun playingYouTubesOwn(videoId: String, controller: MediaController?): Boolean {
-    val item = controller?.currentMediaItem?.takeIf { it.mediaId == videoId } ?: return false
-    val uri = item.localConfiguration?.uri
-    return QualityUpgrade.isKnownToBePlayingYouTubesOwn(
-        videoId,
-        uri?.let(QualityUpgrade::cacheTag),
-        uri?.let(AudioCache::originOf),
-    )
-}
 
 /** `M:SS`/`H:MM:SS`, the same shape [String?.durationMillis] parses back. */
 private fun formatDurationText(ms: Long): String {

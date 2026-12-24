@@ -78,11 +78,6 @@
     <string name="widget_preview_pill">Tên bài hát - Nghệ sĩ</string>
     <string name="convert_to_audio">Chuyển đổi thành âm thanh</string>
     <string name="convert_to_video">Chuyển đổi thành video</string>
-    <string name="revert_to_original">Khôi phục về bản gốc</string>
-    <string name="wrong_track_play_original">Sai bài? Phát bản gốc</string>
-    <string name="wrong_track_playing_original">Đang phát bản gốc. Chúng tôi sẽ ghi nhớ nếu điều này lặp lại.</string>
-    <string name="wrong_track_pinned">Bài này sẽ luôn phát bản gốc.</string>
-    <string name="upgrade_quality">Nâng cấp chất lượng</string>
     <string name="spatial_audio">Âm thanh không gian</string>
     <string name="spatial_audio_subtitle">Mở rộng âm trường stereo cho cảm giác đắm chìm hơn</string>
     <string name="replay">Replay</string>
@@ -880,4 +875,5 @@
     <string name="profile_home_tag">Cosbeats của %1$s</string>
     <string name="profile_show_on_home">Hiển thị tên trên Trang chủ</string>
     <string name="profile_show_on_home_hint">Hiển thị tên của bạn cạnh nút Cài đặt trên Trang chủ</string>
+    <string name="data_saver">Tiết kiệm dữ liệu</string>
 </resources>

@@ -25,9 +25,9 @@ class AnalysisSourceTest {
 
     @Test
     fun `second quality upgrade gets a new rendition marker`() {
-        val jio = QualityUpgrade.upgradedUri("cosbeats://watch?v=video")
-        val lossless = QualityUpgrade.upgradedUri(jio)
-        assertTrue(jio.endsWith("q=hifi"))
+        val upgraded = QualityUpgrade.upgradedUri("cosbeats://watch?v=video")
+        val lossless = QualityUpgrade.upgradedUri(upgraded)
+        assertTrue(upgraded.endsWith("q=hifi"))
         assertTrue(lossless.endsWith("q=hifi-2"))
     }
 }

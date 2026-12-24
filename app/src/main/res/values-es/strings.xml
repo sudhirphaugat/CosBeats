@@ -436,12 +436,7 @@
 
 
 
-    <string name="revert_to_original">Revertir al original</string>
-    <string name="wrong_track_play_original">¿Pista incorrecta? Reproducir original</string>
-    <string name="wrong_track_playing_original">Reproduciendo el original. Lo recordaremos si vuelve a pasar.</string>
-    <string name="wrong_track_pinned">Esta canción siempre reproducirá el original.</string>
 
-    <string name="upgrade_quality">Mejorar calidad</string>
 
     <string name="sort_date_added_toggle">Fecha añadida</string>
 
@@ -905,4 +900,5 @@
     <string name="profile_home_tag">Cosbeats de %1$s</string>
     <string name="profile_show_on_home">Mostrar nombre en Inicio</string>
     <string name="profile_show_on_home_hint">Muestra tu nombre junto al botón de Ajustes en Inicio</string>
+    <string name="data_saver">Ahorro de datos</string>
 </resources>

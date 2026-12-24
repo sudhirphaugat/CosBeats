@@ -95,13 +95,13 @@ class NerdStatsRegressionTest {
     @Test
     fun readAheadDeclaration_survivesTheTrackBecomingCurrent() {
         // The resolver opens the next item before it becomes current.
-        NerdStats.onSourceStream("next", StreamFormat(codec = "flac", bitDepth = 24), "JioSaavn")
+        NerdStats.onSourceStream("next", StreamFormat(codec = "flac", bitDepth = 24), "Catalogue")
         NerdStats.onStreamPicked("next", 160)
 
         NerdStats.onTrackTransition("next")
 
         assertTrue(NerdStats.declaredFormat("next")?.isLossless == true)
-        assertEquals("JioSaavn", NerdStats.sourceFor("next"))
+        assertEquals("Catalogue", NerdStats.sourceFor("next"))
         assertEquals(160, NerdStats.pickedBitrateKbps("next"))
     }
 

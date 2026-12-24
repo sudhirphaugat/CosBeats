@@ -56,12 +56,12 @@ object SourceResolver {
         // Always the best the sources can do, bounded only by the connection's
         // own ceiling. There used to be a "Prefer lossless" switch in front of
         // this and it earned its removal: every source already degrades on its
-        // own terms — a module hands back its best rendition, JioSaavn its
-        // 320kbps AAC, YouTube its Opus — so switching it off asked the module
-        // for a *worse* file than it was holding (`StreamRequest.Best` maps to
-        // the module's `HIGH` tier) while changing nothing about the two lossy
-        // sources. It was a switch whose only real effect was to downgrade the
-        // one source that could do better.
+        // own terms — a module hands back its best rendition, YouTube its
+        // Opus — so switching it off asked the module for a *worse* file than
+        // it was holding (`StreamRequest.Best` maps to the module's `HIGH`
+        // tier) while changing nothing about the other sources. It was a
+        // switch whose only real effect was to downgrade the one source that
+        // could do better.
         return when {
             ceiling == AudioQuality.LOSSLESS -> StreamRequest.Lossless
             ceiling.maxKbps == Int.MAX_VALUE -> StreamRequest.Best
@@ -114,9 +114,9 @@ object SourceResolver {
         val active = SourceRegistry.activeForPlayback()
         // A pin identifies where the row originally came from; it does not
         // override the source switch. Looking the instance up directly used to
-        // reopen disabled JioSaavn/addon tracks already sitting in the queue.
-        // Resolve the pin only from the enabled list so Off means off for both
-        // newly matched tracks and source-backed rows queued earlier.
+        // reopen disabled addon tracks already sitting in the queue. Resolve
+        // the pin only from the enabled list so Off means off for both newly
+        // matched tracks and source-backed rows queued earlier.
         val pinned = active.firstOrNull { it.configId == configId }
 
         // The upgrade path: with lossless asked for and the pinned source
@@ -223,8 +223,8 @@ object SourceResolver {
      * The reliable last rung for a source-backed queue item whose chosen stream
      * failed in the player.
      *
-     * Unlike [resolve], this asks only YouTube. The failed addon/JioSaavn source
-     * must not get another chance to return the identical URL, and unlike
+     * Unlike [resolve], this asks only YouTube. The failed addon source must
+     * not get another chance to return the identical URL, and unlike
      * [substituteForYouTube] this starts with metadata rather than an existing
      * YouTube video id, so it first finds the matching YouTube Music row.
      */
@@ -369,13 +369,14 @@ object SourceResolver {
         // Racing them matters as much as asking them. Walked in rank order this
         // took 13.6s on 'Bounce' — a module needed 7.6s to search and another
         // 5.0s to produce a 128kbps MP3 that was then refused, and only after
-        // all of that was JioSaavn asked, which answered with 320kbps in 246ms:
+        // all of that was the quick source asked, which answered with 320kbps
+        // in 246ms:
         //
         // ```
         //   46:44.823  'Bounce' is playing 141 kbps … looking for a better copy
         //   46:57.477  Ricky's Addon offered MP3 · 128 kbps
         //   46:57.478  … isn't worth swapping 'Bounce' off 141 kbps
-        //   46:57.478  ▶ JioSaavn searchSongs()        ← 12.65s in
+        //   46:57.478  ▶ Other source searchSongs()   ← 12.65s in
         //   46:58.608  upgraded to MP4 · 320 kbps at 13569ms
         // ```
         //
@@ -515,32 +516,6 @@ object SourceResolver {
     fun canSubstituteForYouTube(): Boolean =
         SourceRegistry.activeForPlayback().indexOfFirst { it.kind == SourceKind.YOUTUBE } > 0
 
-    /** How long high-quality-first may hold the first note before Standard takes over. */
-    const val JIO_FIRST_TIMEOUT_MS = 2_500L
-
-    /** Whether the Jio-first path can be attempted for the current connection. */
-    fun jioFirstEligible(): Boolean =
-        SourceRegistry.activeForPlayback().any { it.kind == SourceKind.JIOSAAVN }
-
-    /**
-     * Jio-first: resolve the track from the catalogue row's own metadata before
-     * playback starts. This uses the ported server matcher directly, not the
-     * generic cross-source matcher, so its performer/duration/version gates are
-     * exactly the ones the server used.
-     */
-    suspend fun jioFirst(target: TrackMatcher.Target): SourceStream? {
-        if (target.title.isBlank() || target.isVideo) return null
-        val source = SourceRegistry.activeForPlayback()
-            .firstOrNull { it.kind == SourceKind.JIOSAAVN } as? JioSaavnSource
-            ?: return null
-        return source.resolve(
-            title = target.title,
-            artist = target.artist,
-            album = target.album,
-            durationSec = target.durationSec,
-        )?.copy(sourceConfigId = source.configId)
-    }
-
     /**
      * The sources ranked above [configId], in order.
      *
@@ -563,13 +538,13 @@ object SourceResolver {
      * of magnitude. Measured on '9:45':
      *
      * ```
-     *   JioSaavn        search 245ms + stream 131ms   ≈ 0.4s
+     *   Quick source    search 245ms + stream 131ms   ≈ 0.4s
      *   Ricky's Addon   search → settled stream       ≈ 13.5s
      * ```
      *
-     * Queued behind the module, JioSaavn's answer arrives at ~14s. Nobody is
-     * waiting that long for a song to start, so YouTube wins the race in
-     * [PlaybackService][com.cosbeats.music.playback.PlaybackService]'s
+     * Queued behind the module, the quick source's answer arrives at ~14s.
+     * Nobody is waiting that long for a song to start, so YouTube wins the
+     * race in [PlaybackService][com.cosbeats.music.playback.PlaybackService]'s
      * `resolveWithModulePriority` every single time and the listener gets
      * 160kbps Opus — while a 320kbps copy sat four tenths of a second away.
      * Raced, the same answer arrives before YouTube's own walk finishes and the
@@ -600,12 +575,11 @@ object SourceResolver {
      * collect the resulting streams before choosing. Previously that flag only
      * reached each source's search call; this loop still returned the first
      * usable stream and cancelled the rest, which could discard an exact Tidal
-     * FLAC or JioSaavn 320 result during an upgrade.
+     * FLAC or 320kbps substitute result during an upgrade.
      *
      * Two answers of equal quality go to the higher-ranked source, whenever
      * each arrived. Arrival order used to decide that, which handed every tie
-     * to JioSaavn's four tenths of a second over an addon the user had ranked
-     * first.
+     * to the quicker answer over an addon the user had ranked first.
      *
      * @param refine runs on each source's answer inside that source's own
      *   lookup, so its cost is paid in parallel. It may rewrite the stream
@@ -763,17 +737,6 @@ object SourceResolver {
         lengthLater: (suspend () -> Int?)? = null,
         checkFileLength: Boolean = false,
     ): SourceStream? {
-        if (source is JioSaavnSource) {
-            return resolveJioSaavnSource(
-                source = source,
-                target = target,
-                request = request,
-                strictLength = strictLength,
-                driftSec = driftSec,
-                lengthLater = lengthLater,
-                checkFileLength = checkFileLength,
-            )
-        }
         var matchOn = target
         for (query in TrackMatcher.queries(target)) {
             val candidates = attempt(source) {
@@ -800,23 +763,6 @@ object SourceResolver {
             var matches = TrackMatcher.ranked(candidates, matchOn)
             if (requireSharedArtist) {
                 matches = matches.filter { TrackMatcher.sharesArtist(matchOn.artist, it.artist) }
-            }
-            // Kept for legacy configs/tests even though the JioSaavn source
-            // itself is no longer built: a stored JioSaavn row can still name
-            // a cached stream, and album conflicts were the reason it was
-            // retired.
-            if (source.kind == SourceKind.JIOSAAVN &&
-                TrackMatcher.hasConflictingAlbums(matches, matchOn)
-            ) {
-                val canonical = TrackMatcher.uniquelyMostCreditedCloseMatch(matches, matchOn)
-                if (canonical == null) {
-                    TrackLog.w(
-                        TAG,
-                        "${source.displayName} returned conflicting albums for '${matchOn.title}'; refusing to guess",
-                    )
-                    continue
-                }
-                matches = listOf(canonical)
             }
             // The extra bar for standing in for one specific recording: the
             // replacement has to be the same *length*, to the second or so. A
@@ -1013,57 +959,6 @@ object SourceResolver {
      * not say how big the file is — and leaves the rest to the decoded-length
      * check playback makes once the track is open.
      */
-    /**
-     * Resolves a real [JioSaavnSource] through [JioSaavnSource.resolve] rather
-     * than [TrackMatcher.ranked], so pre-fetch, live playback (`jioFirst`),
-     * fallback substitution, and second-look upgrades always pick the exact
-     * same JioSaavn recording for a given track target.
-     */
-    private suspend fun resolveJioSaavnSource(
-        source: JioSaavnSource,
-        target: TrackMatcher.Target,
-        request: StreamRequest,
-        strictLength: Boolean,
-        driftSec: Int,
-        lengthLater: (suspend () -> Int?)?,
-        checkFileLength: Boolean,
-    ): SourceStream? {
-        var matchOn = target
-        val resolved = attempt(source) {
-            source.resolve(
-                title = matchOn.title,
-                artist = matchOn.artist,
-                album = matchOn.album,
-                durationSec = matchOn.durationSec,
-            )
-        } ?: return null
-        if (matchOn.durationSec == null && lengthLater != null) {
-            lengthLater()?.let { matchOn = matchOn.copy(durationSec = it) }
-        }
-        val stream = resolved.copy(sourceConfigId = source.configId)
-        val strict = strictLength && matchOn.durationSec != null
-        if (strict) {
-            val actualSec = stream.durationSec
-            if (actualSec == null || knownWrongLength(matchOn.durationSec, actualSec, slackSec = driftSec)) {
-                TrackLog.d(
-                    TAG,
-                    "${source.displayName} rejected for '${matchOn.title}': " +
-                        "${actualSec ?: "?"}s outside ±${driftSec}s of ${matchOn.durationSec}s",
-                )
-                return null
-            }
-        }
-        if (checkFileLength && cutShort(source, matchOn.title, matchOn.durationSec, stream, matchOn)) {
-            return null
-        }
-        val wantsLossless = request is StreamRequest.Lossless
-        val served = stream.format
-        if (!wantsLossless || served.isLossless == true || served.statesNothingLossy) {
-            return stream
-        }
-        return stream.copy(belowRequest = true)
-    }
-
     private suspend fun cutShort(
         source: MusicSource,
         match: Song,
@@ -1218,8 +1113,8 @@ object SourceResolver {
      * use. So the bar is the *best* YouTube could turn out to have: clearing it
      * means the source's copy wins whichever rung was waiting, and failing it
      * means YouTube might well be better and is certainly the more reliable
-     * fetch. JioSaavn's 320 clears it; its 160 does not, and neither does a
-     * module's 128kbps MP3 settle-for.
+     * fetch. A 320kbps substitute clears it; a 160kbps one does not, and
+     * neither does a module's 128kbps MP3 settle-for.
      */
     private const val YOUTUBE_BEST_AAC_KBPS = 256
 

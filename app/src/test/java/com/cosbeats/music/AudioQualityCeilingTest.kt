@@ -23,10 +23,10 @@ class AudioQualityCeilingTest {
     }
 
     @Test
-    fun `high skips lossless sources and keeps JioSaavn`() {
+    fun `high and lossless both permit YouTube`() {
         lossless.forEach { assertFalse(it.name, AudioQuality.HIGH.permits(it)) }
-        assertTrue(AudioQuality.HIGH.permits(SourceKind.JIOSAAVN))
         assertTrue(AudioQuality.HIGH.permits(SourceKind.YOUTUBE))
+        assertTrue(AudioQuality.LOSSLESS.permits(SourceKind.YOUTUBE))
     }
 
     @Test

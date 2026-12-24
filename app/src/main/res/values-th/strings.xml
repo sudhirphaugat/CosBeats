@@ -75,10 +75,6 @@
     <string name="widget_preview_pill">ชื่อเพลง - ศิลปิน</string>
     <string name="convert_to_audio">แปลงเป็นเสียง</string>
     <string name="convert_to_video">แปลงเป็นวิดีโอ</string>
-    <string name="revert_to_original">กลับไปใช้ต้นฉบับ</string>
-    <string name="wrong_track_play_original">เพลงผิดหรือไม่? เล่นต้นฉบับ</string>
-    <string name="wrong_track_playing_original">กำลังเล่นต้นฉบับ เราจะจำไว้หากเกิดขึ้นอีก</string>
-    <string name="wrong_track_pinned">เพลงนี้จะเล่นต้นฉบับเสมอ</string>
     <string name="spatial_audio">เสียงเชิงพื้นที่</string>
     <string name="spatial_audio_subtitle">ขยายแทร็กสเตอริโอให้ดื่มด่ำยิ่งขึ้น</string>
     <string name="replay">Replay</string>
@@ -441,7 +437,6 @@
 
 
 
-    <string name="upgrade_quality">Upgrade quality</string>
 
 
 
@@ -886,4 +881,5 @@
     <string name="profile_home_tag">Cosbeats ของ %1$s</string>
     <string name="profile_show_on_home">แสดงชื่อบนหน้าแรก</string>
     <string name="profile_show_on_home_hint">แสดงชื่อของคุณข้างปุ่มการตั้งค่าบนหน้าแรก</string>
+    <string name="data_saver">ประหยัดข้อมูล</string>
 </resources>

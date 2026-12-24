@@ -3,9 +3,9 @@ package com.cosbeats.music.data.sources
 /**
  * The kinds of source this build knows how to talk to.
  *
- * Fixed and small on purpose. **[rank] is the order sources are tried** — see
- * `SourceRegistry.active()`, which sorts on it — so JioSaavn is asked before
- * YouTube Music. Adding a source means adding a [MusicSource] implementation
+ * YouTube Music is the only streaming source now. The enum and the source
+ * registry stay in place so playback continues to go through one resolving
+ * layer; adding a source later means adding a [MusicSource] implementation
  * and an entry here.
  */
 enum class SourceKind(
@@ -21,28 +21,11 @@ enum class SourceKind(
     /** Where this kind sits in the walk, low first. */
     val rank: Int,
 ) {
-    /**
-     * The standalone 320 kbps resolver. Seeded enabled by default; it is the
-     * high-quality path, with YouTube as the full-catalogue fallback.
-     */
-    JIOSAAVN(
-        label = "High Quality",
-        detail = "A high-quality 320 kbps stream where the catalogue has one.",
-        canServeLossless = false,
-        worthPrefetching = true,
-        rank = 1,
-    ),
-
-    /**
-     * The default streaming engine, listed here so it always has a fixed
-     * place: last, behind the sources the user added. It cannot be removed,
-     * and nothing else in the app can supply a home feed, a radio station or a
-     * related-tracks queue.
-     */
+    /** The streaming engine: full catalogue, radio stations, and discovery. */
     YOUTUBE(
         label = "Standard",
         detail = "The full catalogue, radio stations, and discovery.",
         canServeLossless = false,
-        rank = 2,
+        rank = 1,
     ),
 }

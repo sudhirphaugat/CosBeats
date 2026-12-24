@@ -465,10 +465,6 @@
 
     <string name="radio_started">Uruchomiono radio %1$s</string>
 
-    <string name="revert_to_original">Przywróć oryginał</string>
-    <string name="wrong_track_play_original">Zły utwór? Odtwórz oryginał</string>
-    <string name="wrong_track_playing_original">Odtwarzanie oryginału. Zapamiętamy to, jeśli powtórzy się ponownie.</string>
-    <string name="wrong_track_pinned">Ten utwór będzie teraz zawsze odtwarzał oryginał.</string>
 
     <string name="select_all">Zaznacz wszystko</string>
 
@@ -492,7 +488,6 @@
     <string name="pin_artist">Przypnij artystę</string>
     <string name="unpin_artist">Odepnij artystę</string>
 
-    <string name="upgrade_quality">Ulepsz jakość</string>
 
     <string name="lyrics_offset">Lyrics offset</string>
 
@@ -931,4 +926,5 @@
     <string name="profile_home_tag">Cosbeats użytkownika %1$s</string>
     <string name="profile_show_on_home">Pokaż imię na Głównej</string>
     <string name="profile_show_on_home_hint">Wyświetlaj swoje imię obok przycisku Ustawień na Głównej</string>
+    <string name="data_saver">Oszczędzanie danych</string>
 </resources>

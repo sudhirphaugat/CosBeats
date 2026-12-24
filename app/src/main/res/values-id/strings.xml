@@ -428,10 +428,6 @@
 
     <string name="radio_started">Radio %1$s dimulai</string>
 
-    <string name="revert_to_original">Kembalikan ke asli</string>
-    <string name="wrong_track_play_original">Lagu salah? Putar versi asli</string>
-    <string name="wrong_track_playing_original">Memutar versi asli. Kami akan mengingatnya jika terjadi lagi.</string>
-    <string name="wrong_track_pinned">Lagu ini akan selalu memutar versi asli.</string>
 
     <string name="select_all">Pilih semua</string>
 
@@ -455,7 +451,6 @@
     <string name="pin_artist">Sematkan artis</string>
     <string name="unpin_artist">Lepas sematan artis</string>
 
-    <string name="upgrade_quality">Tingkatkan kualitas</string>
 
     <string name="lyrics_offset">Lyrics offset</string>
 
@@ -889,4 +884,5 @@
     <string name="profile_home_tag">Cosbeats milik %1$s</string>
     <string name="profile_show_on_home">Tampilkan nama di Beranda</string>
     <string name="profile_show_on_home_hint">Tampilkan nama Anda di samping tombol Setelan di Beranda</string>
+    <string name="data_saver">Penghemat data</string>
 </resources>

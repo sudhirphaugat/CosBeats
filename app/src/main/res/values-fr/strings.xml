@@ -448,10 +448,6 @@
 
     <string name="radio_started">Radio %1$s démarrée</string>
 
-    <string name="revert_to_original">Rétablir l\'original</string>
-    <string name="wrong_track_play_original">Mauvais titre ? Lire l’original</string>
-    <string name="wrong_track_playing_original">Lecture de l’original. Nous le retiendrons si cela se reproduit.</string>
-    <string name="wrong_track_pinned">Ce titre lira toujours l’original.</string>
 
     <string name="select_all">Tout sélectionner</string>
 
@@ -475,7 +471,6 @@
     <string name="pin_artist">Épingler l’artiste</string>
     <string name="unpin_artist">Désépingler l’artiste</string>
 
-    <string name="upgrade_quality">Améliorer la qualité</string>
 
     <string name="lyrics_offset">Décalage des paroles</string>
 
@@ -915,4 +910,5 @@
     <string name="profile_home_tag">Cosbeats de %1$s</string>
     <string name="profile_show_on_home">Afficher le nom sur Accueil</string>
     <string name="profile_show_on_home_hint">Afficher votre nom à côté du bouton Paramètres sur Accueil</string>
+    <string name="data_saver">Économiseur de données</string>
 </resources>

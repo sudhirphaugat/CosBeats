@@ -431,10 +431,6 @@
 
     <string name="radio_started">%1$s ラジオを開始しました</string>
 
-    <string name="revert_to_original">オリジナルに戻す</string>
-    <string name="wrong_track_play_original">違う曲ですか？オリジナルを再生</string>
-    <string name="wrong_track_playing_original">オリジナルを再生しています。また起きた場合は記憶します。</string>
-    <string name="wrong_track_pinned">この曲は今後常にオリジナルを再生します。</string>
 
     <string name="select_all">すべて選択</string>
 
@@ -456,7 +452,6 @@
     <string name="pin_artist">アーティストをピン留め</string>
     <string name="unpin_artist">アーティストのピン留めを解除</string>
 
-    <string name="upgrade_quality">音質をアップグレード</string>
 
     <string name="lyrics_offset">Lyrics offset</string>
 
@@ -890,4 +885,5 @@
     <string name="profile_home_tag">%1$sのCosbeats</string>
     <string name="profile_show_on_home">ホームに名前を表示</string>
     <string name="profile_show_on_home_hint">ホームの設定ボタンの横に名前を表示します</string>
+    <string name="data_saver">データセーバー</string>
 </resources>

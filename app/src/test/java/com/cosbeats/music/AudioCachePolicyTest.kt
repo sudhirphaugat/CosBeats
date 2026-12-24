@@ -190,7 +190,7 @@ class AudioCachePolicyTest {
         AudioCache.recordServedForKey(
             key = key,
             mediaId = "4MOV2I1QVoU",
-            origin = AudioCache.Origin.JIOSAAVN,
+            origin = AudioCache.Origin.OTHER,
             streamId = "/206/fileA_320.mp4",
             position = 0L,
             analysis = false,
@@ -206,7 +206,7 @@ class AudioCachePolicyTest {
             AudioCache.recordServedForKey(
                 key = key,
                 mediaId = "4MOV2I1QVoU",
-                origin = AudioCache.Origin.JIOSAAVN,
+                origin = AudioCache.Origin.OTHER,
                 streamId = "/304/fileB_320.mp4",
                 position = 262_144L,
                 analysis = false,
