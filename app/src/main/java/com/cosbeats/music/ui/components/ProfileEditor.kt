@@ -5,6 +5,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,7 +17,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
@@ -119,6 +122,7 @@ fun ProfileEditorAlert(
     var name by rememberSaveable { mutableStateOf(profile.name) }
     var pickedUri by rememberSaveable { mutableStateOf<Uri?>(null) }
     var removePhoto by rememberSaveable { mutableStateOf(false) }
+    var showNameOnHome by rememberSaveable { mutableStateOf(profile.showNameOnHome) }
     var saving by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
     val photoFailedMessage = stringResource(R.string.profile_photo_failed)
@@ -149,6 +153,7 @@ fun ProfileEditorAlert(
                     UserProfile.removeAvatar()
                 }
                 UserProfile.setName(name)
+                UserProfile.setShowNameOnHome(showNameOnHome)
                 saving = false
                 onDismiss()
             }
@@ -230,6 +235,34 @@ fun ProfileEditorAlert(
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                 keyboardActions = KeyboardActions(onDone = { save() }),
             )
+            Spacer(Modifier.height(10.dp))
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(11.dp))
+                    .clickable(enabled = !saving) { showNameOnHome = !showNameOnHome }
+                    .padding(horizontal = 4.dp, vertical = 2.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        text = stringResource(R.string.profile_show_on_home),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                    Text(
+                        text = stringResource(R.string.profile_show_on_home_hint),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Spacer(Modifier.width(8.dp))
+                IosSwitch(
+                    checked = showNameOnHome,
+                    onCheckedChange = { showNameOnHome = it },
+                    enabled = !saving,
+                )
+            }
         }
         AlertRule()
         AlertAction(

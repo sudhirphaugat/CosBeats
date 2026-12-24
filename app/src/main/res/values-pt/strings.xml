@@ -914,4 +914,6 @@
     <string name="profile_photo_failed">Não foi possível usar essa imagem</string>
     <string name="profile_dialog_hint">Seu nome aparece em Início ao lado do botão Configurações. Tudo fica neste dispositivo.</string>
     <string name="profile_home_tag">Cosbeats de %1$s</string>
+    <string name="profile_show_on_home">Mostrar nome em Início</string>
+    <string name="profile_show_on_home_hint">Mostra seu nome ao lado do botão Configurações em Início</string>
 </resources>

@@ -3656,7 +3656,8 @@ private fun CosBeatsApp(
                     leadingIcon = if (rootChrome) CosBeatsIcons.Preferences else null,
                     leadingImage = if (rootChrome) profile.avatarFile else null,
                     leadingLabel = if (
-                        rootChrome && selectedTab == TAB_HOME && profile.name.isNotBlank()
+                        rootChrome && selectedTab == TAB_HOME &&
+                            profile.showNameOnHome && profile.name.isNotBlank()
                     ) {
                         stringResource(R.string.profile_home_tag, profile.name)
                     } else {

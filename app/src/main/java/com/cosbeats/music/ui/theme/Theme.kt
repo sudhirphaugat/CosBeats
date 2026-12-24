@@ -33,6 +33,13 @@ private val DarkColors = darkColorScheme(
     surfaceVariant = Color(0xFF1C1C1E),
     onSurfaceVariant = Color(0xFF8E8E93),
     outline = Color(0xFF2C2C2E),
+    // Neutral container tones for Material dialogs and the frosted alert card.
+    // The default Material palette is purple-tinted and its dark high tier is
+    // too close to black, which left alert cards reading as the page itself.
+    surfaceContainerLow = Color(0xFF141416),
+    surfaceContainer = Color(0xFF1B1B1E),
+    surfaceContainerHigh = Color(0xFF232326),
+    surfaceContainerHighest = Color(0xFF2C2C2E),
 )
 
 private val LightColors = lightColorScheme(
@@ -45,6 +52,10 @@ private val LightColors = lightColorScheme(
     surfaceVariant = Color(0xFFF2F2F7),
     onSurfaceVariant = Color(0xFF6E6E73),
     outline = Color(0xFFE5E5EA),
+    surfaceContainerLow = Color(0xFFF7F7F9),
+    surfaceContainer = Color(0xFFF2F2F7),
+    surfaceContainerHigh = Color(0xFFFFFFFF),
+    surfaceContainerHighest = Color(0xFFFFFFFF),
 )
 
 /**

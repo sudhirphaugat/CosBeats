@@ -929,4 +929,6 @@
     <string name="profile_photo_failed">Nie udało się użyć tego obrazu</string>
     <string name="profile_dialog_hint">Twoje imię pojawia się na stronie Głównej obok przycisku Ustawień. Wszystko pozostaje na tym urządzeniu.</string>
     <string name="profile_home_tag">Cosbeats użytkownika %1$s</string>
+    <string name="profile_show_on_home">Pokaż imię na Głównej</string>
+    <string name="profile_show_on_home_hint">Wyświetlaj swoje imię obok przycisku Ustawień na Głównej</string>
 </resources>

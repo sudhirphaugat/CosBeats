@@ -685,13 +685,12 @@ internal fun AlertScaffold(
     frosted: Boolean = true,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val reduceDynamicBlur by AppSettings.reduceDynamicBlur.collectAsStateWithLifecycle()
     val shape = RoundedCornerShape(ALERT_CORNER)
 
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(SCRIM_COLOR)
+            .background(alertScrimColor())
             .clickable(
                 indication = null,
                 interactionSource = remember { MutableInteractionSource() },
@@ -702,17 +701,7 @@ internal fun AlertScaffold(
         Column(
             modifier = Modifier
                 .width(ALERT_WIDTH)
-                .clip(shape)
-                .then(
-                    if (reduceDynamicBlur || !frosted) {
-                        Modifier.background(MaterialTheme.colorScheme.surface)
-                    } else {
-                        Modifier.optimizedHazeEffect(
-                            state = hazeState,
-                            style = HazeMaterials.regular(MaterialTheme.colorScheme.surface),
-                        )
-                    },
-                )
+                .alertCardSurface(hazeState = hazeState, shape = shape, frosted = frosted)
                 .clickable(
                     indication = null,
                     interactionSource = remember { MutableInteractionSource() },

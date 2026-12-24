@@ -886,4 +886,6 @@
     <string name="profile_photo_failed">Bu görsel kullanılamadı</string>
     <string name="profile_dialog_hint">Adınız Ana Sayfa’da Ayarlar düğmesinin yanında görünür. Her şey bu cihazda kalır.</string>
     <string name="profile_home_tag">%1$s için Cosbeats</string>
+    <string name="profile_show_on_home">Ana Sayfa’da adı göster</string>
+    <string name="profile_show_on_home_hint">Adınızı Ana Sayfa’daki Ayarlar düğmesinin yanında göster</string>
 </resources>

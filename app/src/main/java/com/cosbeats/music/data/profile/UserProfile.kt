@@ -27,6 +27,8 @@ data class UserProfileState(
     val name: String = "",
     /** Square JPEG in app-private storage; null until a photo is chosen. */
     val avatarFile: File? = null,
+    /** Whether the Home top bar shows "Name's Cosbeats" beside the profile button. */
+    val showNameOnHome: Boolean = true,
 )
 
 /**
@@ -41,6 +43,7 @@ object UserProfile {
     private const val PREFS_NAME = "cosbeats_profile"
     private const val KEY_NAME = "profile_name"
     private const val KEY_AVATAR = "profile_avatar"
+    private const val KEY_SHOW_NAME_ON_HOME = "profile_show_name_home"
     private const val AVATAR_DIR = "profile"
     private const val MAX_AVATAR_PX = 512
     private const val MAX_DECODE_PX = 1024
@@ -62,6 +65,7 @@ object UserProfile {
         _profile.value = UserProfileState(
             name = prefs.getString(KEY_NAME, null).orEmpty().trim().take(MAX_NAME_LENGTH),
             avatarFile = storedAvatar,
+            showNameOnHome = prefs.getBoolean(KEY_SHOW_NAME_ON_HOME, true),
         )
     }
 
@@ -70,6 +74,12 @@ object UserProfile {
         if (name == _profile.value.name) return
         prefs.edit { putString(KEY_NAME, name) }
         _profile.value = _profile.value.copy(name = name)
+    }
+
+    fun setShowNameOnHome(show: Boolean) {
+        if (show == _profile.value.showNameOnHome) return
+        prefs.edit { putBoolean(KEY_SHOW_NAME_ON_HOME, show) }
+        _profile.value = _profile.value.copy(showNameOnHome = show)
     }
 
     /**

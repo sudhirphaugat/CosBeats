@@ -900,4 +900,6 @@
     <string name="profile_photo_failed">Dieses Bild konnte nicht verwendet werden</string>
     <string name="profile_dialog_hint">Dein Name erscheint auf „Start“ neben der Schaltfläche „Einstellungen“. Alles bleibt auf diesem Gerät.</string>
     <string name="profile_home_tag">%1$ss Cosbeats</string>
+    <string name="profile_show_on_home">Namen auf Start anzeigen</string>
+    <string name="profile_show_on_home_hint">Deinen Namen auf „Start“ neben der Schaltfläche „Einstellungen“ anzeigen</string>
 </resources>

@@ -884,4 +884,6 @@
     <string name="profile_photo_failed">ไม่สามารถใช้รูปภาพนั้นได้</string>
     <string name="profile_dialog_hint">ชื่อของคุณจะแสดงบนหน้าแรกข้างปุ่มการตั้งค่า ข้อมูลทั้งหมดจะอยู่บนอุปกรณ์นี้เท่านั้น</string>
     <string name="profile_home_tag">Cosbeats ของ %1$s</string>
+    <string name="profile_show_on_home">แสดงชื่อบนหน้าแรก</string>
+    <string name="profile_show_on_home_hint">แสดงชื่อของคุณข้างปุ่มการตั้งค่าบนหน้าแรก</string>
 </resources>

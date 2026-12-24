@@ -880,4 +880,6 @@
     <string name="profile_photo_failed">Impossibile usare quell’immagine</string>
     <string name="profile_dialog_hint">Il tuo nome appare in Home accanto al pulsante Impostazioni. Tutto resta su questo dispositivo.</string>
     <string name="profile_home_tag">Cosbeats di %1$s</string>
+    <string name="profile_show_on_home">Mostra nome su Home</string>
+    <string name="profile_show_on_home_hint">Mostra il tuo nome accanto al pulsante Impostazioni su Home</string>
 </resources>

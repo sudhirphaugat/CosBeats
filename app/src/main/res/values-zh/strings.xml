@@ -887,4 +887,6 @@
     <string name="profile_photo_failed">无法使用该图片</string>
     <string name="profile_dialog_hint">你的名字会显示在首页的设置按钮旁。所有内容仅保存在此设备上。</string>
     <string name="profile_home_tag">%1$s的Cosbeats</string>
+    <string name="profile_show_on_home">在首页显示名字</string>
+    <string name="profile_show_on_home_hint">在首页的设置按钮旁显示你的名字</string>
 </resources>

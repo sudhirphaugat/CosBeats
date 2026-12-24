@@ -878,4 +878,6 @@
     <string name="profile_photo_failed">Không thể dùng ảnh đó</string>
     <string name="profile_dialog_hint">Tên của bạn hiển thị trên Trang chủ bên cạnh nút Cài đặt. Mọi thứ chỉ lưu trên thiết bị này.</string>
     <string name="profile_home_tag">Cosbeats của %1$s</string>
+    <string name="profile_show_on_home">Hiển thị tên trên Trang chủ</string>
+    <string name="profile_show_on_home_hint">Hiển thị tên của bạn cạnh nút Cài đặt trên Trang chủ</string>
 </resources>

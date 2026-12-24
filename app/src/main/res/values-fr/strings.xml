@@ -913,4 +913,6 @@
     <string name="profile_photo_failed">Impossible d’utiliser cette image</string>
     <string name="profile_dialog_hint">Votre nom apparaît sur Accueil à côté du bouton Paramètres. Tout reste sur cet appareil.</string>
     <string name="profile_home_tag">Cosbeats de %1$s</string>
+    <string name="profile_show_on_home">Afficher le nom sur Accueil</string>
+    <string name="profile_show_on_home_hint">Afficher votre nom à côté du bouton Paramètres sur Accueil</string>
 </resources>

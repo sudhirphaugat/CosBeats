@@ -888,4 +888,6 @@
     <string name="profile_photo_failed">この画像は使用できませんでした</string>
     <string name="profile_dialog_hint">名前はホームの設定ボタンの横に表示されます。すべてこの端末内に保存されます。</string>
     <string name="profile_home_tag">%1$sのCosbeats</string>
+    <string name="profile_show_on_home">ホームに名前を表示</string>
+    <string name="profile_show_on_home_hint">ホームの設定ボタンの横に名前を表示します</string>
 </resources>

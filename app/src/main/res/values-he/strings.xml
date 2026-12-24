@@ -914,4 +914,6 @@
     <string name="profile_photo_failed">לא ניתן להשתמש בתמונה הזו</string>
     <string name="profile_dialog_hint">השם שלך מופיע במסך הבית לצד כפתור ההגדרות. הכול נשאר במכשיר הזה.</string>
     <string name="profile_home_tag">Cosbeats של %1$s</string>
+    <string name="profile_show_on_home">הצג שם במסך הבית</string>
+    <string name="profile_show_on_home_hint">הצג את שמך לצד כפתור ההגדרות במסך הבית</string>
 </resources>

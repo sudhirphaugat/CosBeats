@@ -799,6 +799,8 @@
     <string name="profile_photo_failed">Couldn’t use that image</string>
     <string name="profile_dialog_hint">Your name appears on Home beside the Settings button. Everything stays on this device.</string>
     <string name="profile_home_tag">%1$s’s Cosbeats</string>
+    <string name="profile_show_on_home">Show name on Home</string>
+    <string name="profile_show_on_home_hint">Show your name beside the Settings button on Home</string>
     <string name="about_cosbeats">About CosBeats</string>
     <string name="about_cosbeats_subtitle">Source code, license, privacy policy</string>
     <string name="about_source_code">Source code</string>

@@ -919,4 +919,6 @@
     <string name="profile_photo_failed">Не удалось использовать это изображение</string>
     <string name="profile_dialog_hint">Ваше имя отображается на главном экране рядом с кнопкой «Настройки». Все данные остаются на этом устройстве.</string>
     <string name="profile_home_tag">Cosbeats пользователя %1$s</string>
+    <string name="profile_show_on_home">Показывать имя на главном экране</string>
+    <string name="profile_show_on_home_hint">Показывать ваше имя рядом с кнопкой «Настройки» на главном экране</string>
 </resources>
