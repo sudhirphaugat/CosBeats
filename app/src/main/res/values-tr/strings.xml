@@ -875,4 +875,15 @@
     <string name="about_third_party_notices">Üçüncü taraf bildirimleri</string>
     <string name="about_view_gpl_license">GNU GPL v3.0 lisansını görüntüle</string>
     <string name="based_on_bitchord">BitChord tabanlı</string>
+    <string name="profile_title">Profil</string>
+    <string name="profile_add_name">Adınızı ekleyin</string>
+    <string name="profile_settings_subtitle">Yalnızca bu cihazda kaydedilir</string>
+    <string name="profile_name_label">Adınız</string>
+    <string name="profile_photo_description">Profil fotoğrafı</string>
+    <string name="profile_choose_photo">Fotoğraf seç</string>
+    <string name="profile_change_photo">Fotoğrafı değiştir</string>
+    <string name="profile_remove_photo">Fotoğrafı kaldır</string>
+    <string name="profile_photo_failed">Bu görsel kullanılamadı</string>
+    <string name="profile_dialog_hint">Adınız Ana Sayfa’da Ayarlar düğmesinin yanında görünür. Her şey bu cihazda kalır.</string>
+    <string name="profile_home_tag">%1$s için Cosbeats</string>
 </resources>

@@ -877,4 +877,15 @@
     <string name="about_third_party_notices">サードパーティの通知</string>
     <string name="about_view_gpl_license">GNU GPL v3.0 ライセンスを表示</string>
     <string name="based_on_bitchord">BitChord をベースにしています</string>
+    <string name="profile_title">プロフィール</string>
+    <string name="profile_add_name">名前を追加</string>
+    <string name="profile_settings_subtitle">この端末にのみ保存</string>
+    <string name="profile_name_label">名前</string>
+    <string name="profile_photo_description">プロフィール写真</string>
+    <string name="profile_choose_photo">写真を選択</string>
+    <string name="profile_change_photo">写真を変更</string>
+    <string name="profile_remove_photo">写真を削除</string>
+    <string name="profile_photo_failed">この画像は使用できませんでした</string>
+    <string name="profile_dialog_hint">名前はホームの設定ボタンの横に表示されます。すべてこの端末内に保存されます。</string>
+    <string name="profile_home_tag">%1$sのCosbeats</string>
 </resources>

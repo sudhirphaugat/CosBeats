@@ -903,4 +903,15 @@
     <string name="about_third_party_notices">הודעות צד שלישי</string>
     <string name="about_view_gpl_license">צפה ברישיון GNU GPL v3.0</string>
     <string name="based_on_bitchord">מבוסס על BitChord</string>
+    <string name="profile_title">פרופיל</string>
+    <string name="profile_add_name">הוסף את שמך</string>
+    <string name="profile_settings_subtitle">נשמר רק במכשיר הזה</string>
+    <string name="profile_name_label">השם שלך</string>
+    <string name="profile_photo_description">תמונת פרופיל</string>
+    <string name="profile_choose_photo">בחירת תמונה</string>
+    <string name="profile_change_photo">שינוי תמונה</string>
+    <string name="profile_remove_photo">הסרת התמונה</string>
+    <string name="profile_photo_failed">לא ניתן להשתמש בתמונה הזו</string>
+    <string name="profile_dialog_hint">השם שלך מופיע במסך הבית לצד כפתור ההגדרות. הכול נשאר במכשיר הזה.</string>
+    <string name="profile_home_tag">Cosbeats של %1$s</string>
 </resources>

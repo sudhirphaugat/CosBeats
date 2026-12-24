@@ -873,4 +873,15 @@
     <string name="about_third_party_notices">ประกาศของบุคคลที่สาม</string>
     <string name="about_view_gpl_license">ดูสัญญาอนุญาต GNU GPL v3.0</string>
     <string name="based_on_bitchord">สร้างจาก BitChord</string>
+    <string name="profile_title">โปรไฟล์</string>
+    <string name="profile_add_name">เพิ่มชื่อของคุณ</string>
+    <string name="profile_settings_subtitle">บันทึกเฉพาะในอุปกรณ์นี้เท่านั้น</string>
+    <string name="profile_name_label">ชื่อของคุณ</string>
+    <string name="profile_photo_description">รูปโปรไฟล์</string>
+    <string name="profile_choose_photo">เลือกรูปภาพ</string>
+    <string name="profile_change_photo">เปลี่ยนรูปภาพ</string>
+    <string name="profile_remove_photo">ลบรูปภาพ</string>
+    <string name="profile_photo_failed">ไม่สามารถใช้รูปภาพนั้นได้</string>
+    <string name="profile_dialog_hint">ชื่อของคุณจะแสดงบนหน้าแรกข้างปุ่มการตั้งค่า ข้อมูลทั้งหมดจะอยู่บนอุปกรณ์นี้เท่านั้น</string>
+    <string name="profile_home_tag">Cosbeats ของ %1$s</string>
 </resources>

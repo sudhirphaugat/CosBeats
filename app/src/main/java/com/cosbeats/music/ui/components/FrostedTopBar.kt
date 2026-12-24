@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.CornerBasedShape
 import androidx.compose.material3.HorizontalDivider
@@ -71,6 +72,7 @@ import coil3.compose.AsyncImage
 import kotlinx.coroutines.launch
 import com.cosbeats.music.R
 import com.cosbeats.music.data.settings.AppSettings
+import com.cosbeats.music.ui.theme.microText
 import com.cosbeats.music.ui.theme.stableStatusBarInsets
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.materials.ExperimentalHazeMaterialsApi
@@ -172,6 +174,10 @@ fun FrostedTopBar(
      * no back step — the root tabs' Settings button. Ignored while [onBack] is set.
      */
     leadingIcon: ImageVector? = null,
+    /** Shown in the leading circle instead of [leadingIcon] — the listener's profile photo. */
+    leadingImage: Any? = null,
+    /** Tiny caption beside the leading control, e.g. the listener's name on Home. */
+    leadingLabel: String? = null,
     leadingContentDescription: String? = null,
     onLeadingClick: (() -> Unit)? = null,
     refreshing: Boolean = false,
@@ -298,11 +304,12 @@ fun FrostedTopBar(
             val hasLeadingControl = onBack != null || onLeadingClick != null
             val leadingAction: (() -> Unit)? = when {
                 onBack != null -> onBack
-                onLeadingClick != null && leadingIcon != null -> onLeadingClick
+                onLeadingClick != null && (leadingIcon != null || leadingImage != null) -> onLeadingClick
                 else -> null
             }
             if (leadingAction != null) {
-                val icon = if (onBack != null) CosBeatsIcons.ArrowBack else leadingIcon!!
+                val icon = if (onBack != null) CosBeatsIcons.ArrowBack else leadingIcon
+                val image = if (onBack == null) leadingImage else null
                 val description = if (onBack != null) {
                     stringResource(R.string.back)
                 } else {
@@ -311,6 +318,7 @@ fun FrostedTopBar(
                 if (useFloatingChrome) {
                     ArtworkPageCircleButton(
                         icon = icon,
+                        imageModel = image,
                         contentDescription = description.orEmpty(),
                         onClick = leadingAction,
                         hazeState = backButtonHazeState,
@@ -326,13 +334,40 @@ fun FrostedTopBar(
                         onClick = leadingAction,
                         modifier = Modifier.align(Alignment.CenterStart).padding(start = 4.dp),
                     ) {
-                        Icon(
-                            icon,
-                            contentDescription = description,
-                            tint = MaterialTheme.colorScheme.onSurface,
-                        )
+                        if (image != null) {
+                            AsyncImage(
+                                model = image,
+                                contentDescription = description,
+                                contentScale = ContentScale.Crop,
+                                modifier = Modifier
+                                    .size(32.dp)
+                                    .clip(CircleShape),
+                            )
+                        } else if (icon != null) {
+                            Icon(
+                                icon,
+                                contentDescription = description,
+                                tint = MaterialTheme.colorScheme.onSurface,
+                            )
+                        }
                     }
                 }
+            }
+            if (leadingAction != null && leadingLabel != null) {
+                Text(
+                    text = leadingLabel,
+                    style = MaterialTheme.typography.microText,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier
+                        .align(Alignment.CenterStart)
+                        .padding(
+                            start = if (useFloatingChrome) BAR_GUTTER + TOP_CONTROL_SIZE + 8.dp else 56.dp,
+                            end = 72.dp,
+                        )
+                        .widthIn(max = 220.dp),
+                )
             }
             // The root tabs keep the bar's centre free; Search gives the whole
             // bar to its field, and pushed pages give it to the title and
@@ -387,7 +422,8 @@ fun FrostedTopBar(
 @OptIn(ExperimentalHazeMaterialsApi::class)
 @Composable
 private fun ArtworkPageCircleButton(
-    icon: ImageVector,
+    icon: ImageVector?,
+    imageModel: Any?,
     contentDescription: String,
     onClick: () -> Unit,
     hazeState: HazeState?,
@@ -408,11 +444,23 @@ private fun ArtworkPageCircleButton(
             .size(TOP_CONTROL_SIZE)
             .artworkPageSurface(shape = shape, hazeState = hazeState),
     ) {
-        Icon(
-            icon,
-            contentDescription = contentDescription,
-            tint = contentColor,
-        )
+        if (imageModel != null) {
+            AsyncImage(
+                model = imageModel,
+                contentDescription = contentDescription,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .size(TOP_CONTROL_SIZE - 8.dp)
+                    .clip(shape)
+                    .border(0.75.dp, contentColor.copy(alpha = 0.22f), shape),
+            )
+        } else if (icon != null) {
+            Icon(
+                icon,
+                contentDescription = contentDescription,
+                tint = contentColor,
+            )
+        }
     }
 }
 

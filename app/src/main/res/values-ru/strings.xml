@@ -908,4 +908,15 @@
     <string name="about_third_party_notices">Уведомления третьих сторон</string>
     <string name="about_view_gpl_license">Открыть лицензию GNU GPL v3.0</string>
     <string name="based_on_bitchord">На основе BitChord</string>
+    <string name="profile_title">Профиль</string>
+    <string name="profile_add_name">Добавить имя</string>
+    <string name="profile_settings_subtitle">Сохраняется только на этом устройстве</string>
+    <string name="profile_name_label">Ваше имя</string>
+    <string name="profile_photo_description">Фото профиля</string>
+    <string name="profile_choose_photo">Выбрать фото</string>
+    <string name="profile_change_photo">Изменить фото</string>
+    <string name="profile_remove_photo">Удалить фото</string>
+    <string name="profile_photo_failed">Не удалось использовать это изображение</string>
+    <string name="profile_dialog_hint">Ваше имя отображается на главном экране рядом с кнопкой «Настройки». Все данные остаются на этом устройстве.</string>
+    <string name="profile_home_tag">Cosbeats пользователя %1$s</string>
 </resources>

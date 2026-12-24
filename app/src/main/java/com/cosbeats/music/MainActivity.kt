@@ -136,6 +136,7 @@ import kotlinx.coroutines.withContext
 import com.cosbeats.music.data.model.durationMillis
 import com.cosbeats.music.data.library.LibraryCollectionKind
 import com.cosbeats.music.data.library.LocalLibrary
+import com.cosbeats.music.data.profile.UserProfile
 import com.cosbeats.music.data.library.LocalPlaylist
 import com.cosbeats.music.data.importing.ImportJob
 import com.cosbeats.music.data.importing.ImportJobState
@@ -240,6 +241,7 @@ import com.cosbeats.music.data.sources.SourceKind
 import com.cosbeats.music.data.sources.SourceRegistry
 import com.cosbeats.music.ui.components.ChoiceAlert
 import com.cosbeats.music.ui.components.ListenBrainzTokenAlert
+import com.cosbeats.music.ui.components.ProfileEditorAlert
 import com.cosbeats.music.ui.components.QueueActionNotice
 import com.cosbeats.music.ui.components.QueueActionNoticeHost
 import com.cosbeats.music.ui.screens.SegmentedControl
@@ -622,6 +624,7 @@ private fun CosBeatsApp(
     var showListenBrainzLogin by remember { mutableStateOf(false) }
     var showWebDavEditor by remember { mutableStateOf(false) }
     var showSmbEditor by remember { mutableStateOf(false) }
+    var showProfileEditor by rememberSaveable { mutableStateOf(false) }
     var songActions by remember { mutableStateOf<Song?>(null) }
     var showLyricsOffset by remember { mutableStateOf(false) }
     /**
@@ -860,6 +863,7 @@ private fun CosBeatsApp(
     val offlinePlaylistGroups = remember(offlinePlaylists) { offlinePlaylists.map { it.toGroup() } }
     val localLikedKeys by LocalLibrary.likedKeys.collectAsStateWithLifecycle()
     val localPlaylists by LocalLibrary.playlists.collectAsStateWithLifecycle()
+    val profile by UserProfile.profile.collectAsStateWithLifecycle()
     val importJobs by ImportJobStore.jobs.collectAsStateWithLifecycle()
     val activeImport = importJobs.firstOrNull {
         it.isRunning || it.state == ImportJobState.READY || it.state == ImportJobState.FAILED
@@ -1963,8 +1967,18 @@ private fun CosBeatsApp(
             }
             // "Play music", nothing named. The playback service restores its
             // bounded queue before the controller connects, so this resumes
-            // both a live session and one recovered after process death.
-            LinkRequest.Resume -> if (session.mediaItemCount > 0) session.play()
+            // both a live session and one recovered after process death; if the
+            // queue is still empty, fall back to resumable recent songs.
+            LinkRequest.Resume -> {
+                if (session.mediaItemCount > 0) {
+                    session.play()
+                } else {
+                    val recent = RecentHistoryStore.resumableSongs()
+                    if (recent.isNotEmpty()) {
+                        playFrom(recent, 0, QueueSource(historyLabel, PlaybackSourceType.HISTORY))
+                    }
+                }
+            }
             // A file from a file manager. The read grant that came with the
             // intent lasts as long as this task; a persistable one, when the
             // sender offered it, keeps the track playable after a restart.
@@ -2749,6 +2763,7 @@ private fun CosBeatsApp(
                                 onAppLanguage = { showAppLanguage = true },
                                 onEditWebDav = { showWebDavEditor = true },
                                 onEditSmb = { showSmbEditor = true },
+                                onEditProfile = { showProfileEditor = true },
                                 onImportMusic = { navigator.push(AppRoute.ImportMusic()) },
                                 importMusicStatus = importMusicStatus,
                                 onConfirmBitPerfect = { confirmBitPerfect = it },
@@ -3639,6 +3654,14 @@ private fun CosBeatsApp(
                     // Root tabs have no back step, so Settings takes the same
                     // leading circle the back button uses on pushed pages.
                     leadingIcon = if (rootChrome) CosBeatsIcons.Preferences else null,
+                    leadingImage = if (rootChrome) profile.avatarFile else null,
+                    leadingLabel = if (
+                        rootChrome && selectedTab == TAB_HOME && profile.name.isNotBlank()
+                    ) {
+                        stringResource(R.string.profile_home_tag, profile.name)
+                    } else {
+                        null
+                    },
                     leadingContentDescription = if (rootChrome) {
                         stringResource(R.string.settings)
                     } else {
@@ -4941,6 +4964,16 @@ private fun CosBeatsApp(
                     showListenBrainzLogin = false
                 },
                 onDismiss = { showListenBrainzLogin = false },
+            )
+        }
+
+        if (showProfileEditor) {
+            BackHandler { showProfileEditor = false }
+            val profileState by UserProfile.profile.collectAsStateWithLifecycle()
+            ProfileEditorAlert(
+                hazeState = hazeState,
+                profile = profileState,
+                onDismiss = { showProfileEditor = false },
             )
         }
 

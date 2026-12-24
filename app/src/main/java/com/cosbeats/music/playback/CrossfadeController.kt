@@ -536,17 +536,24 @@ class CrossfadeController(
     // ---- Ticker -------------------------------------------------------------
 
     private fun tick() {
-        // A pause has to take the other player with it, or one half of the blend
-        // carries on alone over a stopped one. Mirrored every tick rather than
-        // handled as an event, so audio focus loss, the sleep timer and the
-        // pause button all get the same treatment for free. Which player follows
-        // which flips at the handoff, halfway through the blend: before it the
-        // incoming track shadows the session, after it the outgoing tail does.
+        // A pause (or transient audio-focus suppression) has to take the other
+        // player with it, or the non-owning deck carries on alone over a stopped
+        // session player. Mirrored every tick rather than handled as an event,
+        // so audio focus loss, the sleep timer and the pause button all get the
+        // same treatment for free. Which player follows which flips at the
+        // handoff, halfway through the blend: before it the incoming track
+        // shadows the session, after it the outgoing tail does.
         if (phase == Phase.FADING || phase == Phase.BAILING) {
             if (handedOff) {
-                outgoing?.playWhenReady = incoming?.playWhenReady ?: true
+                val shouldPlay = incoming?.let {
+                    shouldMirrorPlaying(it.playWhenReady, it.playbackSuppressionReason)
+                } ?: true
+                outgoing?.let { if (it.playWhenReady != shouldPlay) it.playWhenReady = shouldPlay }
             } else {
-                outgoing?.playWhenReady?.let { incoming?.playWhenReady = it }
+                outgoing?.let { out ->
+                    val shouldPlay = shouldMirrorPlaying(out.playWhenReady, out.playbackSuppressionReason)
+                    incoming?.let { if (it.playWhenReady != shouldPlay) it.playWhenReady = shouldPlay }
+                }
             }
         }
 
@@ -1419,3 +1426,13 @@ class CrossfadeController(
 
     }
 }
+
+/**
+ * Whether the non-owning crossfade deck should keep playing alongside the
+ * session-owning player. False while paused or while Media3 is suppressing
+ * playback (for example, during [Player.PLAYBACK_SUPPRESSION_REASON_TRANSIENT_AUDIO_FOCUS_LOSS]).
+ */
+internal fun shouldMirrorPlaying(
+    playWhenReady: Boolean,
+    playbackSuppressionReason: Int,
+): Boolean = playWhenReady && playbackSuppressionReason == Player.PLAYBACK_SUPPRESSION_REASON_NONE

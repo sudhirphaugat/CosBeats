@@ -92,6 +92,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.SingletonImageLoader
 import coil3.compose.AsyncImage
 import com.cosbeats.music.ui.components.PillSegmentedControl
+import com.cosbeats.music.ui.components.ProfileAvatar
 import com.cosbeats.music.ui.components.isGlassSupported
 import com.cosbeats.music.ui.components.languageDisplayNameRes
 import com.cosbeats.music.ui.components.MessageState
@@ -100,6 +101,8 @@ import com.cosbeats.music.ui.components.thumbnailBorder
 import com.cosbeats.music.ui.performance.resolvePerformanceRefreshRate
 import com.cosbeats.music.ui.performance.supportedPerformanceRefreshRates
 import com.cosbeats.music.data.LocalMediaRepository
+import com.cosbeats.music.data.profile.UserProfile
+import com.cosbeats.music.data.profile.UserProfileState
 import com.cosbeats.music.data.settings.AppSettings
 import com.cosbeats.music.data.settings.OutputPcmMode
 import com.cosbeats.music.data.settings.BitPerfectMode
@@ -149,6 +152,8 @@ fun SettingsScreen(
     onImportMusic: () -> Unit = {},
     /** Progress or review status for the import row, when a job needs attention. */
     importMusicStatus: String? = null,
+    /** Opens the local profile editor from the card at the top of the main page. */
+    onEditProfile: () -> Unit = {},
     /**
      * Asks before [mode] is turned on: it hands volume to the DAC at full
      * scale. Shown in the app's frosted alert, which needs the app's blur.
@@ -258,6 +263,7 @@ fun SettingsScreen(
     var showPerformanceWarning by remember { mutableStateOf(false) }
     var showPerformanceConfirmation by remember { mutableStateOf(false) }
     var showAbout by remember { mutableStateOf(false) }
+    val profile by UserProfile.profile.collectAsStateWithLifecycle()
     val backupScope = rememberCoroutineScope()
 
     val batterySettingsLauncher = rememberLauncherForActivityResult(
@@ -357,6 +363,10 @@ fun SettingsScreen(
     ) {
         SettingsPageTitle(stringResource(section?.title ?: R.string.settings))
         if (section == null) {
+            if (searchQuery.isBlank()) {
+                ProfileCard(profile = profile, onClick = onEditProfile)
+                Spacer(Modifier.height(16.dp))
+            }
             SearchField(
                 query = searchQuery,
                 onQueryChange = { searchQuery = it },
@@ -2023,6 +2033,56 @@ private inline fun SearchableSettingsGroup(
             }
             entry.content()
         }
+    }
+}
+
+/**
+ * The main Settings page's local profile card. It only displays the profile;
+ * tapping it hands off to the editor alert hosted at the activity root.
+ */
+@Composable
+private fun ProfileCard(
+    profile: UserProfileState,
+    onClick: () -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = GROUP_INSET)
+            .clip(GroupShape)
+            .background(MaterialTheme.colorScheme.surfaceVariant)
+            .clickable(onClick = onClick)
+            .padding(horizontal = ROW_INSET, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        ProfileAvatar(
+            model = profile.avatarFile,
+            name = profile.name,
+            size = 52.dp,
+        )
+        Spacer(Modifier.width(ICON_GAP))
+        Column(Modifier.weight(1f)) {
+            Text(
+                text = profile.name.ifBlank { stringResource(R.string.profile_add_name) },
+                style = MaterialTheme.typography.bodyLarge,
+                color = if (profile.name.isBlank()) {
+                    MaterialTheme.colorScheme.onSurfaceVariant
+                } else {
+                    MaterialTheme.colorScheme.onBackground
+                },
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = stringResource(R.string.profile_settings_subtitle),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 2,
+            )
+        }
+        Spacer(Modifier.width(12.dp))
+        Chevron()
     }
 }
 

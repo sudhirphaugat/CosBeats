@@ -876,4 +876,15 @@
     <string name="about_third_party_notices">第三方声明</string>
     <string name="about_view_gpl_license">查看 GNU GPL v3.0 许可证</string>
     <string name="based_on_bitchord">基于 BitChord</string>
+    <string name="profile_title">个人资料</string>
+    <string name="profile_add_name">添加你的名字</string>
+    <string name="profile_settings_subtitle">仅保存在此设备上</string>
+    <string name="profile_name_label">你的名字</string>
+    <string name="profile_photo_description">头像</string>
+    <string name="profile_choose_photo">选择照片</string>
+    <string name="profile_change_photo">更换照片</string>
+    <string name="profile_remove_photo">移除照片</string>
+    <string name="profile_photo_failed">无法使用该图片</string>
+    <string name="profile_dialog_hint">你的名字会显示在首页的设置按钮旁。所有内容仅保存在此设备上。</string>
+    <string name="profile_home_tag">%1$s的Cosbeats</string>
 </resources>

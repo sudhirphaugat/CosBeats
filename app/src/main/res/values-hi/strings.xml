@@ -889,4 +889,15 @@
     <string name="about_third_party_notices">तृतीय-पक्ष सूचनाएँ</string>
     <string name="about_view_gpl_license">GNU GPL v3.0 लाइसेंस देखें</string>
     <string name="based_on_bitchord">BitChord पर आधारित</string>
+    <string name="profile_title">प्रोफ़ाइल</string>
+    <string name="profile_add_name">अपना नाम जोड़ें</string>
+    <string name="profile_settings_subtitle">केवल इसी डिवाइस पर सहेजा गया</string>
+    <string name="profile_name_label">आपका नाम</string>
+    <string name="profile_photo_description">प्रोफ़ाइल फ़ोटो</string>
+    <string name="profile_choose_photo">फ़ोटो चुनें</string>
+    <string name="profile_change_photo">फ़ोटो बदलें</string>
+    <string name="profile_remove_photo">फ़ोटो हटाएँ</string>
+    <string name="profile_photo_failed">उस छवि का उपयोग नहीं किया जा सका</string>
+    <string name="profile_dialog_hint">आपका नाम होम पर सेटिंग्स बटन के पास दिखाई देता है। सब कुछ इसी डिवाइस पर रहता है।</string>
+    <string name="profile_home_tag">%1$s के Cosbeats</string>
 </resources>

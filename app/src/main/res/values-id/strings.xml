@@ -876,4 +876,15 @@
     <string name="about_third_party_notices">Pemberitahuan pihak ketiga</string>
     <string name="about_view_gpl_license">Lihat lisensi GNU GPL v3.0</string>
     <string name="based_on_bitchord">Berdasarkan BitChord</string>
+    <string name="profile_title">Profil</string>
+    <string name="profile_add_name">Tambahkan nama Anda</string>
+    <string name="profile_settings_subtitle">Hanya disimpan di perangkat ini</string>
+    <string name="profile_name_label">Nama Anda</string>
+    <string name="profile_photo_description">Foto profil</string>
+    <string name="profile_choose_photo">Pilih foto</string>
+    <string name="profile_change_photo">Ganti foto</string>
+    <string name="profile_remove_photo">Hapus foto</string>
+    <string name="profile_photo_failed">Tidak dapat menggunakan gambar itu</string>
+    <string name="profile_dialog_hint">Nama Anda muncul di Beranda di samping tombol Setelan. Semua tetap di perangkat ini.</string>
+    <string name="profile_home_tag">Cosbeats milik %1$s</string>
 </resources>

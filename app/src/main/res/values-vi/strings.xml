@@ -867,4 +867,15 @@
     <string name="about_third_party_notices">Thông báo bên thứ ba</string>
     <string name="about_view_gpl_license">Xem giấy phép GNU GPL v3.0</string>
     <string name="based_on_bitchord">Dựa trên BitChord</string>
+    <string name="profile_title">Hồ sơ</string>
+    <string name="profile_add_name">Thêm tên của bạn</string>
+    <string name="profile_settings_subtitle">Chỉ lưu trên thiết bị này</string>
+    <string name="profile_name_label">Tên của bạn</string>
+    <string name="profile_photo_description">Ảnh hồ sơ</string>
+    <string name="profile_choose_photo">Chọn ảnh</string>
+    <string name="profile_change_photo">Đổi ảnh</string>
+    <string name="profile_remove_photo">Xóa ảnh</string>
+    <string name="profile_photo_failed">Không thể dùng ảnh đó</string>
+    <string name="profile_dialog_hint">Tên của bạn hiển thị trên Trang chủ bên cạnh nút Cài đặt. Mọi thứ chỉ lưu trên thiết bị này.</string>
+    <string name="profile_home_tag">Cosbeats của %1$s</string>
 </resources>

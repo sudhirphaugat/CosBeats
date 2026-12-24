@@ -903,4 +903,15 @@
     <string name="about_third_party_notices">Avisos de terceiros</string>
     <string name="about_view_gpl_license">Ver licença GNU GPL v3.0</string>
     <string name="based_on_bitchord">Baseado no BitChord</string>
+    <string name="profile_title">Perfil</string>
+    <string name="profile_add_name">Adicionar seu nome</string>
+    <string name="profile_settings_subtitle">Salvo somente neste dispositivo</string>
+    <string name="profile_name_label">Seu nome</string>
+    <string name="profile_photo_description">Foto de perfil</string>
+    <string name="profile_choose_photo">Escolher foto</string>
+    <string name="profile_change_photo">Alterar foto</string>
+    <string name="profile_remove_photo">Remover foto</string>
+    <string name="profile_photo_failed">Não foi possível usar essa imagem</string>
+    <string name="profile_dialog_hint">Seu nome aparece em Início ao lado do botão Configurações. Tudo fica neste dispositivo.</string>
+    <string name="profile_home_tag">Cosbeats de %1$s</string>
 </resources>

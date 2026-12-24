@@ -892,4 +892,15 @@
     <string name="about_third_party_notices">Avisos de terceros</string>
     <string name="about_view_gpl_license">Ver licencia GNU GPL v3.0</string>
     <string name="based_on_bitchord">Basado en BitChord</string>
+    <string name="profile_title">Perfil</string>
+    <string name="profile_add_name">Añade tu nombre</string>
+    <string name="profile_settings_subtitle">Guardado solo en este dispositivo</string>
+    <string name="profile_name_label">Tu nombre</string>
+    <string name="profile_photo_description">Foto de perfil</string>
+    <string name="profile_choose_photo">Elegir foto</string>
+    <string name="profile_change_photo">Cambiar foto</string>
+    <string name="profile_remove_photo">Quitar foto</string>
+    <string name="profile_photo_failed">No se pudo usar esa imagen</string>
+    <string name="profile_dialog_hint">Tu nombre aparece en Inicio junto al botón de Ajustes. Todo se queda en este dispositivo.</string>
+    <string name="profile_home_tag">Cosbeats de %1$s</string>
 </resources>

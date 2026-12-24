@@ -8638,12 +8638,13 @@ class PlaybackService : MediaLibraryService() {
         override fun onPlaybackResumption(
             mediaSession: MediaSession,
             controller: MediaSession.ControllerInfo,
+            isForPlayback: Boolean,
         ): ListenableFuture<MediaSession.MediaItemsWithStartPosition> {
             // ExoPlayer is confined to its application looper. Snapshot the
             // queue here, on the callback thread, before handing the slow
-            // downloads/local/home fallbacks to Dispatchers.IO; reading the
-            // player from the IO future can throw "Player accessed on the
-            // wrong thread" and fail Auto's resume button.
+            // local/home fallbacks to Dispatchers.IO; reading the player from
+            // the IO future can throw "Player accessed on the wrong thread" and
+            // fail Auto's resume button.
             val activePlayer = player
             val resumeSnapshot = activePlayer?.takeIf { it.mediaItemCount > 0 }?.let { p ->
                 val currentItems = (0 until p.mediaItemCount).map { p.getMediaItemAt(it) }
@@ -8657,7 +8658,7 @@ class PlaybackService : MediaLibraryService() {
             if (BuildConfig.DEBUG) {
                 TrackLog.d(
                     "AUTO",
-                    "resumption queue=${resumeSnapshot?.mediaItems?.size ?: 0} " +
+                    "resumption forPlayback=$isForPlayback queue=${resumeSnapshot?.mediaItems?.size ?: 0} " +
                         "index=${resumeSnapshot?.startIndex ?: -1} " +
                         "position=${resumeSnapshot?.startPositionMs ?: 0}",
                 )
@@ -8666,45 +8667,68 @@ class PlaybackService : MediaLibraryService() {
                 // 1. If player currently holds items in its queue, resume from it
                 if (resumeSnapshot != null) return@future resumeSnapshot
 
-                // 2. Fallback to device local music
-            val localSongs = LocalMediaRepository.getLocalMusic(this@PlaybackService)
-            if (localSongs.isNotEmpty()) {
-                val items = localSongs.take(BoundedQueuePlanner.MAX_PHYSICAL_CONTEXT).map { it.toMediaItem() }
-                return@future MediaSession.MediaItemsWithStartPosition(
-                    ImmutableList.copyOf(items),
+                // 2. Fast in-memory fallback to recent songs (skipping SMB/WebDAV
+                // entries whose localUri is not persisted by RecentHistoryStore).
+                val recentSongs = RecentHistoryStore.resumableSongs()
+                    .take(BoundedQueuePlanner.MAX_PHYSICAL_CONTEXT)
+                if (recentSongs.isNotEmpty()) {
+                    recentSongs.forEach { songCache[it.videoId] = it }
+                    return@future MediaSession.MediaItemsWithStartPosition(
+                        ImmutableList.copyOf(recentSongs.map { it.toMediaItem() }),
+                        0,
+                        0L,
+                    )
+                }
+
+                // When the system is only rebuilding a resume card (e.g. after boot),
+                // avoid slow MediaStore scans or network requests on an empty history.
+                if (!isForPlayback) {
+                    return@future MediaSession.MediaItemsWithStartPosition(
+                        ImmutableList.of(),
+                        0,
+                        0L,
+                    )
+                }
+
+                // 3. Fallback to device local music
+                val localSongs = LocalMediaRepository.getLocalMusic(this@PlaybackService)
+                if (localSongs.isNotEmpty()) {
+                    val items = localSongs.take(BoundedQueuePlanner.MAX_PHYSICAL_CONTEXT).map { it.toMediaItem() }
+                    return@future MediaSession.MediaItemsWithStartPosition(
+                        ImmutableList.copyOf(items),
+                        0,
+                        0L,
+                    )
+                }
+
+                // 4. Fallback to Quick Picks / Home shelves
+                val fallbackSongs = try {
+                    withTimeoutOrNull(2500L) {
+                        val home = YtMusicRepository.home().getOrNull()
+                        home?.shelves?.flatMap { shelf ->
+                            shelf.items.mapNotNull { it.toSongOrNull() }
+                        }?.distinctBy { it.videoId }
+                            ?.take(BoundedQueuePlanner.MAX_PHYSICAL_CONTEXT)
+                            ?.map { it.toMediaItem() }
+                    } ?: emptyList()
+                } catch (_: Exception) {
+                    emptyList()
+                }
+
+                if (fallbackSongs.isNotEmpty()) {
+                    return@future MediaSession.MediaItemsWithStartPosition(
+                        ImmutableList.copyOf(fallbackSongs),
+                        0,
+                        0L,
+                    )
+                }
+
+                // Return empty instead of throwing an unhandled exception to prevent crash
+                MediaSession.MediaItemsWithStartPosition(
+                    ImmutableList.of(),
                     0,
                     0L,
                 )
-            }
-
-            // 5. Fallback to Quick Picks / Home shelves
-            val fallbackSongs = try {
-                withTimeoutOrNull(2500L) {
-                    val home = YtMusicRepository.home().getOrNull()
-                    home?.shelves?.flatMap { shelf ->
-                        shelf.items.mapNotNull { it.toSongOrNull() }
-                    }?.distinctBy { it.videoId }
-                        ?.take(BoundedQueuePlanner.MAX_PHYSICAL_CONTEXT)
-                        ?.map { it.toMediaItem() }
-                } ?: emptyList()
-            } catch (_: Exception) {
-                emptyList()
-            }
-
-            if (fallbackSongs.isNotEmpty()) {
-                return@future MediaSession.MediaItemsWithStartPosition(
-                    ImmutableList.copyOf(fallbackSongs),
-                    0,
-                    0L,
-                )
-            }
-
-            // Return empty instead of throwing an unhandled exception to prevent crash
-            MediaSession.MediaItemsWithStartPosition(
-                ImmutableList.of(),
-                0,
-                0L,
-            )
             }
         }
 

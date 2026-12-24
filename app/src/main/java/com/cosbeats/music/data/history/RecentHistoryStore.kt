@@ -78,6 +78,16 @@ object RecentHistoryStore {
         save(emptyList())
     }
 
+    /**
+     * Entries that can still be resolved to audio without a persisted [Song.localUri].
+     * Local files keep their `content://` or `file://` URI as `videoId`, whereas
+     * SMB and WebDAV entries need `localUri`, which this store does not persist.
+     */
+    internal fun isDirectlyResolvable(song: Song): Boolean =
+        song.localUri != null || (!song.videoId.startsWith("smb:") && !song.videoId.startsWith("webdav:"))
+
+    fun resumableSongs(): List<Song> = _recentSongs.value.filter(::isDirectlyResolvable)
+
     private fun save(songs: List<Song>) {
         if (!this::prefs.isInitialized) return
         try {

@@ -889,4 +889,15 @@
     <string name="about_third_party_notices">Hinweise zu Drittanbietern</string>
     <string name="about_view_gpl_license">GNU GPL v3.0-Lizenz ansehen</string>
     <string name="based_on_bitchord">Basierend auf BitChord</string>
+    <string name="profile_title">Profil</string>
+    <string name="profile_add_name">Namen hinzufügen</string>
+    <string name="profile_settings_subtitle">Nur auf diesem Gerät gespeichert</string>
+    <string name="profile_name_label">Dein Name</string>
+    <string name="profile_photo_description">Profilbild</string>
+    <string name="profile_choose_photo">Foto auswählen</string>
+    <string name="profile_change_photo">Foto ändern</string>
+    <string name="profile_remove_photo">Foto entfernen</string>
+    <string name="profile_photo_failed">Dieses Bild konnte nicht verwendet werden</string>
+    <string name="profile_dialog_hint">Dein Name erscheint auf „Start“ neben der Schaltfläche „Einstellungen“. Alles bleibt auf diesem Gerät.</string>
+    <string name="profile_home_tag">%1$ss Cosbeats</string>
 </resources>

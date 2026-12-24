@@ -108,6 +108,7 @@ class CosBeatsApplication : Application(), SingletonImageLoader.Factory {
             AndroidStreamHooks.initInnerTubeX(this)
         }
         AppSettings.init(this, authStore)
+        com.cosbeats.music.data.profile.UserProfile.init(this)
         com.cosbeats.music.data.importing.ImportManager.init(this)
         RecentHistoryStore.init(this)
         ArtistInfoCache.init(this)

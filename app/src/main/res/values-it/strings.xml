@@ -869,4 +869,15 @@
     <string name="about_third_party_notices">Avvisi di terze parti</string>
     <string name="about_view_gpl_license">Visualizza la licenza GNU GPL v3.0</string>
     <string name="based_on_bitchord">Basato su BitChord</string>
+    <string name="profile_title">Profilo</string>
+    <string name="profile_add_name">Aggiungi il tuo nome</string>
+    <string name="profile_settings_subtitle">Salvato solo su questo dispositivo</string>
+    <string name="profile_name_label">Il tuo nome</string>
+    <string name="profile_photo_description">Foto del profilo</string>
+    <string name="profile_choose_photo">Scegli foto</string>
+    <string name="profile_change_photo">Cambia foto</string>
+    <string name="profile_remove_photo">Rimuovi foto</string>
+    <string name="profile_photo_failed">Impossibile usare quell’immagine</string>
+    <string name="profile_dialog_hint">Il tuo nome appare in Home accanto al pulsante Impostazioni. Tutto resta su questo dispositivo.</string>
+    <string name="profile_home_tag">Cosbeats di %1$s</string>
 </resources>

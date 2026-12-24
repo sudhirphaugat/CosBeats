@@ -788,6 +788,17 @@
     <string name="import_job_tracks">%1$d of %2$d tracks included</string>
     <string name="import_job_ready_summary">%1$d ready · %2$d to review · %3$d not found</string>
     <string name="import_to_library">Import to Library</string>
+    <string name="profile_title">Profile</string>
+    <string name="profile_add_name">Add your name</string>
+    <string name="profile_settings_subtitle">Saved only on this device</string>
+    <string name="profile_name_label">Your name</string>
+    <string name="profile_photo_description">Profile photo</string>
+    <string name="profile_choose_photo">Choose photo</string>
+    <string name="profile_change_photo">Change photo</string>
+    <string name="profile_remove_photo">Remove photo</string>
+    <string name="profile_photo_failed">Couldn’t use that image</string>
+    <string name="profile_dialog_hint">Your name appears on Home beside the Settings button. Everything stays on this device.</string>
+    <string name="profile_home_tag">%1$s’s Cosbeats</string>
     <string name="about_cosbeats">About CosBeats</string>
     <string name="about_cosbeats_subtitle">Source code, license, privacy policy</string>
     <string name="about_source_code">Source code</string>
