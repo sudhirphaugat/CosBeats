@@ -862,6 +862,7 @@
     <string name="import_job_ready_summary">%1$d พร้อม · %2$d เพื่อตรวจสอบ · ไม่พบ %3$d</string>
     <string name="import_to_library">นำเข้าสู่ห้องสมุด</string>
     <string name="about_cosbeats">เกี่ยวกับ CosBeats</string>
+    <string name="about_cosbeats_subtitle">ซอร์สโค้ด สัญญาอนุญาต นโยบายความเป็นส่วนตัว</string>
     <string name="about_source_code">ซอร์สโค้ด</string>
     <string name="about_source_code_subtitle">ซอร์สโค้ด GPL-3.0 และบันทึกประจำรุ่นบน GitHub</string>
     <string name="about_license">สัญญาอนุญาตและเครดิต</string>
@@ -870,5 +871,6 @@
     <string name="about_privacy_subtitle">สิ่งที่อยู่ในอุปกรณ์และสิ่งที่ออกจากอุปกรณ์</string>
     <string name="about_link_failed">ไม่มีเบราว์เซอร์สำหรับเปิดลิงก์นี้</string>
     <string name="about_third_party_notices">ประกาศของบุคคลที่สาม</string>
-    <string name="based_on_bitchord">สร้างจาก BitChord โดย Kushagra Singh และผู้มีส่วนร่วม</string>
+    <string name="about_view_gpl_license">ดูสัญญาอนุญาต GNU GPL v3.0</string>
+    <string name="based_on_bitchord">สร้างจาก BitChord</string>
 </resources>

@@ -856,6 +856,7 @@
     <string name="import_job_ready_summary">%1$d đã sẵn sàng · %2$d để xem xét · Không tìm thấy %3$d</string>
     <string name="import_to_library">Nhập vào Thư viện</string>
     <string name="about_cosbeats">Giới thiệu CosBeats</string>
+    <string name="about_cosbeats_subtitle">Mã nguồn, giấy phép, chính sách quyền riêng tư</string>
     <string name="about_source_code">Mã nguồn</string>
     <string name="about_source_code_subtitle">Mã nguồn GPL-3.0 và ghi chú phát hành trên GitHub</string>
     <string name="about_license">Giấy phép &amp; ghi công</string>
@@ -864,5 +865,6 @@
     <string name="about_privacy_subtitle">Những gì ở lại trên thiết bị và những gì rời khỏi thiết bị</string>
     <string name="about_link_failed">Không có trình duyệt để mở liên kết này</string>
     <string name="about_third_party_notices">Thông báo bên thứ ba</string>
-    <string name="based_on_bitchord">Dựa trên BitChord, của Kushagra Singh và những người đóng góp</string>
+    <string name="about_view_gpl_license">Xem giấy phép GNU GPL v3.0</string>
+    <string name="based_on_bitchord">Dựa trên BitChord</string>
 </resources>

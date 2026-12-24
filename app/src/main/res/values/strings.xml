@@ -789,6 +789,7 @@
     <string name="import_job_ready_summary">%1$d ready · %2$d to review · %3$d not found</string>
     <string name="import_to_library">Import to Library</string>
     <string name="about_cosbeats">About CosBeats</string>
+    <string name="about_cosbeats_subtitle">Source code, license, privacy policy</string>
     <string name="about_source_code">Source code</string>
     <string name="about_source_code_subtitle">GPL-3.0 source and release notes on GitHub</string>
     <string name="about_license">License &amp; credits</string>
@@ -802,5 +803,6 @@
     <string name="about_gpl_notice" translatable="false">This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.</string>
     <string name="about_gpl_warranty" translatable="false">This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.</string>
     <string name="about_third_party_notices">Third-party notices</string>
-    <string name="based_on_bitchord">Based on BitChord, by Kushagra Singh and contributors</string>
+    <string name="about_view_gpl_license">View GNU GPL v3.0 license</string>
+    <string name="based_on_bitchord">Based on BitChord</string>
 </resources>

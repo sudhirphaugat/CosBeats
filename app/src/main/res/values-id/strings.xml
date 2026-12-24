@@ -865,6 +865,7 @@
     <string name="import_job_ready_summary">%1$d siap · %2$d untuk ditinjau · %3$d tidak ditemukan</string>
     <string name="import_to_library">Impor ke Perpustakaan</string>
     <string name="about_cosbeats">Tentang CosBeats</string>
+    <string name="about_cosbeats_subtitle">Kode sumber, lisensi, kebijakan privasi</string>
     <string name="about_source_code">Kode sumber</string>
     <string name="about_source_code_subtitle">Kode sumber GPL-3.0 dan catatan rilis di GitHub</string>
     <string name="about_license">Lisensi &amp; kredit</string>
@@ -873,5 +874,6 @@
     <string name="about_privacy_subtitle">Apa yang tetap di perangkat dan apa yang keluar darinya</string>
     <string name="about_link_failed">Tidak ada browser untuk membuka tautan ini</string>
     <string name="about_third_party_notices">Pemberitahuan pihak ketiga</string>
-    <string name="based_on_bitchord">Berdasarkan BitChord, oleh Kushagra Singh dan kontributor</string>
+    <string name="about_view_gpl_license">Lihat lisensi GNU GPL v3.0</string>
+    <string name="based_on_bitchord">Berdasarkan BitChord</string>
 </resources>

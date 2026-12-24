@@ -892,6 +892,7 @@
     <string name="import_job_ready_summary">%1$d מוכן · %2$d לבדיקה · %3$d לא נמצא</string>
     <string name="import_to_library">ייבוא לספרייה</string>
     <string name="about_cosbeats">אודות CosBeats</string>
+    <string name="about_cosbeats_subtitle">קוד מקור, רישיון, מדיניות פרטיות</string>
     <string name="about_source_code">קוד מקור</string>
     <string name="about_source_code_subtitle">קוד המקור של GPL-3.0 והערות גרסה ב-GitHub</string>
     <string name="about_license">רישיון וקרדיטים</string>
@@ -900,5 +901,6 @@
     <string name="about_privacy_subtitle">מה נשאר במכשיר ומה יוצא ממנו</string>
     <string name="about_link_failed">אין דפדפן זמין לפתיחת הקישור</string>
     <string name="about_third_party_notices">הודעות צד שלישי</string>
-    <string name="based_on_bitchord">מבוסס על BitChord, מאת Kushagra Singh ותורמים</string>
+    <string name="about_view_gpl_license">צפה ברישיון GNU GPL v3.0</string>
+    <string name="based_on_bitchord">מבוסס על BitChord</string>
 </resources>

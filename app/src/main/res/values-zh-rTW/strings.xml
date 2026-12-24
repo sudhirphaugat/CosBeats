@@ -865,6 +865,7 @@
     <string name="import_job_ready_summary">%1$d 首就緒 · %2$d 首待審核 · %3$d 首找不到</string>
     <string name="import_to_library">匯入至資料庫</string>
     <string name="about_cosbeats">關於 CosBeats</string>
+    <string name="about_cosbeats_subtitle">原始碼、授權條款、隱私權政策</string>
     <string name="about_source_code">原始碼</string>
     <string name="about_source_code_subtitle">GitHub 上的 GPL-3.0 原始碼與發行說明</string>
     <string name="about_license">授權與致謝</string>
@@ -873,5 +874,6 @@
     <string name="about_privacy_subtitle">什麼會留在您的裝置上，什麼會離開裝置</string>
     <string name="about_link_failed">沒有可用來開啟此連結的瀏覽器</string>
     <string name="about_third_party_notices">第三方聲明</string>
-    <string name="based_on_bitchord">基於 BitChord，作者 Kushagra Singh 及貢獻者</string>
+    <string name="about_view_gpl_license">檢視 GNU GPL v3.0 授權條款</string>
+    <string name="based_on_bitchord">基於 BitChord</string>
 </resources>

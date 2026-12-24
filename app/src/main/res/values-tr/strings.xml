@@ -864,6 +864,7 @@
     <string name="import_job_ready_summary">%1$d hazır · %2$d incelenecek · %3$d bulunamadı</string>
     <string name="import_to_library">Kütüphaneye Aktar</string>
     <string name="about_cosbeats">CosBeats Hakkında</string>
+    <string name="about_cosbeats_subtitle">Kaynak kodu, lisans, gizlilik politikası</string>
     <string name="about_source_code">Kaynak kodu</string>
     <string name="about_source_code_subtitle">GitHub üzerindeki GPL-3.0 kaynak kodu ve sürüm notları</string>
     <string name="about_license">Lisans ve krediler</string>
@@ -872,5 +873,6 @@
     <string name="about_privacy_subtitle">Cihazda kalanlar ve cihazdan ayrılanlar</string>
     <string name="about_link_failed">Bu bağlantıyı açacak tarayıcı yok</string>
     <string name="about_third_party_notices">Üçüncü taraf bildirimleri</string>
-    <string name="based_on_bitchord">Kushagra Singh ve katkıda bulunanların BitChord projesine dayanır</string>
+    <string name="about_view_gpl_license">GNU GPL v3.0 lisansını görüntüle</string>
+    <string name="based_on_bitchord">BitChord tabanlı</string>
 </resources>

@@ -866,6 +866,7 @@
     <string name="import_job_ready_summary">%1$d 準備完了 · %2$d 検討中 · %3$d が見つかりません</string>
     <string name="import_to_library">ライブラリにインポート</string>
     <string name="about_cosbeats">CosBeats について</string>
+    <string name="about_cosbeats_subtitle">ソースコード、ライセンス、プライバシーポリシー</string>
     <string name="about_source_code">ソースコード</string>
     <string name="about_source_code_subtitle">GitHub の GPL-3.0 ソースコードとリリースノート</string>
     <string name="about_license">ライセンスとクレジット</string>
@@ -874,5 +875,6 @@
     <string name="about_privacy_subtitle">端末に残るものと端末から出るもの</string>
     <string name="about_link_failed">このリンクを開くためのブラウザがありません</string>
     <string name="about_third_party_notices">サードパーティの通知</string>
-    <string name="based_on_bitchord">BitChord（Kushagra Singh と貢献者）をベースにしています</string>
+    <string name="about_view_gpl_license">GNU GPL v3.0 ライセンスを表示</string>
+    <string name="based_on_bitchord">BitChord をベースにしています</string>
 </resources>

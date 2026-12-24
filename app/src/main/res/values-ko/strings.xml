@@ -740,6 +740,7 @@
     <string name="import_job_ready_summary">%1$d 준비됨 · %2$d 검토 예정 · %3$d 찾을 수 없음</string>
     <string name="import_to_library">라이브러리로 가져오기</string>
     <string name="about_cosbeats">CosBeats 정보</string>
+    <string name="about_cosbeats_subtitle">소스 코드, 라이선스, 개인정보 처리방침</string>
     <string name="about_source_code">소스 코드</string>
     <string name="about_source_code_subtitle">GitHub의 GPL-3.0 소스 코드 및 릴리스 노트</string>
     <string name="about_license">라이선스 및 크레딧</string>
@@ -748,5 +749,6 @@
     <string name="about_privacy_subtitle">기기에 남는 것과 기기에서 나가는 것</string>
     <string name="about_link_failed">이 링크를 열 수 있는 브라우저가 없습니다</string>
     <string name="about_third_party_notices">제3자 고지</string>
-    <string name="based_on_bitchord">Kushagra Singh과 기여자들이 만든 BitChord 기반</string>
+    <string name="about_view_gpl_license">GNU GPL v3.0 라이선스 보기</string>
+    <string name="based_on_bitchord">BitChord 기반</string>
 </resources>

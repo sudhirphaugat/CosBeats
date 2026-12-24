@@ -865,6 +865,7 @@
     <string name="import_job_ready_summary">%1$d 首就绪 · %2$d 首待审核 · %3$d 首未找到</string>
     <string name="import_to_library">导入到资料库</string>
     <string name="about_cosbeats">关于 CosBeats</string>
+    <string name="about_cosbeats_subtitle">源代码、许可证、隐私政策</string>
     <string name="about_source_code">源代码</string>
     <string name="about_source_code_subtitle">GitHub 上的 GPL-3.0 源代码和发行说明</string>
     <string name="about_license">许可证与致谢</string>
@@ -873,5 +874,6 @@
     <string name="about_privacy_subtitle">什么会留在您的设备上，什么会离开设备</string>
     <string name="about_link_failed">没有可用来打开此链接的浏览器</string>
     <string name="about_third_party_notices">第三方声明</string>
-    <string name="based_on_bitchord">基于 BitChord，作者 Kushagra Singh 及贡献者</string>
+    <string name="about_view_gpl_license">查看 GNU GPL v3.0 许可证</string>
+    <string name="based_on_bitchord">基于 BitChord</string>
 </resources>

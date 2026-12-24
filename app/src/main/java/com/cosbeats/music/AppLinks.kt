@@ -21,4 +21,7 @@ object AppLinks {
 
     /** Third-party notices, kept beside the source. */
     val NOTICES: String get() = "$SOURCE/blob/main/NOTICE.md"
+
+    /** GNU GPL v3.0 license text, kept beside the source. */
+    val LICENSE: String get() = "$SOURCE/blob/main/LICENSE"
 }

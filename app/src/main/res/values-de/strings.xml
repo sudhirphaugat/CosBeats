@@ -878,6 +878,7 @@
     <string name="import_job_ready_summary">%1$d bereit · %2$d zur Überprüfung · %3$d nicht gefunden</string>
     <string name="import_to_library">In die Bibliothek importieren</string>
     <string name="about_cosbeats">Über CosBeats</string>
+    <string name="about_cosbeats_subtitle">Quellcode, Lizenz, Datenschutzerklärung</string>
     <string name="about_source_code">Quellcode</string>
     <string name="about_source_code_subtitle">GPL-3.0-Quellcode und Versionshinweise auf GitHub</string>
     <string name="about_license">Lizenz &amp; Danksagungen</string>
@@ -886,5 +887,6 @@
     <string name="about_privacy_subtitle">Was auf dem Gerät bleibt und was es verlässt</string>
     <string name="about_link_failed">Kein Browser verfügbar, um diesen Link zu öffnen</string>
     <string name="about_third_party_notices">Hinweise zu Drittanbietern</string>
-    <string name="based_on_bitchord">Basierend auf BitChord, von Kushagra Singh und Mitwirkenden</string>
+    <string name="about_view_gpl_license">GNU GPL v3.0-Lizenz ansehen</string>
+    <string name="based_on_bitchord">Basierend auf BitChord</string>
 </resources>

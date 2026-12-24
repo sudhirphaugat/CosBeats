@@ -897,6 +897,7 @@
     <string name="import_job_ready_summary">%1$d готов · %2$d для проверки · %3$d не найден</string>
     <string name="import_to_library">Импортировать в библиотеку</string>
     <string name="about_cosbeats">О CosBeats</string>
+    <string name="about_cosbeats_subtitle">Исходный код, лицензия, политика конфиденциальности</string>
     <string name="about_source_code">Исходный код</string>
     <string name="about_source_code_subtitle">Исходный код GPL-3.0 и примечания к выпускам на GitHub</string>
     <string name="about_license">Лицензия и благодарности</string>
@@ -905,5 +906,6 @@
     <string name="about_privacy_subtitle">Что остаётся на устройстве, а что покидает его</string>
     <string name="about_link_failed">Нет браузера, чтобы открыть эту ссылку</string>
     <string name="about_third_party_notices">Уведомления третьих сторон</string>
-    <string name="based_on_bitchord">На основе BitChord от Kushagra Singh и участников проекта</string>
+    <string name="about_view_gpl_license">Открыть лицензию GNU GPL v3.0</string>
+    <string name="based_on_bitchord">На основе BitChord</string>
 </resources>

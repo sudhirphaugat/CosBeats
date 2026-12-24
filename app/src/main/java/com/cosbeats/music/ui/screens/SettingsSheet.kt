@@ -467,49 +467,17 @@ fun SettingsScreen(
                 }
             }
 
-            // GPL-3.0's Appropriate Legal Notices and the public source offer:
-            // the credit, the licence and where the corresponding source
-            // lives, all reachable without a network. Kept on the main page
-            // only, like the two groups above.
-            SearchableSettingsGroup(search, header = stringResource(R.string.about_cosbeats)) {
-                val aboutSourceTitle = stringResource(R.string.about_source_code)
-                row(aboutSourceTitle, "github", "repository", "source", "gpl", "open source") {
-                    SettingsRow(
-                        icon = CosBeatsIcons.Open,
-                        title = aboutSourceTitle,
-                        subtitle = stringResource(R.string.about_source_code_subtitle),
-                        onClick = { openExternalLink(context, AppLinks.SOURCE) },
-                    )
-                }
-                val aboutLicenseTitle = stringResource(R.string.about_license)
-                row(
-                    aboutLicenseTitle,
-                    "gnu",
-                    "gpl",
-                    "license",
-                    "licence",
-                    "copyright",
-                    "credit",
-                    "credits",
-                    "bitchord",
-                    "third-party",
-                    "notices",
-                ) {
-                    SettingsRow(
-                        icon = CosBeatsIcons.File,
-                        title = aboutLicenseTitle,
-                        subtitle = stringResource(R.string.about_license_subtitle),
-                        onClick = { showAbout = true },
-                    )
-                }
-                val aboutPrivacyTitle = stringResource(R.string.about_privacy)
-                row(aboutPrivacyTitle, "privacy", "policy", "data", "tracking") {
-                    SettingsRow(
-                        icon = CosBeatsIcons.YourData,
-                        title = aboutPrivacyTitle,
-                        subtitle = stringResource(R.string.about_privacy_subtitle),
-                        onClick = { openExternalLink(context, AppLinks.PRIVACY) },
-                    )
+            if (!searching) {
+                SearchableSettingsGroup(search) {
+                    val aboutTitle = stringResource(SettingsCategory.ABOUT_COSBEATS.title)
+                    row(aboutTitle, "about", "source", "github", "gpl", "license", "licence", "credits", "bitchord", "privacy") {
+                        SettingsRow(
+                            icon = SettingsCategory.ABOUT_COSBEATS.icon,
+                            title = aboutTitle,
+                            subtitle = stringResource(SettingsCategory.ABOUT_COSBEATS.subtitle),
+                            onClick = { onOpenSection(SettingsCategory.ABOUT_COSBEATS) },
+                        )
+                    }
                 }
             }
         }
@@ -1468,31 +1436,88 @@ fun SettingsScreen(
             }
         }
 
+        if (shows(SettingsCategory.ABOUT_COSBEATS)) {
+            // GPL-3.0's Appropriate Legal Notices and the public source offer:
+            // the credit, the licence and where the corresponding source
+            // lives, reachable from the About CosBeats row or via search.
+            SearchableSettingsGroup(search, header = stringResource(R.string.about_cosbeats)) {
+                val aboutSourceTitle = stringResource(R.string.about_source_code)
+                row(aboutSourceTitle, "github", "repository", "source", "gpl", "open source") {
+                    SettingsRow(
+                        icon = CosBeatsIcons.Open,
+                        title = aboutSourceTitle,
+                        subtitle = stringResource(R.string.about_source_code_subtitle),
+                        onClick = { openExternalLink(context, AppLinks.SOURCE) },
+                    )
+                }
+                val aboutLicenseTitle = stringResource(R.string.about_license)
+                row(
+                    aboutLicenseTitle,
+                    "gnu",
+                    "gpl",
+                    "license",
+                    "licence",
+                    "copyright",
+                    "credit",
+                    "credits",
+                    "bitchord",
+                    "third-party",
+                    "notices",
+                ) {
+                    SettingsRow(
+                        icon = CosBeatsIcons.File,
+                        title = aboutLicenseTitle,
+                        subtitle = stringResource(R.string.about_license_subtitle),
+                        onClick = { showAbout = true },
+                    )
+                }
+                val aboutPrivacyTitle = stringResource(R.string.about_privacy)
+                row(aboutPrivacyTitle, "privacy", "policy", "data", "tracking") {
+                    SettingsRow(
+                        icon = CosBeatsIcons.YourData,
+                        title = aboutPrivacyTitle,
+                        subtitle = stringResource(R.string.about_privacy_subtitle),
+                        onClick = { openExternalLink(context, AppLinks.PRIVACY) },
+                    )
+                }
+            }
+        }
+
         // Read after every group above has had its turn at the query, which is
         // what makes this an accurate "nothing here" rather than a guess.
         if (searching && !search.anyMatch) {
             MessageState(stringResource(R.string.settings_search_empty, searchQuery))
         }
 
-        // The version line is the page's colophon, not a setting: it belongs to
-        // the whole list, so it goes when the list is narrowed to a few rows.
+        // The version line is the main page's colophon; licence and credits
+        // live on the About CosBeats sub-page and in its offline dialog.
         if (section == null && searchQuery.isBlank()) {
-        val originCredit = stringResource(R.string.based_on_bitchord)
-        val iconCredit = stringResource(R.string.solar_icons_credit)
-        Text(
-            text = buildAnnotatedString {
-                append("CosBeats $version · GPL-3.0\n")
-                append(originCredit)
-                append("\n")
-                append(iconCredit)
-            },
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 24.dp, bottom = 8.dp),
-        )
+            Text(
+                text = "CosBeats $version",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 24.dp, bottom = 8.dp),
+            )
+        } else if (section == SettingsCategory.ABOUT_COSBEATS) {
+            val originCredit = stringResource(R.string.based_on_bitchord)
+            val iconCredit = stringResource(R.string.solar_icons_credit)
+            Text(
+                text = buildAnnotatedString {
+                    append("CosBeats $version · GPL-3.0\n")
+                    append(originCredit)
+                    append("\n")
+                    append(iconCredit)
+                },
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 24.dp, bottom = 8.dp),
+            )
         }
     }
 
@@ -1523,6 +1548,19 @@ fun SettingsScreen(
                     )
                     Text(
                         text = stringResource(R.string.about_gpl_warranty),
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                    Text(
+                        text = stringResource(R.string.about_view_gpl_license),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.primary,
+                        fontWeight = FontWeight.Medium,
+                        modifier = Modifier
+                            .clickable { openExternalLink(context, AppLinks.LICENSE) }
+                            .padding(vertical = 2.dp),
+                    )
+                    Text(
+                        text = stringResource(R.string.solar_icons_credit),
                         style = MaterialTheme.typography.bodySmall,
                     )
                 }
@@ -2351,6 +2389,7 @@ enum class SettingsCategory(@param:StringRes val title: Int, @param:StringRes va
     APPEARANCE(R.string.appearance, R.string.appearance_home_subtitle),
     LIBRARY_AND_DOWNLOADS(R.string.library_and_downloads, R.string.library_and_downloads_subtitle),
     YOUR_DATA(R.string.your_data, R.string.your_data_subtitle),
+    ABOUT_COSBEATS(R.string.about_cosbeats, R.string.about_cosbeats_subtitle),
     ;
 
     val icon: ImageVector
@@ -2360,6 +2399,7 @@ enum class SettingsCategory(@param:StringRes val title: Int, @param:StringRes va
             APPEARANCE -> CosBeatsIcons.Appearance
             LIBRARY_AND_DOWNLOADS -> CosBeatsIcons.LibraryMusic
             YOUR_DATA -> CosBeatsIcons.YourData
+            ABOUT_COSBEATS -> CosBeatsIcons.Info
         }
 }
 

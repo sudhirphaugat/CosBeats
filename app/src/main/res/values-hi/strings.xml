@@ -878,6 +878,7 @@
     <string name="import_job_ready_summary">%1$d तैयार · %2$d समीक्षा के लिए · %3$d नहीं मिला</string>
     <string name="import_to_library">लाइब्रेरी में आयात करें</string>
     <string name="about_cosbeats">CosBeats के बारे में</string>
+    <string name="about_cosbeats_subtitle">स्रोत कोड, लाइसेंस, गोपनीयता नीति</string>
     <string name="about_source_code">स्रोत कोड</string>
     <string name="about_source_code_subtitle">GitHub पर GPL-3.0 स्रोत कोड और रिलीज़ नोट्स</string>
     <string name="about_license">लाइसेंस और श्रेय</string>
@@ -886,5 +887,6 @@
     <string name="about_privacy_subtitle">क्या आपके डिवाइस पर रहता है और क्या उससे बाहर जाता है</string>
     <string name="about_link_failed">यह लिंक खोलने के लिए कोई ब्राउज़र उपलब्ध नहीं है</string>
     <string name="about_third_party_notices">तृतीय-पक्ष सूचनाएँ</string>
-    <string name="based_on_bitchord">Kushagra Singh और योगदानकर्ताओं के BitChord पर आधारित</string>
+    <string name="about_view_gpl_license">GNU GPL v3.0 लाइसेंस देखें</string>
+    <string name="based_on_bitchord">BitChord पर आधारित</string>
 </resources>
