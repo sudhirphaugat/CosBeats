@@ -38,8 +38,8 @@ buildscript {
  * No "v" in the name: release tooling reads it as a number, and the "v" belongs
  * to the release tag alone.
  */
-extra["cosbeatsVersionCode"] = 7
-extra["cosbeatsVersionName"] = "1.2.0"
+extra["cosbeatsVersionCode"] = 8
+extra["cosbeatsVersionName"] = "1.2.1"
 
 /*
  * Bump this by hand before cutting each sideloaded test build ("beta2",
