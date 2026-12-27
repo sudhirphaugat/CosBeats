@@ -46,7 +46,7 @@ import com.cosbeats.music.data.remote.artist.ArtistInfoCache
 import com.cosbeats.music.data.stats.ReplayPeriod
 import com.cosbeats.music.data.stats.ReplaySummary
 import com.cosbeats.music.data.stats.TrendBar
-import com.cosbeats.music.ui.replay.localizedChip
+import com.cosbeats.music.ui.replay.localizedTab
 import com.cosbeats.music.ui.components.PAGE_GUTTER
 import com.cosbeats.music.ui.player.rememberArtworkColors
 import java.util.Locale
@@ -223,7 +223,7 @@ fun InsightsCapsuleCard(
                     Spacer(Modifier.width(8.dp))
 
                     Text(
-                        text = period.localizedChip(context).uppercase(Locale.getDefault()),
+                        text = period.localizedTab(context).uppercase(Locale.getDefault()),
                         style = MaterialTheme.typography.overline,
                         color = Color.White.copy(alpha = 0.70f),
                     )

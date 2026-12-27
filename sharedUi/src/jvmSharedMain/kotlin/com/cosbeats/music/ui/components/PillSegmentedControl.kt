@@ -31,6 +31,7 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -63,6 +64,8 @@ fun PillSegmentedControl(
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    /** Horizontal padding on each label; lower it for pickers with tight width. */
+    labelPadding: Dp = LABEL_PADDING,
 ) {
     if (options.isEmpty()) return
     val haptics = LocalHapticFeedback.current
@@ -83,12 +86,12 @@ fun PillSegmentedControl(
             .background(trackColor),
     ) {
         val inset = with(density) { TRACK_PADDING.toPx() }
-        val labelPadding = with(density) { LABEL_PADDING.toPx() }
+        val labelPadPx = with(density) { labelPadding.toPx() }
         val viewport = constraints.maxWidth.toFloat()
         val room = viewport - inset * 2f
-        val natural = remember(options, style, measurer, density) {
+        val natural = remember(options, style, measurer, density, labelPadding) {
             options.map { label ->
-                measurer.measure(label, style, maxLines = 1, softWrap = false).size.width + labelPadding * 2f
+                measurer.measure(label, style, maxLines = 1, softWrap = false).size.width + labelPadPx * 2f
             }
         }
         val needed = natural.sum()

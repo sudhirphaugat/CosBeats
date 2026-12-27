@@ -218,7 +218,7 @@ fun SongActionsMenu(
         }
 
         // The library's rows, or for a local file or download the
-        // offline player's own pair: a heart that files the track under this
+        // offline player's own pair: a star that files the track under this
         // device's Liked playlist, and the device's playlists. [likeStatus] is
         // that library's answer, and every row stays on this device.
         if (canAddToPlaylist || onRemoveFromPlaylist != null) {
@@ -706,7 +706,7 @@ private fun sleepTimerCountdown(): String? {
  * row on the playlist picker's sheet — so the two read as the same control
  * rather than as two lists that happen to look alike.
  *
- * [tint] is for rows whose icon carries state — a filled heart on a liked
+ * [tint] is for rows whose icon carries state — a filled star on a liked
  * track — and is otherwise the ordinary foreground. [accent] colours the
  * trailing [value], and defaults to the app's own red; a surface with an
  * accent of its own passes that instead, so the row belongs to what it is

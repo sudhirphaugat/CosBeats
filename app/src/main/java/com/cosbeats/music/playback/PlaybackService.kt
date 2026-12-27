@@ -1151,7 +1151,7 @@ class PlaybackService : MediaLibraryService() {
                     publishWidgetState()
                 }
         }
-        // A device file's heart, liked from the app, the notification or a widget.
+        // A device file's star, liked from the app, the notification or a widget.
         scope.launch {
             OfflinePlaylists.liked
                 .map { liked -> player?.currentMediaItem?.toSong()?.localUri?.let { it in liked } }
@@ -1764,7 +1764,7 @@ class PlaybackService : MediaLibraryService() {
 
     /**
      * Whether Like is offered for [item] — the player's own rule, so no surface
-     * shows a heart the player doesn't. Every track is liked into the device's
+     * shows a star the player doesn't. Every track is liked into the device's
      * own library: [OfflinePlaylists] for a local file or download, and
      * [LocalLibrary] otherwise.
      */

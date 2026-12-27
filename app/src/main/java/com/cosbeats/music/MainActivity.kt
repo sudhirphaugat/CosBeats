@@ -849,9 +849,9 @@ private fun CosBeatsApp(
     // sort control because the button that opens it sits in the top bar beside
     // it, and reset with the page so a filter never follows you to the next one.
     var detailSearching by rememberSaveable(topDetail?.browseId) { mutableStateOf(false) }
-    // A device file's heart is the device's Liked playlist, not a YouTube
+    // A device file's star is the device's Liked playlist, not a YouTube
     // rating: the file has no identity there to rate. One rule for every
-    // surface that draws a heart — the player and the track menu alike.
+    // surface that draws a star — the player and the track menu alike.
     val offlineLiked by OfflinePlaylists.liked.collectAsStateWithLifecycle()
     val offlinePlaylists by OfflinePlaylists.playlists.collectAsStateWithLifecycle()
     val offlinePlaylistGroups = remember(offlinePlaylists) { offlinePlaylists.map { it.toGroup() } }

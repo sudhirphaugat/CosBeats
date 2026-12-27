@@ -65,7 +65,7 @@ import com.cosbeats.music.data.model.HEADER_ART_PX
 import com.cosbeats.music.data.model.Song
 import com.cosbeats.music.data.model.artworkAt
 import com.cosbeats.music.data.stats.ReplayPeriod
-import com.cosbeats.music.ui.replay.localizedChip
+import com.cosbeats.music.ui.replay.localizedTab
 import com.cosbeats.music.playback.PlaybackPosition
 import com.cosbeats.music.ui.components.GreetingHeader
 import com.cosbeats.music.ui.components.LANDSCAPE_CARD_STAGE_WIDTH
@@ -355,7 +355,7 @@ fun HomeScreen(
                         )
                     } else {
                         HomeSectionEmptyCard(
-                            icon = CosBeatsIcons.Heart,
+                            icon = CosBeatsIcons.Star,
                             message = stringResource(R.string.home_liked_empty),
                             onClick = onSearchClick,
                         )
@@ -450,6 +450,9 @@ fun HomeScreen(
     }
 }
 
+/** Tight label padding so the five short period names fit a phone width without scrolling. */
+private val INSIGHTS_PICKER_LABEL_PADDING = 8.dp
+
 @Composable
 private fun InsightsPeriodPicker(
     period: ReplayPeriod,
@@ -457,9 +460,10 @@ private fun InsightsPeriodPicker(
 ) {
     val context = LocalContext.current
     PillSegmentedControl(
-        options = ReplayPeriod.entries.map { it.localizedChip(context) },
+        options = ReplayPeriod.entries.map { it.localizedTab(context) },
         selectedIndex = ReplayPeriod.entries.indexOf(period),
         onSelect = { index -> onSelect(ReplayPeriod.entries[index]) },
+        labelPadding = INSIGHTS_PICKER_LABEL_PADDING,
         modifier = Modifier.padding(horizontal = PAGE_GUTTER),
     )
 }

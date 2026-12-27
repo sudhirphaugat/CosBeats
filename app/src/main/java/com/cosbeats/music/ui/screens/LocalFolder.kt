@@ -635,7 +635,7 @@ private fun LocalGroup.coverArt(): String? {
 }
 
 private fun LocalGroup.placeholderIcon(): ImageVector = when {
-    OfflinePlaylists.isLikedPage(browseId) -> CosBeatsIcons.HeartFill
+    OfflinePlaylists.isLikedPage(browseId) -> CosBeatsIcons.StarFill
     LocalGroups.isDirectory(browseId) -> CosBeatsIcons.Folder
     type == BrowseType.PLAYLIST -> CosBeatsIcons.QueueMusic
     else -> CosBeatsIcons.Album

@@ -2130,7 +2130,7 @@ private fun DetailPage.headerLines(trackCount: Int, playtime: String? = null): P
 /** The glyph on a release page's placeholder sleeve: what kind of thing has no cover. */
 private fun DetailPage.placeholderIcon(): ImageVector = deviceFolderIcon(browseId) ?: when {
     LocalGroups.isArtist(browseId) -> CosBeatsIcons.Person
-    OfflinePlaylists.isLikedPage(browseId) -> CosBeatsIcons.HeartFill
+    OfflinePlaylists.isLikedPage(browseId) -> CosBeatsIcons.StarFill
     LocalGroups.isDirectory(browseId) -> CosBeatsIcons.Folder
     type == BrowseType.ALBUM -> CosBeatsIcons.Album
     type == BrowseType.PLAYLIST -> CosBeatsIcons.QueueMusic

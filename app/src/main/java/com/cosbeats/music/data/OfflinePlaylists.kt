@@ -68,7 +68,7 @@ object OfflinePlaylists {
 
     private val _liked = MutableStateFlow<Set<String>>(emptySet())
 
-    /** The [Song.localUri]s in [LIKED_ID], for a heart to be drawn without a scan. */
+    /** The [Song.localUri]s in [LIKED_ID], for a star to be drawn without a scan. */
     val liked: StateFlow<Set<String>> = _liked.asStateFlow()
 
     fun init(context: Context, likedTitle: String) {
@@ -277,7 +277,7 @@ object OfflinePlaylists {
 
 /**
  * As the Playlists tab lists it and its page opens — the same [LocalGroup]
- * an album out of the folder is. Liked keeps its heart rather than borrowing
+ * an album out of the folder is. Liked keeps its star rather than borrowing
  * the sleeve of whatever was liked last.
  */
 fun OfflinePlaylist.toGroup(): LocalGroup = LocalGroup(

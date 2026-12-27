@@ -265,7 +265,7 @@ fun LibraryScreen(
                         subtitle = "${likedSongs.size} tracks • Favorites",
                         modifier = Modifier.padding(bottom = 10.dp),
                         artworks = likedSongs.mapNotNull { it.thumbnailUrl },
-                        emptyIcon = CosBeatsIcons.HeartFill,
+                        emptyIcon = CosBeatsIcons.StarFill,
                         onCardClick = { likedItem?.let(onShelfItemClick) },
                         onPlayClick = if (likedSongs.isNotEmpty()) {
                             {

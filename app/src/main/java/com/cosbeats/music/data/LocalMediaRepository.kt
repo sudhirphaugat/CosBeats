@@ -323,7 +323,7 @@ object LocalMediaRepository {
      * manager, a tap on an attachment.
      *
      * Read as Local Music would read it whenever MediaStore indexes it, so a
-     * heart or a playlist entry made from here is the same entry the Local
+     * star or a playlist entry made from here is the same entry the Local
      * Music folder shows; otherwise off the file's own tags, under the name
      * the sending app gave it.
      */
