@@ -18,8 +18,8 @@
 <p align="center">
   <img src="media/screenshot_01_home.png" width="22%" alt="Home" />
   <img src="media/screenshot_02_now_playing.png" width="22%" alt="Now playing" />
-  <img src="media/screenshot_03_library.png" width="22%" alt="Library" />
-  <img src="media/screenshot_04_search.png" width="22%" alt="Search" />
+  <img src="media/screenshot_03_lyrics.png" width="22%" alt="Synced lyrics" />
+  <img src="media/screenshot_04_equalizer.png" width="22%" alt="Equalizer" />
 </p>
 
 CosBeats is a standalone Android music player: stream from online catalogues,
