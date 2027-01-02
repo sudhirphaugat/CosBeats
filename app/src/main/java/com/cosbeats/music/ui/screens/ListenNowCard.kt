@@ -3,6 +3,7 @@ package com.cosbeats.music.ui.screens
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -47,6 +48,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import coil3.compose.AsyncImagePainter
 import coil3.request.ImageRequest
@@ -54,6 +56,8 @@ import com.cosbeats.music.R
 import com.cosbeats.music.data.model.PLAYER_ART_PX
 import com.cosbeats.music.data.model.Song
 import com.cosbeats.music.data.model.artworkAt
+import com.cosbeats.music.data.settings.AppSettings
+import com.cosbeats.music.playback.MusicOnlyPlayback
 import com.cosbeats.music.playback.PlaybackPosition
 import com.cosbeats.music.ui.components.FancyWaveformSeekbar
 import com.cosbeats.music.ui.components.LANDSCAPE_HERO_STAGE_WIDTH
@@ -61,11 +65,14 @@ import com.cosbeats.music.ui.components.LandscapeCardStage
 import com.cosbeats.music.ui.components.LocalIsLandscapeLayout
 import com.cosbeats.music.ui.components.PAGE_GUTTER
 import com.cosbeats.music.ui.components.SongSuggestionRow
+import com.cosbeats.music.ui.components.VideoThumbnails
 import com.cosbeats.music.ui.components.rememberRemoteArtworkUrl
 import com.cosbeats.music.ui.components.thumbnailBorder
 import com.cosbeats.music.ui.graphics.rememberArtworkSample
 import com.cosbeats.music.ui.haptics.Haptic
 import com.cosbeats.music.ui.haptics.rememberHaptics
+import com.cosbeats.music.ui.player.AndroidMusicVideo
+import com.cosbeats.music.ui.player.MusicVideoEngine
 import com.cosbeats.music.ui.theme.AccentRed
 import com.cosbeats.music.ui.theme.actionLabel
 import com.cosbeats.music.ui.theme.cardArtist
@@ -138,6 +145,34 @@ fun ListenNowCard(
     }
 
     val isCurrent = currentSong != null
+
+    // A playing music video turns the card into its own rectangle and plays the
+    // picture in it; audio — and anything that is not the current track — stays
+    // the square cover. The audio player keeps the clock, as in the full player.
+    val videoVisible = listenNowVideoVisible(
+        isCurrent = isCurrent,
+        songIsVideo = activeSong.isVideo,
+        showsPicture = MusicOnlyPlayback.showsPicture(activeSong.videoId),
+    )
+    val squareVideo = videoVisible && VideoThumbnails.square
+    val videoRectangle = videoVisible && !squareVideo
+    val videoAspect by MusicVideoEngine.aspect.collectAsStateWithLifecycle()
+    val reduceAnimation by AppSettings.reduceAnimation.collectAsStateWithLifecycle()
+    val cardAspect by animateFloatAsState(
+        targetValue = listenNowCardAspect(videoVisible, squareVideo, videoAspect),
+        animationSpec = if (reduceAnimation) snap() else tween(durationMillis = 380),
+        label = "listenNowCardAspect",
+    )
+    val scrimFraction by animateFloatAsState(
+        targetValue = if (videoRectangle) 0.70f else 0.50f,
+        animationSpec = if (reduceAnimation) snap() else tween(durationMillis = 380),
+        label = "listenNowCardScrim",
+    )
+    val overlayPaddingV by animateDpAsState(
+        targetValue = if (videoRectangle) 12.dp else 16.dp,
+        animationSpec = if (reduceAnimation) snap() else tween(durationMillis = 380),
+        label = "listenNowCardPadding",
+    )
 
     // A tap on a fallback song hands off to the player, but the player only
     // starts reporting the new song a moment later. This flag covers that gap
@@ -286,7 +321,7 @@ fun ListenNowCard(
             modifier = Modifier
                 .padding(horizontal = PAGE_GUTTER)
                 .fillMaxWidth()
-                .aspectRatio(1f)
+                .aspectRatio(cardAspect)
                 // The layer is outside the clip and border, so the whole
                 // card moves as one object rather than sliding inside its
                 // own outline.
@@ -404,12 +439,26 @@ fun ListenNowCard(
                     modifier = Modifier.fillMaxSize()
                 )
 
+                // The live picture, over the still cover it fades in from. Lower
+                // priority than the full player so it never steals the decoder
+                // while the player is open, and higher than the mini player's
+                // and nav accessory's thumbnails.
+                if (videoVisible) {
+                    AndroidMusicVideo(
+                        videoId = activeSong.videoId,
+                        fit = !squareVideo,
+                        onRenderedChanged = {},
+                        modifier = Modifier.fillMaxSize(),
+                        priority = 0,
+                    )
+                }
+
                 // Softer bottom fade: more of the cover stays visible while the
                 // title, seekbar and transport still sit on a readable base.
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .fillMaxHeight(0.50f)
+                        .fillMaxHeight(scrimFraction)
                         .align(Alignment.BottomCenter)
                         .background(
                             Brush.verticalGradient(
@@ -425,7 +474,7 @@ fun ListenNowCard(
                     modifier = Modifier
                         .fillMaxWidth()
                         .align(Alignment.BottomCenter)
-                        .padding(horizontal = 18.dp, vertical = 16.dp),
+                        .padding(horizontal = 18.dp, vertical = overlayPaddingV),
                 ) {
                     // Fancy Acoustic Waveform Seekbar (shown when song duration is available)
                     if (durationMs > 0L && onSeek != null) {

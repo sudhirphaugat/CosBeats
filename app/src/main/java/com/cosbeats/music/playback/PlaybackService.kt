@@ -515,10 +515,23 @@ class PlaybackService : MediaLibraryService() {
     private var audibleMediaId: String? = null
 
     /**
-     * How many tracks in a row have been skipped for a plain playback error,
-     * reset the moment anything actually plays — see [MAX_CONSECUTIVE_SKIPS].
+     * Whether a track whose attempts are spent should be skipped past, shared
+     * by error recovery and the stall watchdog. Reset the moment anything
+     * actually plays — see [MAX_CONSECUTIVE_SKIPS].
      */
-    private var consecutiveErrorSkips = 0
+    private val skipPolicy = PlaybackSkipPolicy(MAX_CONSECUTIVE_SKIPS)
+
+    /**
+     * Watches the active player for a track that sits buffering without ever
+     * raising an error — see [watchPlaybackStalls] and [PlaybackStallWatchdog].
+     */
+    private val stallWatchdog = PlaybackStallWatchdog(STALL_TIMEOUT_MS)
+
+    /**
+     * When any recovery last started, so the stall watchdog does not read the
+     * deliberate seek-and-prepare of a recovery as a fresh stall.
+     */
+    private var lastRecoveryAt = 0L
 
     private var listenBrainzSong: Song? = null
 
@@ -684,7 +697,7 @@ class PlaybackService : MediaLibraryService() {
                 // from here is a failure mid-song. Also the one thing that can
                 // say the queue is not simply unplayable end to end.
                 audibleMediaId = exoPlayer.currentMediaItem?.mediaId
-                consecutiveErrorSkips = 0
+                skipPolicy.onAudible()
             }
             // Nothing to read ahead for while paused, and a pause is often
             // the last thing that happens before the process goes idle.
@@ -754,6 +767,9 @@ class PlaybackService : MediaLibraryService() {
             reason: Int,
         ) {
             val exoPlayer = player ?: return
+            // A jump is progress even when it lands where the sampler last
+            // looked; the stall clock starts over from here.
+            stallWatchdog.reset()
             if (reason == Player.DISCONTINUITY_REASON_SEEK) {
                 updateLyricSubtitle()
             }
@@ -763,6 +779,9 @@ class PlaybackService : MediaLibraryService() {
             // The player this fired on, which is by definition the one the
             // session is currently pointed at.
             val exoPlayer = player ?: return
+            // Before the early returns below: a quality swap replaces the item
+            // under the same id and must still start the stall clock over.
+            stallWatchdog.reset()
             // A quality swap replaces the playing item, which Media3
             // reports here as a playlist change — indistinguishable, from
             // this callback's point of view, from the queue moving on. It
@@ -1589,6 +1608,7 @@ class PlaybackService : MediaLibraryService() {
         exoPlayer.addAnalyticsListener(formatListener)
 
         reportProgress()
+        watchPlaybackStalls()
         watchSubstituteLength()
         startDebugAudioSnapshot()
 
@@ -3304,7 +3324,7 @@ class PlaybackService : MediaLibraryService() {
             // sounding since before it was current — so without this a blended
             // advance would leave every track looking like it never started.
             audibleMediaId = mediaItem?.mediaId
-            consecutiveErrorSkips = 0
+            skipPolicy.onAudible()
         }
         syncLiveCacheTracking()
         if (BuildConfig.DEBUG) {
@@ -3543,6 +3563,7 @@ class PlaybackService : MediaLibraryService() {
         val position = player.currentPosition.coerceAtLeast(0L)
         val attempts = recoveries.getOrDefault(mediaId, 0) + 1
         recoveries[mediaId] = attempts
+        lastRecoveryAt = SystemClock.elapsedRealtime()
         TrackLog.w(
             "CosBeats",
             "playback failed for $mediaId at ${position}ms (${error.errorCodeName}), attempt $attempts",
@@ -3766,7 +3787,7 @@ class PlaybackService : MediaLibraryService() {
                 // the outside that is indistinguishable from a hung app — which
                 // is what the report describes and what "it was stuck on my
                 // phone too" means. Moving on is the only honest answer.
-                skipReason(verdict, error, neverStarted, attempts)?.let { reason ->
+                skipReason(verdict, error.errorCodeName, neverStarted, attempts)?.let { reason ->
                     withContext(Dispatchers.Main) { skipPastUnplayable(mediaId, reason) }
                 }
                 return@launch
@@ -3781,6 +3802,110 @@ class PlaybackService : MediaLibraryService() {
                 retryingMediaId = mediaId
                 player.seekTo(player.currentMediaItemIndex, position)
                 player.prepare()
+            }
+        }
+    }
+
+    /**
+     * Recovers a track whose load stopped making progress without raising an
+     * error — what [recoverFrom] never hears about.
+     *
+     * Deliberately the same budget and queue policy as the error path: counted
+     * in [recoveries], retried up to [MAX_RECOVERIES], and skipped past only by
+     * [skipReason] once the attempts are spent. A stall is not evidence that a
+     * source URL is bad, so unlike the error path's tail it does not refuse
+     * substitutes — it only drops the pinned choice so the retry can resolve a
+     * fresh URL. Complete cache entries are kept ([AudioCache.discard]'s
+     * `keepComplete`) because the fault is the read, not the bytes; a finished
+     * download must not be deleted for a network stall.
+     */
+    private fun recoverStalledPlayback(mediaId: String, player: ExoPlayer) {
+        val item = player.currentMediaItem ?: return
+        if (item.mediaId != mediaId) return
+        if (cacheRecoveryPending.get()) return
+        val uri = item.localConfiguration?.uri
+        val position = player.currentPosition.coerceAtLeast(0L)
+        val attempts = recoveries.getOrDefault(mediaId, 0) + 1
+        recoveries[mediaId] = attempts
+        lastRecoveryAt = SystemClock.elapsedRealtime()
+        TrackLog.w(
+            "CosBeats",
+            "playback stalled for $mediaId at ${position}ms (attempt $attempts)",
+            about = mediaId,
+        )
+        uri?.let {
+            val summary = runCatching { AudioCache.cachedSummary(it) }.getOrNull()
+            if (summary != null) {
+                TrackLog.w(
+                    "CosBeats",
+                    "cache at stall: $summary " +
+                        "(position=${position}ms, duration=${player.duration}ms, " +
+                        "buffered=${player.bufferedPosition}ms)",
+                    about = mediaId,
+                )
+            }
+        }
+        val neverStarted = audibleMediaId != mediaId
+        val givingUp = attempts > MAX_RECOVERIES
+        val diedOnSourceStream = uri?.let(QualityUpgrade::cacheTag)
+            ?.let { it == "hifi" || it.startsWith("hifi-") } == true
+        // The same cleanup the error path performs before retrying, for the
+        // same reasons: a replaced rendition must not keep its stale claim, and
+        // a substituted stream that stalled must not be resolved straight back
+        // into the same dead URL while YouTube can serve the track.
+        QualityUpgrade.forget(mediaId)
+        if (diedOnSourceStream) QualityUpgrade.refuseUpgrades(mediaId)
+        NerdStats.clearDeclared(mediaId)
+        uri?.getQueryParameter("v")
+            ?.takeIf { diedOnSourceStream || StreamChoice.isSubstitute(it) }
+            ?.let { videoId ->
+                StreamChoice.refuseSubstitutes(videoId)
+                TrackLog.w(
+                    "CosBeats",
+                    "$videoId stalled on a substituted stream; YouTube serves it for now",
+                    about = mediaId,
+                )
+                QualityUpgrade.refuseUpgrades(videoId)
+            }
+        uri?.getQueryParameter("v")?.let(StreamChoice::forget)
+        if (givingUp) {
+            TrackLog.w("CosBeats", "$mediaId stalled $attempts times; leaving it alone", about = mediaId)
+        }
+        scope.launch(TrackLog.about(mediaId)) {
+            delay(RECOVERY_DELAY_MS)
+            uri?.let { withContext(Dispatchers.IO) { AudioCache.discard(it, keepComplete = true) } }
+            if (givingUp) {
+                withContext(Dispatchers.Main) {
+                    val live = this@PlaybackService.player ?: return@withContext
+                    // A rebuilt player (output route change, for instance) has
+                    // its own fresh wait and must not inherit this verdict.
+                    if (live !== player) return@withContext
+                    if (live.currentMediaItem?.mediaId != mediaId) return@withContext
+                    // The wait can end by itself inside the delay above; a
+                    // track that has started playing must not be skipped.
+                    if (live.playbackState != Player.STATE_BUFFERING) {
+                        TrackLog.d(
+                            "CosBeats",
+                            "$mediaId recovered while the stall verdict was pending",
+                            about = mediaId,
+                        )
+                        return@withContext
+                    }
+                    skipReason(null, "playback stalled", neverStarted, attempts)?.let { reason ->
+                        skipPastUnplayable(mediaId, reason)
+                    }
+                }
+                return@launch
+            }
+            withContext(Dispatchers.Main) {
+                val live = this@PlaybackService.player ?: return@withContext
+                if (live !== player) return@withContext
+                if (live.currentMediaItem?.mediaId != mediaId) return@withContext
+                if (live.playbackState != Player.STATE_BUFFERING) return@withContext
+                retryingMediaId = mediaId
+                TrackLog.d("CosBeats", "retrying stalled $mediaId from ${position}ms", about = mediaId)
+                live.seekTo(live.currentMediaItemIndex, position)
+                live.prepare()
             }
         }
     }
@@ -4097,22 +4222,20 @@ class PlaybackService : MediaLibraryService() {
      */
     private fun skipReason(
         verdict: String?,
-        error: PlaybackException,
+        failure: String,
         neverStarted: Boolean,
         attempts: Int,
-    ): String? {
-        if (verdict != null) return verdict
-        if (!neverStarted) return null
-        if (consecutiveErrorSkips >= MAX_CONSECUTIVE_SKIPS) {
+    ): String? = when (val decision = skipPolicy.decide(verdict, failure, neverStarted, attempts)) {
+        is SkipDecision.Skip -> decision.reason
+        SkipDecision.LeaveAlone -> null
+        SkipDecision.ConsecutiveCapReached -> {
             TrackLog.w(
                 "CosBeats",
                 "$MAX_CONSECUTIVE_SKIPS tracks in a row failed to start; " +
                     "this is the queue or the connection, not the track — stopping here",
             )
-            return null
+            null
         }
-        consecutiveErrorSkips++
-        return "failed to start after $attempts attempts (${error.errorCodeName})"
     }
 
     /**
@@ -6105,6 +6228,55 @@ class PlaybackService : MediaLibraryService() {
     /** Set while a cache-invalidation reopen is in flight, so an error callback cannot race it. */
     private val cacheRecoveryPending = AtomicBoolean(false)
     private var lastCacheRecoveryAt = 0L
+
+    /**
+     * Ticks the stall watchdog for the active player.
+     *
+     * Until this existed, only an error ever retried a track, and a read that
+     * simply stops producing bytes raises none for up to the HTTP read timeout
+     * plus Media3's own load retries — tens of seconds of silence that look
+     * like a hung app. This notices the silence and hands it to
+     * [recoverStalledPlayback].
+     *
+     * Reads only the session's active player — never the crossfade standby,
+     * the upgrade audition or the video player — and passes every known
+     * legitimate waiting state (paused, audio-focus suppressed, casting,
+     * crossfade, music-only hold, recovery in flight) as exclusions, so none of
+     * them can trip it. See [PlaybackStallWatchdog].
+     */
+    private fun watchPlaybackStalls() {
+        scope.launch {
+            while (isActive) {
+                delay(STALL_TICK_MS)
+                checkPlaybackStall()
+            }
+        }
+    }
+
+    private fun checkPlaybackStall() {
+        val exoPlayer = player ?: return
+        val item = exoPlayer.currentMediaItem
+        val now = SystemClock.elapsedRealtime()
+        val uri = item?.localConfiguration?.uri
+        val excluded = castPlayback.active ||
+            crossfade?.isTransitioning() == true ||
+            cacheRecoveryPending.get() ||
+            (lastRecoveryAt != 0L && now - lastRecoveryAt < STALL_RECOVERY_GRACE_MS) ||
+            (uri != null && MusicOnlyPlayback.holds(uri))
+        val stalled = stallWatchdog.tick(
+            nowMs = now,
+            playerToken = exoPlayer,
+            mediaId = item?.mediaId,
+            mediaIndex = exoPlayer.currentMediaItemIndex.takeIf { it != C.INDEX_UNSET },
+            buffering = exoPlayer.playbackState == Player.STATE_BUFFERING,
+            playWhenReady = exoPlayer.playWhenReady,
+            suppressed = exoPlayer.playbackSuppressionReason != Player.PLAYBACK_SUPPRESSION_REASON_NONE,
+            excluded = excluded,
+            positionMs = exoPlayer.currentPosition.coerceAtLeast(0L),
+            bufferedMs = exoPlayer.bufferedPosition.coerceAtLeast(0L),
+        ) ?: return
+        recoverStalledPlayback(stalled, exoPlayer)
+    }
 
     /** Ticks the substitute length check for as long as the service runs. */
     private fun watchSubstituteLength() {
@@ -9176,6 +9348,23 @@ class PlaybackService : MediaLibraryService() {
          * only failing because there is no connection behind it.
          */
         const val MAX_CONSECUTIVE_SKIPS = 4
+
+        /**
+         * How long the active player may sit buffering with zero progress
+         * before [watchPlaybackStalls] treats it as a stall. Comfortably above
+         * normal cold starts and every legitimate wait the watchdog excludes;
+         * the one failure it must not mistake for a slow load is a live one.
+         */
+        const val STALL_TIMEOUT_MS = 15_000L
+
+        /** How often [watchPlaybackStalls] samples the active player. */
+        const val STALL_TICK_MS = 1_000L
+
+        /**
+         * The quiet window after any recovery starts, so the seek-and-prepare
+         * it performs is not itself counted as a stall.
+         */
+        const val STALL_RECOVERY_GRACE_MS = 2_000L
 
         /**
          * How far into an exception's causes a resolver verdict is looked for.

@@ -558,14 +558,14 @@ private fun MiniPlayerCover(
                 modifier = Modifier.fillMaxSize(),
             )
             // A music video keeps its picture, cropped into the circular dock;
-            // the full player takes it over when it is up.
+            // the full player and the Listen Now card take it over while they are up.
             if (song.isVideo && MusicOnlyPlayback.showsPicture(song.videoId)) {
                 AndroidMusicVideo(
                     videoId = song.videoId,
                     fit = false,
                     onRenderedChanged = {},
                     modifier = Modifier.fillMaxSize(),
-                    priority = 0,
+                    priority = -1,
                 )
             }
         }

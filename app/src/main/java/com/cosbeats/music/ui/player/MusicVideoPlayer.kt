@@ -69,9 +69,9 @@ import kotlin.math.roundToInt
  * surface wants it, so a music video playing with the screen off or the player
  * shut costs no more data than the song.
  *
- * Surfaces take turns holding the one decoder, the last one mounted in front —
- * the full player over the mini player, the landscape player over either — as
- * only one of them is ever on screen at a time.
+ * Surfaces take turns holding the one decoder by priority — the full player
+ * over the Listen Now card, over the mini player's and nav accessory's small
+ * thumbnails — as only one of them is ever on screen at a time.
  */
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 object MusicVideoEngine {
@@ -253,8 +253,9 @@ object MusicVideoEngine {
 
     /**
      * Puts the picture on [view] until the returned release is called, unless
-     * a surface of higher [priority] holds it — the full player's outranks the
-     * mini player's, whichever was mounted last. Main thread.
+     * a surface of higher [priority] holds it — the full player (1) outranks
+     * the Listen Now card (0), over the mini player's (and nav accessory's)
+     * thumbnails (-1). Main thread.
      */
     internal fun claim(view: TextureView, priority: Int): () -> Unit {
         releaseJob?.cancel()
@@ -553,7 +554,10 @@ internal fun AndroidMusicVideo(
     fit: Boolean,
     onRenderedChanged: (Boolean) -> Unit,
     modifier: Modifier,
-    /** Which surface wins when two are mounted: the full player's, over the mini player's. */
+    /**
+     * Which surface wins when two are mounted: the full player's (1), over the
+     * Listen Now card's (0), over the mini player's and nav accessory's (-1).
+     */
     priority: Int = 1,
 ) {
     val foreground = rememberIsForeground()
